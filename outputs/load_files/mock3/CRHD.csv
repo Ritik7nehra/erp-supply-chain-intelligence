@@ -1,0 +1,15 @@
+MANDT,ARBPL,WERKS,KTEXT
+100,WC001,1000,Tool Crib
+100,WC002,1000,Sheet Metal Racks
+100,WC003,1000,Paint Shop
+100,WC004,1000,Paint Storage
+100,WC005,1000,Metal Storage
+100,WC006,1000,Miscellaneous Storage
+100,WC007,1000,Finished Goods Storage
+100,WC010,1000,Frame Forming
+100,WC020,1000,Frame Welding
+100,WC030,1000,Debur and Polish
+100,WC040,1000,Paint
+100,WC045,1000,Specialized Paint
+100,WC050,1000,Subassembly
+100,WC060,1000,Final Assembly

@@ -1,0 +1,28 @@
+# Only `local` has been run. The other two show how the same project would point
+# at a cloud warehouse; the SQL uses some DuckDB syntax and would need changes.
+scip:
+  target: local
+  outputs:
+    local:
+      type: duckdb
+      path: "{{ env_var('SCIP_WAREHOUSE', '../data/warehouse/warehouse.duckdb') }}"
+      threads: 4
+      settings:
+        memory_limit: "8GB"
+    snowflake:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
+      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
+      authenticator: externalbrowser
+      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
+      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING') }}"
+      database: "{{ env_var('SNOWFLAKE_DATABASE', 'SCIP') }}"
+      schema: public
+      threads: 4
+    bigquery:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('BIGQUERY_PROJECT', '') }}"
+      dataset: scip
+      location: US
+      threads: 4

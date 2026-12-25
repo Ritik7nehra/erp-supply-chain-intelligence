@@ -1,0 +1,35 @@
+{
+  "department_elasticity": {
+    "FOODS_1": -1.32,
+    "FOODS_2": -0.92,
+    "FOODS_3": -0.8,
+    "HOBBIES_1": -0.62,
+    "HOBBIES_2": -0.76,
+    "HOUSEHOLD_1": -0.38,
+    "HOUSEHOLD_2": -0.45
+  },
+  "department_halves_negative_pct": 96.4,
+  "department_estimates_checked": 28,
+  "items_total": 3049,
+  "items_estimated": 1792,
+  "median_elasticity": -0.353,
+  "share_negative_pct": 58.2,
+  "reading_counts": {
+    "unclear": 1025,
+    "positive: likely confounded": 373,
+    "elastic": 357,
+    "inelastic": 37
+  },
+  "median_by_department": {
+    "FOODS_1": -0.741,
+    "FOODS_2": -0.444,
+    "FOODS_3": -0.239,
+    "HOBBIES_1": -1.121,
+    "HOBBIES_2": -0.462,
+    "HOUSEHOLD_1": -0.076,
+    "HOUSEHOLD_2": -0.375
+  },
+  "stability_items": 960,
+  "stability_rank_correlation": 0.097,
+  "stability_same_sign_pct": 55.0
+}

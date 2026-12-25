@@ -1,0 +1,19 @@
+{
+  "months_of_demand": 6,
+  "finished_products_with_demand": 180,
+  "legacy": {
+    "items_planned_wrong": 69,
+    "over_order_value": 408581.0,
+    "under_order_value": 204402.0,
+    "items_wrong_with_no_cost": 24,
+    "bom_lines_skipped_as_loops": 10
+  },
+  "migrated": {
+    "items_planned_wrong": 45,
+    "over_order_value": 2289.0,
+    "under_order_value": 47337.0,
+    "items_wrong_with_no_cost": 13,
+    "bom_lines_skipped_as_loops": 0
+  },
+  "planned_value_true": 12770162.0
+}

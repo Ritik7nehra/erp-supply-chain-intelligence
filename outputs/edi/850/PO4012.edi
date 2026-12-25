@@ -1,0 +1,23 @@
+ISA*00*          *00*          *ZZ*ADVWORKS       *ZZ*V1636          *250623*0600*U*00401*000001425*0*T*>~
+GS*PO*ADVWORKS*V1636*20250623*0600*1425*X*004010~
+ST*850*1425~
+BEG*00*SA*4012**20250623~
+CUR*BY*USD~
+REF*VR*1636~
+DTM*002*20250723~
+N1*BY*Adventure Works Cycles*92*1000~
+N1*SE*Integrated Sport Products*92*1636~
+N3*75 Q St.~
+N4*Chula Vista*CA*91910*US~
+PO1*1*6000*EA*41.5700*PE*BP*SJ-0194-S~
+PID*F****Short-Sleeve Classic Jersey, S~
+PO1*2*6000*EA*41.5700*PE*BP*SJ-0194-M~
+PID*F****Short-Sleeve Classic Jersey, M~
+PO1*3*6000*EA*41.5700*PE*BP*SJ-0194-L~
+PID*F****Short-Sleeve Classic Jersey, L~
+PO1*4*6000*EA*41.5700*PE*BP*SJ-0194-X~
+PID*F****Short-Sleeve Classic Jersey, XL~
+CTT*4*24000~
+SE*19*1425~
+GE*1*1425~
+IEA*1*000001425~

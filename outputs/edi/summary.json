@@ -1,0 +1,124 @@
+{
+  "documents": {
+    "810": 471,
+    "850": 483,
+    "856": 471
+  },
+  "syntaxErrorsInGeneratedDocuments": 0,
+  "matchExceptions": 94,
+  "exceptionsByCode": {
+    "BILL-REJECTED": 44,
+    "SHIP-SHORT": 50
+  },
+  "ordersMatched": 471,
+  "ordersMatchedClean": 377,
+  "injected": 75,
+  "caught": 70,
+  "detection": [
+    {
+      "error": "segment count wrong",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "set control number mismatch",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "interchange control mismatch",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "trailer missing",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "line count wrong",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "invoice total wrong",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "header segment missing",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "impossible date",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "quantity not a number",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "price raised",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "billed more than shipped",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "unknown item billed",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "wrong purchase order",
+      "document": "810",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "fewer units shipped than sent",
+      "document": "856",
+      "expectedToCatch": true,
+      "injected": 5,
+      "caught": 5
+    },
+    {
+      "error": "vendor name misspelt",
+      "document": "810",
+      "expectedToCatch": false,
+      "injected": 5,
+      "caught": 0
+    }
+  ]
+}

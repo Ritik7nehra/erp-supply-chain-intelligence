@@ -1,0 +1,1183 @@
+table_name,record_key,reason,rows,stock_qty,mock
+item_master,900002,DQ-001; DQ-002,1,,1
+item_master,900008,DQ-001; DQ-002,1,,1
+item_master,900004,DQ-001; DQ-002,1,,1
+item_master,900003,DQ-001; DQ-002,1,,1
+item_master,900015,DQ-001; DQ-002,1,,1
+item_master,900016,DQ-001; DQ-002,1,,1
+item_master,900006,DQ-001; DQ-002,1,,1
+item_master,900007,DQ-001; DQ-002,1,,1
+item_master,900014,DQ-001; DQ-002,1,,1
+item_master,900010,DQ-001; DQ-002,1,,1
+item_master,900009,DQ-001; DQ-002,1,,1
+item_master,900005,DQ-001; DQ-002,1,,1
+item_master,900012,DQ-001; DQ-002,1,,1
+item_master,900011,DQ-001; DQ-002,1,,1
+item_master,900013,DQ-001; DQ-002,1,,1
+item_master,900001,DQ-001; DQ-002,1,,1
+item_master,900021,DQ-002,1,,1
+item_master,900020,DQ-002,1,,1
+item_master,332,DQ-003,1,,1
+item_master,461,DQ-003,1,,1
+item_master,479,DQ-003,1,,1
+item_master,726,DQ-003,1,,1
+item_master,757,DQ-003,1,,1
+item_master,780,DQ-003,1,,1
+item_master,788,DQ-003,1,,1
+item_master,808,DQ-003,1,,1
+item_master,966,DQ-003,1,,1
+item_master,979,DQ-003,1,,1
+item_master,516,DQ-004,1,,1
+item_master,790,DQ-004,1,,1
+item_master,863,DQ-004,1,,1
+item_master,900,DQ-004,1,,1
+item_master,907,DQ-004,1,,1
+item_master,922,DQ-004,1,,1
+item_master,961,DQ-004,1,,1
+item_master,975,DQ-004,1,,1
+item_master,381,DQ-005,1,,1
+item_master,408,DQ-005,1,,1
+item_master,838,DQ-005,1,,1
+item_master,850,DQ-005,1,,1
+item_master,985,DQ-005,1,,1
+item_master,753,DQ-006,1,,1
+item_master,876,DQ-006,1,,1
+item_master,883,DQ-006,1,,1
+item_master,923,DQ-006,1,,1
+item_master,988,DQ-006,1,,1
+item_master,722,DQ-009,1,,1
+item_master,771,DQ-009,1,,1
+item_master,834,DQ-009,1,,1
+item_master,836,DQ-009,1,,1
+item_master,837,DQ-009,1,,1
+item_master,902,DQ-009,1,,1
+item_master,981,DQ-009,1,,1
+item_master,990,DQ-009,1,,1
+bom,120,DQ-011,1,,1
+bom,1248,DQ-011,1,,1
+bom,1366,DQ-011,1,,1
+bom,1815,DQ-011,1,,1
+bom,1890,DQ-011,1,,1
+bom,2105,DQ-011,1,,1
+bom,2377,DQ-011,1,,1
+bom,2559,DQ-011,1,,1
+bom,3023,DQ-011,1,,1
+bom,3459,DQ-011,1,,1
+bom,1224,DQ-012,1,,1
+bom,2130,DQ-012,1,,1
+bom,2338,DQ-012,1,,1
+bom,2682,DQ-012,1,,1
+bom,3215,DQ-012,1,,1
+bom,3460,DQ-012,1,,1
+bom,517,DQ-013,1,,1
+bom,877,DQ-013; DQ-017; depends on rejected item_master,1,,1
+bom,934,DQ-013,1,,1
+bom,1905,DQ-013,1,,1
+bom,2128,DQ-013,1,,1
+bom,3077,DQ-013; DQ-017; depends on rejected item_master,1,,1
+bom,900039,DQ-013; depends on rejected item_master,1,,1
+bom,900040,DQ-013,1,,1
+bom,900041,DQ-013,1,,1
+bom,900042,DQ-013,1,,1
+bom,151,DQ-014,1,,1
+bom,446,DQ-014; DQ-017; depends on rejected item_master,1,,1
+bom,457,DQ-014,1,,1
+bom,752,DQ-014,1,,1
+bom,1019,DQ-014,1,,1
+bom,1688,DQ-014,1,,1
+bom,1909,DQ-014,1,,1
+bom,2108,DQ-014,1,,1
+bom,900044,DQ-015,1,,1
+bom,900050,DQ-015,1,,1
+bom,900049,DQ-015,1,,1
+bom,900045,DQ-015,1,,1
+bom,900048,DQ-015,1,,1
+bom,900046,DQ-015,1,,1
+bom,900043,DQ-015,1,,1
+bom,900047,DQ-015,1,,1
+bom,900051,DQ-015,1,,1
+bom,900052,DQ-015,1,,1
+bom,1304,DQ-016,1,,1
+bom,1456,DQ-016,1,,1
+bom,1787,DQ-016,1,,1
+bom,1807,DQ-016,1,,1
+bom,2484,DQ-016,1,,1
+bom,2793,DQ-016,1,,1
+bom,3106,DQ-016,1,,1
+bom,3388,DQ-016,1,,1
+bom,30,DQ-017; depends on rejected item_master,1,,1
+bom,31,DQ-017; depends on rejected item_master,1,,1
+bom,47,DQ-017; depends on rejected item_master,1,,1
+bom,48,DQ-017; depends on rejected item_master,1,,1
+bom,49,DQ-017,1,,1
+bom,69,DQ-017; depends on rejected item_master,1,,1
+bom,70,DQ-017; depends on rejected item_master,1,,1
+bom,79,DQ-017,1,,1
+bom,90,DQ-017; depends on rejected item_master,1,,1
+bom,101,DQ-017; depends on rejected item_master,1,,1
+bom,390,DQ-017; depends on rejected item_master,1,,1
+bom,415,DQ-017; depends on rejected item_master,1,,1
+bom,416,DQ-017; depends on rejected item_master,1,,1
+bom,447,DQ-017; depends on rejected item_master,1,,1
+bom,477,DQ-017; depends on rejected item_master,1,,1
+bom,478,DQ-017; depends on rejected item_master,1,,1
+bom,498,DQ-017; depends on rejected item_master,1,,1
+bom,499,DQ-017; depends on rejected item_master,1,,1
+bom,500,DQ-017; depends on rejected item_master,1,,1
+bom,502,DQ-017,1,,1
+bom,506,DQ-017; depends on rejected item_master,1,,1
+bom,507,DQ-017; depends on rejected item_master,1,,1
+bom,513,DQ-017; depends on rejected item_master,1,,1
+bom,532,DQ-017; depends on rejected item_master,1,,1
+bom,533,DQ-017; depends on rejected item_master,1,,1
+bom,535,DQ-017; depends on rejected item_master,1,,1
+bom,537,DQ-017; depends on rejected item_master,1,,1
+bom,595,DQ-017,1,,1
+bom,703,DQ-017; depends on rejected item_master,1,,1
+bom,847,DQ-017; depends on rejected item_master,1,,1
+bom,865,DQ-017; depends on rejected item_master,1,,1
+bom,878,DQ-017; depends on rejected item_master,1,,1
+bom,891,DQ-017; depends on rejected item_master,1,,1
+bom,892,DQ-017; depends on rejected item_master,1,,1
+bom,897,DQ-017; depends on rejected item_master,1,,1
+bom,1068,DQ-017; depends on rejected item_master,1,,1
+bom,1221,DQ-017; depends on rejected item_master,1,,1
+bom,1237,DQ-017; depends on rejected item_master,1,,1
+bom,1238,DQ-017; depends on rejected item_master,1,,1
+bom,1259,DQ-017; depends on rejected item_master,1,,1
+bom,1260,DQ-017; depends on rejected item_master,1,,1
+bom,1279,DQ-017; depends on rejected item_master,1,,1
+bom,1292,DQ-017; depends on rejected item_master,1,,1
+bom,1293,DQ-017; depends on rejected item_master,1,,1
+bom,1301,DQ-017; depends on rejected item_master,1,,1
+bom,1314,DQ-017; depends on rejected item_master,1,,1
+bom,1324,DQ-017; depends on rejected item_master,1,,1
+bom,1513,DQ-017; depends on rejected item_master,1,,1
+bom,1662,DQ-017; depends on rejected item_master,1,,1
+bom,1663,DQ-017; depends on rejected item_master,1,,1
+bom,1664,DQ-017; depends on rejected item_master,1,,1
+bom,1690,DQ-017; depends on rejected item_master,1,,1
+bom,1691,DQ-017; depends on rejected item_master,1,,1
+bom,1692,DQ-017; depends on rejected item_master,1,,1
+bom,1693,DQ-017; depends on rejected item_master,1,,1
+bom,1694,DQ-017; depends on rejected item_master,1,,1
+bom,1725,DQ-017; depends on rejected item_master,1,,1
+bom,1726,DQ-017; depends on rejected item_master,1,,1
+bom,1727,DQ-017; depends on rejected item_master,1,,1
+bom,1728,DQ-017; depends on rejected item_master,1,,1
+bom,1729,DQ-017; depends on rejected item_master,1,,1
+bom,1754,DQ-017; depends on rejected item_master,1,,1
+bom,1755,DQ-017; depends on rejected item_master,1,,1
+bom,1756,DQ-017; depends on rejected item_master,1,,1
+bom,1757,DQ-017; depends on rejected item_master,1,,1
+bom,1758,DQ-017; depends on rejected item_master,1,,1
+bom,1777,DQ-017; depends on rejected item_master,1,,1
+bom,1836,DQ-017; depends on rejected item_master,1,,1
+bom,1947,DQ-017; depends on rejected item_master,1,,1
+bom,2023,DQ-017; depends on rejected item_master,1,,1
+bom,2045,DQ-017; depends on rejected item_master,1,,1
+bom,2069,DQ-017; depends on rejected item_master,1,,1
+bom,2087,DQ-017; depends on rejected item_master,1,,1
+bom,2095,DQ-017; depends on rejected item_master,1,,1
+bom,2115,DQ-017; depends on rejected item_master,1,,1
+bom,2119,DQ-017; depends on rejected item_master,1,,1
+bom,2151,DQ-017; depends on rejected item_master,1,,1
+bom,2153,DQ-017; depends on rejected item_master,1,,1
+bom,2155,DQ-017; depends on rejected item_master,1,,1
+bom,2170,DQ-017; depends on rejected item_master,1,,1
+bom,2356,DQ-017; depends on rejected item_master,1,,1
+bom,2389,DQ-017; depends on rejected item_master,1,,1
+bom,2390,DQ-017; depends on rejected item_master,1,,1
+bom,2418,DQ-017; depends on rejected item_master,1,,1
+bom,2419,DQ-017; depends on rejected item_master,1,,1
+bom,2435,DQ-017; depends on rejected item_master,1,,1
+bom,2479,DQ-017; depends on rejected item_master,1,,1
+bom,2481,DQ-017; depends on rejected item_master,1,,1
+bom,2483,DQ-017; depends on rejected item_master,1,,1
+bom,2485,DQ-017; depends on rejected item_master,1,,1
+bom,2497,DQ-017; depends on rejected item_master,1,,1
+bom,2508,DQ-017,1,,1
+bom,2740,DQ-017,1,,1
+bom,2757,DQ-017; depends on rejected item_master,1,,1
+bom,2779,DQ-017; depends on rejected item_master,1,,1
+bom,2780,DQ-017; depends on rejected item_master,1,,1
+bom,2799,DQ-017; depends on rejected item_master,1,,1
+bom,2808,DQ-017; depends on rejected item_master,1,,1
+bom,2820,DQ-017; depends on rejected item_master,1,,1
+bom,2868,DQ-017; depends on rejected item_master,1,,1
+bom,2880,DQ-017,1,,1
+bom,2914,DQ-017; depends on rejected item_master,1,,1
+bom,2931,DQ-017; depends on rejected item_master,1,,1
+bom,3029,DQ-017,1,,1
+bom,3031,DQ-017; depends on rejected item_master,1,,1
+bom,3032,DQ-017; depends on rejected item_master,1,,1
+bom,3033,DQ-017; depends on rejected item_master,1,,1
+bom,3054,DQ-017; depends on rejected item_master,1,,1
+bom,3055,DQ-017; depends on rejected item_master,1,,1
+bom,3056,DQ-017; depends on rejected item_master,1,,1
+bom,3075,DQ-017; depends on rejected item_master,1,,1
+bom,3076,DQ-017; depends on rejected item_master,1,,1
+bom,3086,DQ-017; depends on rejected item_master,1,,1
+bom,3110,DQ-017; depends on rejected item_master,1,,1
+bom,3128,DQ-017; depends on rejected item_master,1,,1
+bom,3129,DQ-017; depends on rejected item_master,1,,1
+bom,3131,DQ-017; depends on rejected item_master,1,,1
+bom,3146,DQ-017; depends on rejected item_master,1,,1
+bom,3241,DQ-017; depends on rejected item_master,1,,1
+bom,3242,DQ-017; depends on rejected item_master,1,,1
+bom,3268,DQ-017; depends on rejected item_master,1,,1
+bom,3276,DQ-017; depends on rejected item_master,1,,1
+bom,3277,DQ-017; depends on rejected item_master,1,,1
+bom,3300,DQ-017; depends on rejected item_master,1,,1
+bom,3301,DQ-017; depends on rejected item_master,1,,1
+bom,3323,DQ-017; depends on rejected item_master,1,,1
+bom,3324,DQ-017; depends on rejected item_master,1,,1
+bom,3407,DQ-017; depends on rejected item_master,1,,1
+inventory,371|50|E|13,DQ-019,1,-547.0,1
+inventory,396|50|E|38,DQ-019,1,-603.0,1
+inventory,412|1|F|11,DQ-019,1,-299.0,1
+inventory,431|6|G|32,DQ-019,1,-505.0,1
+inventory,432|6|G|33,DQ-019,1,-508.0,1
+inventory,533|6|F|1,DQ-019,1,-443.0,1
+inventory,828|50|V|6,DQ-019,1,-284.0,1
+inventory,862|7|N/A|0,DQ-019,1,-108.0,1
+inventory,900056|6|R|32,DQ-020,1,140.0,1
+inventory,900053|6|G|24,DQ-020,1,513.0,1
+inventory,900060|6|F|2,DQ-020,1,600.0,1
+inventory,900059|60|N/A|0,DQ-020,1,123.0,1
+inventory,900058|60|F|10,DQ-020,1,246.0,1
+inventory,900055|7|N/A|0,DQ-020,1,91.0,1
+inventory,900054|7|N/A|0,DQ-020,1,67.0,1
+inventory,900057|60|N/A|0,DQ-020,1,60.0,1
+inventory,465|1|G|5,DQ-021,2,1004.0,1
+inventory,870|7|N/A|0,DQ-021,2,504.0,1
+inventory,533|60|E|1,DQ-021,2,776.0,1
+inventory,826|50|V|4,DQ-021,2,812.0,1
+inventory,810|20|S|3,DQ-021,2,540.0,1
+inventory,365|1|C|14,DQ-021,2,822.0,1
+inventory,481|5|E|0,DQ-021,2,748.0,1
+inventory,992|60|N/A|0,DQ-021,2,208.0,1
+vendor,900066,DQ-023,1,,1
+vendor,900063,DQ-023,1,,1
+vendor,900061,DQ-023,1,,1
+vendor,900062,DQ-023,1,,1
+vendor,900065,DQ-023,1,,1
+vendor,900064,DQ-023,1,,1
+vendor,1518,DQ-024,1,,1
+vendor,1570,DQ-024,1,,1
+vendor,1614,DQ-024,1,,1
+vendor,1626,DQ-024,1,,1
+info_record,360|900070,DQ-025,1,,1
+info_record,374|900072,DQ-025,1,,1
+info_record,384|900068,DQ-025,1,,1
+info_record,427|900067,DQ-025,1,,1
+info_record,473|900069,DQ-025,1,,1
+info_record,508|900071,DQ-025,1,,1
+po_line,7697,DQ-027,1,,1
+po_line,7738,DQ-027,1,,1
+po_line,7770,DQ-027,1,,1
+po_line,7794,DQ-027,1,,1
+po_line,2232,DQ-028,1,,1
+po_line,5495,DQ-028,1,,1
+po_line,7593,DQ-028,1,,1
+po_line,7764,DQ-028,1,,1
+po_line,7836,DQ-028,1,,1
+po_line,7904,DQ-028,1,,1
+so_line,121019,DQ-029,1,,1
+so_line,121110,DQ-029,1,,1
+so_line,121131,DQ-029; DQ-030,1,,1
+so_line,121139,DQ-029,1,,1
+so_line,121229,DQ-029; DQ-030,1,,1
+so_line,121287,DQ-029,1,,1
+so_line,121288,DQ-029; DQ-030,1,,1
+bom,21,depends on rejected item_master,1,,1
+bom,42,depends on rejected item_master,1,,1
+bom,50,depends on rejected item_master,1,,1
+bom,56,depends on rejected item_master,1,,1
+bom,58,depends on rejected item_master,1,,1
+bom,59,depends on rejected item_master,1,,1
+bom,60,depends on rejected item_master,1,,1
+bom,61,depends on rejected item_master,1,,1
+bom,84,depends on rejected item_master,1,,1
+bom,88,depends on rejected item_master,1,,1
+bom,97,depends on rejected item_master,1,,1
+bom,123,depends on rejected item_master,1,,1
+bom,133,depends on rejected item_master,1,,1
+bom,195,depends on rejected item_master,1,,1
+bom,199,depends on rejected item_master,1,,1
+bom,210,depends on rejected item_master,1,,1
+bom,212,depends on rejected item_master,1,,1
+bom,213,depends on rejected item_master,1,,1
+bom,214,depends on rejected item_master,1,,1
+bom,239,depends on rejected item_master,1,,1
+bom,241,depends on rejected item_master,1,,1
+bom,279,depends on rejected item_master,1,,1
+bom,372,depends on rejected item_master,1,,1
+bom,378,depends on rejected item_master,1,,1
+bom,379,depends on rejected item_master,1,,1
+bom,386,depends on rejected item_master,1,,1
+bom,394,depends on rejected item_master,1,,1
+bom,395,depends on rejected item_master,1,,1
+bom,397,depends on rejected item_master,1,,1
+bom,402,depends on rejected item_master,1,,1
+bom,406,depends on rejected item_master,1,,1
+bom,408,depends on rejected item_master,1,,1
+bom,409,depends on rejected item_master,1,,1
+bom,410,depends on rejected item_master,1,,1
+bom,412,depends on rejected item_master,1,,1
+bom,414,depends on rejected item_master,1,,1
+bom,434,depends on rejected item_master,1,,1
+bom,436,depends on rejected item_master,1,,1
+bom,438,depends on rejected item_master,1,,1
+bom,443,depends on rejected item_master,1,,1
+bom,456,depends on rejected item_master,1,,1
+bom,486,depends on rejected item_master,1,,1
+bom,490,depends on rejected item_master,1,,1
+bom,514,depends on rejected item_master,1,,1
+bom,515,depends on rejected item_master,1,,1
+bom,528,depends on rejected item_master,1,,1
+bom,529,depends on rejected item_master,1,,1
+bom,536,depends on rejected item_master,1,,1
+bom,585,depends on rejected item_master,1,,1
+bom,590,depends on rejected item_master,1,,1
+bom,591,depends on rejected item_master,1,,1
+bom,617,depends on rejected item_master,1,,1
+bom,618,depends on rejected item_master,1,,1
+bom,621,depends on rejected item_master,1,,1
+bom,622,depends on rejected item_master,1,,1
+bom,623,depends on rejected item_master,1,,1
+bom,644,depends on rejected item_master,1,,1
+bom,646,depends on rejected item_master,1,,1
+bom,676,depends on rejected item_master,1,,1
+bom,677,depends on rejected item_master,1,,1
+bom,692,depends on rejected item_master,1,,1
+bom,766,depends on rejected item_master,1,,1
+bom,786,depends on rejected item_master,1,,1
+bom,804,depends on rejected item_master,1,,1
+bom,813,depends on rejected item_master,1,,1
+bom,815,depends on rejected item_master,1,,1
+bom,816,depends on rejected item_master,1,,1
+bom,818,depends on rejected item_master,1,,1
+bom,820,depends on rejected item_master,1,,1
+bom,822,depends on rejected item_master,1,,1
+bom,824,depends on rejected item_master,1,,1
+bom,831,depends on rejected item_master,1,,1
+bom,868,depends on rejected item_master,1,,1
+bom,870,depends on rejected item_master,1,,1
+bom,872,depends on rejected item_master,1,,1
+bom,899,depends on rejected item_master,1,,1
+bom,907,depends on rejected item_master,1,,1
+bom,929,depends on rejected item_master,1,,1
+bom,931,depends on rejected item_master,1,,1
+bom,966,depends on rejected item_master,1,,1
+bom,970,depends on rejected item_master,1,,1
+bom,981,depends on rejected item_master,1,,1
+bom,983,depends on rejected item_master,1,,1
+bom,984,depends on rejected item_master,1,,1
+bom,1005,depends on rejected item_master,1,,1
+bom,1007,depends on rejected item_master,1,,1
+bom,1043,depends on rejected item_master,1,,1
+bom,1045,depends on rejected item_master,1,,1
+bom,1119,depends on rejected item_master,1,,1
+bom,1151,depends on rejected item_master,1,,1
+bom,1165,depends on rejected item_master,1,,1
+bom,1212,depends on rejected item_master,1,,1
+bom,1233,depends on rejected item_master,1,,1
+bom,1239,depends on rejected item_master,1,,1
+bom,1241,depends on rejected item_master,1,,1
+bom,1242,depends on rejected item_master,1,,1
+bom,1243,depends on rejected item_master,1,,1
+bom,1246,depends on rejected item_master,1,,1
+bom,1247,depends on rejected item_master,1,,1
+bom,1251,depends on rejected item_master,1,,1
+bom,1252,depends on rejected item_master,1,,1
+bom,1255,depends on rejected item_master,1,,1
+bom,1256,depends on rejected item_master,1,,1
+bom,1257,depends on rejected item_master,1,,1
+bom,1258,depends on rejected item_master,1,,1
+bom,1284,depends on rejected item_master,1,,1
+bom,1326,depends on rejected item_master,1,,1
+bom,1327,depends on rejected item_master,1,,1
+bom,1328,depends on rejected item_master,1,,1
+bom,1332,depends on rejected item_master,1,,1
+bom,1337,depends on rejected item_master,1,,1
+bom,1339,depends on rejected item_master,1,,1
+bom,1340,depends on rejected item_master,1,,1
+bom,1357,depends on rejected item_master,1,,1
+bom,1409,depends on rejected item_master,1,,1
+bom,1410,depends on rejected item_master,1,,1
+bom,1411,depends on rejected item_master,1,,1
+bom,1420,depends on rejected item_master,1,,1
+bom,1421,depends on rejected item_master,1,,1
+bom,1436,depends on rejected item_master,1,,1
+bom,1438,depends on rejected item_master,1,,1
+bom,1439,depends on rejected item_master,1,,1
+bom,1440,depends on rejected item_master,1,,1
+bom,1466,depends on rejected item_master,1,,1
+bom,1467,depends on rejected item_master,1,,1
+bom,1470,depends on rejected item_master,1,,1
+bom,1471,depends on rejected item_master,1,,1
+bom,1495,depends on rejected item_master,1,,1
+bom,1550,depends on rejected item_master,1,,1
+bom,1615,depends on rejected item_master,1,,1
+bom,1639,depends on rejected item_master,1,,1
+bom,1666,depends on rejected item_master,1,,1
+bom,1669,depends on rejected item_master,1,,1
+bom,1670,depends on rejected item_master,1,,1
+bom,1672,depends on rejected item_master,1,,1
+bom,1677,depends on rejected item_master,1,,1
+bom,1678,depends on rejected item_master,1,,1
+bom,1680,depends on rejected item_master,1,,1
+bom,1683,depends on rejected item_master,1,,1
+bom,1695,depends on rejected item_master,1,,1
+bom,1706,depends on rejected item_master,1,,1
+bom,1712,depends on rejected item_master,1,,1
+bom,1719,depends on rejected item_master,1,,1
+bom,1720,depends on rejected item_master,1,,1
+bom,1760,depends on rejected item_master,1,,1
+bom,1763,depends on rejected item_master,1,,1
+bom,1765,depends on rejected item_master,1,,1
+bom,1768,depends on rejected item_master,1,,1
+bom,1798,depends on rejected item_master,1,,1
+bom,1811,depends on rejected item_master,1,,1
+bom,1833,depends on rejected item_master,1,,1
+bom,1860,depends on rejected item_master,1,,1
+bom,1864,depends on rejected item_master,1,,1
+bom,1875,depends on rejected item_master,1,,1
+bom,1877,depends on rejected item_master,1,,1
+bom,1878,depends on rejected item_master,1,,1
+bom,1894,depends on rejected item_master,1,,1
+bom,1896,depends on rejected item_master,1,,1
+bom,1910,depends on rejected item_master,1,,1
+bom,1928,depends on rejected item_master,1,,1
+bom,2004,depends on rejected item_master,1,,1
+bom,2008,depends on rejected item_master,1,,1
+bom,2024,depends on rejected item_master,1,,1
+bom,2028,depends on rejected item_master,1,,1
+bom,2029,depends on rejected item_master,1,,1
+bom,2047,depends on rejected item_master,1,,1
+bom,2053,depends on rejected item_master,1,,1
+bom,2054,depends on rejected item_master,1,,1
+bom,2055,depends on rejected item_master,1,,1
+bom,2059,depends on rejected item_master,1,,1
+bom,2060,depends on rejected item_master,1,,1
+bom,2061,depends on rejected item_master,1,,1
+bom,2082,depends on rejected item_master,1,,1
+bom,2124,depends on rejected item_master,1,,1
+bom,2129,depends on rejected item_master,1,,1
+bom,2139,depends on rejected item_master,1,,1
+bom,2140,depends on rejected item_master,1,,1
+bom,2152,depends on rejected item_master,1,,1
+bom,2158,depends on rejected item_master,1,,1
+bom,2172,depends on rejected item_master,1,,1
+bom,2174,depends on rejected item_master,1,,1
+bom,2176,depends on rejected item_master,1,,1
+bom,2178,depends on rejected item_master,1,,1
+bom,2269,depends on rejected item_master,1,,1
+bom,2330,depends on rejected item_master,1,,1
+bom,2334,depends on rejected item_master,1,,1
+bom,2336,depends on rejected item_master,1,,1
+bom,2341,depends on rejected item_master,1,,1
+bom,2346,depends on rejected item_master,1,,1
+bom,2354,depends on rejected item_master,1,,1
+bom,2358,depends on rejected item_master,1,,1
+bom,2369,depends on rejected item_master,1,,1
+bom,2370,depends on rejected item_master,1,,1
+bom,2379,depends on rejected item_master,1,,1
+bom,2380,depends on rejected item_master,1,,1
+bom,2406,depends on rejected item_master,1,,1
+bom,2420,depends on rejected item_master,1,,1
+bom,2423,depends on rejected item_master,1,,1
+bom,2424,depends on rejected item_master,1,,1
+bom,2458,depends on rejected item_master,1,,1
+bom,2459,depends on rejected item_master,1,,1
+bom,2468,depends on rejected item_master,1,,1
+bom,2480,depends on rejected item_master,1,,1
+bom,2520,depends on rejected item_master,1,,1
+bom,2524,depends on rejected item_master,1,,1
+bom,2535,depends on rejected item_master,1,,1
+bom,2537,depends on rejected item_master,1,,1
+bom,2538,depends on rejected item_master,1,,1
+bom,2554,depends on rejected item_master,1,,1
+bom,2556,depends on rejected item_master,1,,1
+bom,2587,depends on rejected item_master,1,,1
+bom,2591,depends on rejected item_master,1,,1
+bom,2701,depends on rejected item_master,1,,1
+bom,2746,depends on rejected item_master,1,,1
+bom,2747,depends on rejected item_master,1,,1
+bom,2749,depends on rejected item_master,1,,1
+bom,2753,depends on rejected item_master,1,,1
+bom,2756,depends on rejected item_master,1,,1
+bom,2763,depends on rejected item_master,1,,1
+bom,2764,depends on rejected item_master,1,,1
+bom,2777,depends on rejected item_master,1,,1
+bom,2781,depends on rejected item_master,1,,1
+bom,2787,depends on rejected item_master,1,,1
+bom,2807,depends on rejected item_master,1,,1
+bom,2843,depends on rejected item_master,1,,1
+bom,2853,depends on rejected item_master,1,,1
+bom,2854,depends on rejected item_master,1,,1
+bom,2862,depends on rejected item_master,1,,1
+bom,2901,depends on rejected item_master,1,,1
+bom,3001,depends on rejected item_master,1,,1
+bom,3014,depends on rejected item_master,1,,1
+bom,3021,depends on rejected item_master,1,,1
+bom,3022,depends on rejected item_master,1,,1
+bom,3048,depends on rejected item_master,1,,1
+bom,3051,depends on rejected item_master,1,,1
+bom,3052,depends on rejected item_master,1,,1
+bom,3065,depends on rejected item_master,1,,1
+bom,3068,depends on rejected item_master,1,,1
+bom,3080,depends on rejected item_master,1,,1
+bom,3126,depends on rejected item_master,1,,1
+bom,3139,depends on rejected item_master,1,,1
+bom,3169,depends on rejected item_master,1,,1
+bom,3173,depends on rejected item_master,1,,1
+bom,3184,depends on rejected item_master,1,,1
+bom,3186,depends on rejected item_master,1,,1
+bom,3187,depends on rejected item_master,1,,1
+bom,3203,depends on rejected item_master,1,,1
+bom,3205,depends on rejected item_master,1,,1
+bom,3229,depends on rejected item_master,1,,1
+bom,3243,depends on rejected item_master,1,,1
+bom,3248,depends on rejected item_master,1,,1
+bom,3253,depends on rejected item_master,1,,1
+bom,3257,depends on rejected item_master,1,,1
+bom,3266,depends on rejected item_master,1,,1
+bom,3269,depends on rejected item_master,1,,1
+bom,3272,depends on rejected item_master,1,,1
+bom,3289,depends on rejected item_master,1,,1
+bom,3295,depends on rejected item_master,1,,1
+bom,3299,depends on rejected item_master,1,,1
+bom,3306,depends on rejected item_master,1,,1
+bom,3331,depends on rejected item_master,1,,1
+bom,3334,depends on rejected item_master,1,,1
+bom,3336,depends on rejected item_master,1,,1
+bom,3339,depends on rejected item_master,1,,1
+bom,3366,depends on rejected item_master,1,,1
+bom,3378,depends on rejected item_master,1,,1
+bom,3382,depends on rejected item_master,1,,1
+bom,3383,depends on rejected item_master,1,,1
+bom,3385,depends on rejected item_master,1,,1
+bom,3386,depends on rejected item_master,1,,1
+bom,3402,depends on rejected item_master,1,,1
+bom,3432,depends on rejected item_master,1,,1
+bom,3436,depends on rejected item_master,1,,1
+bom,3447,depends on rejected item_master,1,,1
+bom,3449,depends on rejected item_master,1,,1
+bom,3450,depends on rejected item_master,1,,1
+bom,3466,depends on rejected item_master,1,,1
+bom,3468,depends on rejected item_master,1,,1
+bom,432,depends on rejected item_master,1,,1
+bom,435,depends on rejected item_master,1,,1
+bom,465,depends on rejected item_master,1,,1
+bom,467,depends on rejected item_master,1,,1
+bom,488,depends on rejected item_master,1,,1
+bom,555,depends on rejected item_master,1,,1
+bom,799,depends on rejected item_master,1,,1
+bom,841,depends on rejected item_master,1,,1
+bom,859,depends on rejected item_master,1,,1
+bom,1649,depends on rejected item_master,1,,1
+bom,1657,depends on rejected item_master,1,,1
+bom,2035,depends on rejected item_master,1,,1
+bom,2101,depends on rejected item_master,1,,1
+bom,2349,depends on rejected item_master,1,,1
+bom,2437,depends on rejected item_master,1,,1
+bom,2728,depends on rejected item_master,1,,1
+bom,2774,depends on rejected item_master,1,,1
+bom,2795,depends on rejected item_master,1,,1
+bom,2811,depends on rejected item_master,1,,1
+bom,2869,depends on rejected item_master,1,,1
+bom,3002,depends on rejected item_master,1,,1
+bom,3006,depends on rejected item_master,1,,1
+bom,3228,depends on rejected item_master,1,,1
+bom,3261,depends on rejected item_master,1,,1
+bom,3263,depends on rejected item_master,1,,1
+inventory,332|5|J|6,depends on rejected item_master,1,344.0,1
+inventory,332|10|C|7,depends on rejected item_master,1,233.0,1
+inventory,332|50|A|13,depends on rejected item_master,1,267.0,1
+inventory,381|1|C|30,depends on rejected item_master,1,163.0,1
+inventory,381|6|R|23,depends on rejected item_master,1,270.0,1
+inventory,381|50|E|23,depends on rejected item_master,1,356.0,1
+inventory,408|1|F|7,depends on rejected item_master,1,417.0,1
+inventory,408|6|G|9,depends on rejected item_master,1,344.0,1
+inventory,408|50|T|7,depends on rejected item_master,1,296.0,1
+inventory,461|1|G|19,depends on rejected item_master,1,627.0,1
+inventory,461|6|H|1,depends on rejected item_master,1,521.0,1
+inventory,461|50|K|1,depends on rejected item_master,1,504.0,1
+inventory,479|2|C|0,depends on rejected item_master,1,441.0,1
+inventory,479|5|E|0,depends on rejected item_master,1,390.0,1
+inventory,479|10|C|0,depends on rejected item_master,1,198.0,1
+inventory,516|6|D|3,depends on rejected item_master,1,270.0,1
+inventory,516|50|G|23,depends on rejected item_master,1,321.0,1
+inventory,516|60|F|3,depends on rejected item_master,1,216.0,1
+inventory,753|7|N/A|0,depends on rejected item_master,1,112.0,1
+inventory,753|60|N/A|0,depends on rejected item_master,1,51.0,1
+inventory,757|7|N/A|0,depends on rejected item_master,1,56.0,1
+inventory,757|60|N/A|0,depends on rejected item_master,1,78.0,1
+inventory,771|7|N/A|0,depends on rejected item_master,1,49.0,1
+inventory,771|60|N/A|0,depends on rejected item_master,1,100.0,1
+inventory,780|7|N/A|0,depends on rejected item_master,1,10200.0,1
+inventory,780|60|N/A|0,depends on rejected item_master,1,121.0,1
+inventory,788|7|N/A|0,depends on rejected item_master,1,52.0,1
+inventory,788|60|N/A|0,depends on rejected item_master,1,76.0,1
+inventory,790|7|N/A|0,depends on rejected item_master,1,99.0,1
+inventory,790|60|N/A|0,depends on rejected item_master,1,86.0,1
+inventory,808|10|E|4,depends on rejected item_master,1,267.0,1
+inventory,808|20|S|1,depends on rejected item_master,1,276.0,1
+inventory,808|50|F|2,depends on rejected item_master,1,316.0,1
+inventory,850|7|N/A|0,depends on rejected item_master,1,144.0,1
+inventory,863|7|N/A|0,depends on rejected item_master,1,144.0,1
+inventory,876|7|N/A|0,depends on rejected item_master,1,0.0,1
+inventory,883|7|N/A|0,depends on rejected item_master,1,36.0,1
+inventory,907|1|E|19,depends on rejected item_master,1,337.0,1
+inventory,907|6|M|12,depends on rejected item_master,1,228.0,1
+inventory,907|50|W|12,depends on rejected item_master,1,158.0,1
+inventory,922|6|L|17,depends on rejected item_master,1,264.0,1
+inventory,922|50|R|17,depends on rejected item_master,1,241.0,1
+inventory,923|6|L|18,depends on rejected item_master,1,262.0,1
+inventory,923|50|R|18,depends on rejected item_master,1,240.0,1
+inventory,961|7|N/A|0,depends on rejected item_master,1,88.0,1
+inventory,961|60|N/A|0,depends on rejected item_master,1,80.0,1
+inventory,966|7|N/A|0,depends on rejected item_master,1,99.0,1
+inventory,966|60|N/A|0,depends on rejected item_master,1,86.0,1
+inventory,975|7|N/A|0,depends on rejected item_master,1,73.0,1
+inventory,979|7|N/A|0,depends on rejected item_master,1,86.0,1
+inventory,979|60|N/A|0,depends on rejected item_master,1,78.0,1
+inventory,981|7|N/A|0,depends on rejected item_master,1,86.0,1
+inventory,981|60|N/A|0,depends on rejected item_master,1,67.0,1
+inventory,985|7|N/A|0,depends on rejected item_master,1,60.0,1
+inventory,985|60|N/A|0,depends on rejected item_master,1,104.0,1
+inventory,988|7|N/A|0,depends on rejected item_master,1,78.0,1
+inventory,988|60|N/A|0,depends on rejected item_master,1,116.0,1
+inventory,990|7|N/A|0,depends on rejected item_master,1,86.0,1
+inventory,990|60|N/A|0,depends on rejected item_master,1,67.0,1
+inventory,900001|6|DUP|1,depends on rejected item_master,1,19.0,1
+inventory,900002|6|DUP|1,depends on rejected item_master,1,9.0,1
+inventory,900003|6|DUP|1,depends on rejected item_master,1,21.0,1
+inventory,900004|6|DUP|1,depends on rejected item_master,1,1.0,1
+inventory,900005|6|DUP|1,depends on rejected item_master,1,14.0,1
+inventory,900006|6|DUP|1,depends on rejected item_master,1,15.0,1
+inventory,900007|6|DUP|1,depends on rejected item_master,1,14.0,1
+inventory,900008|6|DUP|1,depends on rejected item_master,1,3.0,1
+inventory,900009|6|DUP|1,depends on rejected item_master,1,25.0,1
+inventory,900010|6|DUP|1,depends on rejected item_master,1,19.0,1
+inventory,900011|6|DUP|1,depends on rejected item_master,1,15.0,1
+inventory,900012|6|DUP|1,depends on rejected item_master,1,19.0,1
+inventory,900013|6|DUP|1,depends on rejected item_master,1,23.0,1
+inventory,900014|6|DUP|1,depends on rejected item_master,1,18.0,1
+inventory,900015|6|DUP|1,depends on rejected item_master,1,10.0,1
+inventory,900016|6|DUP|1,depends on rejected item_master,1,1.0,1
+inventory,900020|6|DUP|1,depends on rejected item_master,1,6.0,1
+inventory,900021|6|DUP|1,depends on rejected item_master,1,3.0,1
+info_record,332|1608,depends on rejected item_master,1,,1
+info_record,381|1536,depends on rejected item_master,1,,1
+info_record,381|1562,depends on rejected item_master,1,,1
+info_record,381|1656,depends on rejected item_master,1,,1
+info_record,408|1616,depends on rejected item_master,1,,1
+info_record,408|1672,depends on rejected item_master,1,,1
+info_record,408|1686,depends on rejected item_master,1,,1
+info_record,461|1540,depends on rejected item_master,1,,1
+info_record,479|1568,depends on rejected item_master,1,,1
+info_record,850|1594,depends on rejected item_master,1,,1
+info_record,863|1676,depends on rejected item_master,1,,1
+info_record,876|1546,depends on rejected item_master,1,,1
+info_record,883|1636,depends on rejected item_master,1,,1
+info_record,907|1576,depends on rejected item_master,1,,1
+info_record,922|1652,depends on rejected item_master,1,,1
+info_record,923|1652,depends on rejected item_master,1,,1
+routing,516|6,depends on rejected item_master,1,,1
+routing,516|7,depends on rejected item_master,1,,1
+routing,753|7,depends on rejected item_master,1,,1
+routing,757|7,depends on rejected item_master,1,,1
+routing,771|7,depends on rejected item_master,1,,1
+routing,780|7,depends on rejected item_master,1,,1
+routing,788|7,depends on rejected item_master,1,,1
+routing,790|7,depends on rejected item_master,1,,1
+routing,808|1,depends on rejected item_master,1,,1
+routing,808|2,depends on rejected item_master,1,,1
+routing,808|6,depends on rejected item_master,1,,1
+routing,961|7,depends on rejected item_master,1,,1
+routing,966|7,depends on rejected item_master,1,,1
+routing,975|7,depends on rejected item_master,1,,1
+routing,979|7,depends on rejected item_master,1,,1
+routing,981|7,depends on rejected item_master,1,,1
+routing,985|7,depends on rejected item_master,1,,1
+routing,988|7,depends on rejected item_master,1,,1
+routing,990|7,depends on rejected item_master,1,,1
+po_line,7612,depends on rejected item_master,1,,1
+po_line,7614,depends on rejected item_master,1,,1
+po_line,7623,depends on rejected item_master,1,,1
+po_line,7624,depends on rejected item_master,1,,1
+po_line,7711,depends on rejected item_master,1,,1
+po_line,7718,depends on rejected item_master,1,,1
+po_line,7759,depends on rejected item_master,1,,1
+po_line,7766,depends on rejected item_master,1,,1
+po_line,7786,depends on rejected item_master,1,,1
+po_line,7788,depends on rejected item_master,1,,1
+po_line,7799,depends on rejected item_master,1,,1
+po_line,8808,depends on rejected item_master,1,,1
+po_line,8821,depends on rejected item_master,1,,1
+po_line,8837,depends on rejected item_master,1,,1
+po_line,8844,depends on rejected item_master,1,,1
+so_line,120949,depends on rejected item_master,1,,1
+so_line,120956,depends on rejected item_master,1,,1
+so_line,120958,depends on rejected item_master,1,,1
+so_line,120961,depends on rejected item_master,1,,1
+so_line,120966,depends on rejected item_master,1,,1
+so_line,120970,depends on rejected item_master,1,,1
+so_line,120998,depends on rejected item_master,1,,1
+so_line,121000,depends on rejected item_master,1,,1
+so_line,121004,depends on rejected item_master,1,,1
+so_line,121007,depends on rejected item_master,1,,1
+so_line,121009,depends on rejected item_master,1,,1
+so_line,121015,depends on rejected item_master,1,,1
+so_line,121023,depends on rejected item_master,1,,1
+so_line,121025,depends on rejected item_master,1,,1
+so_line,121029,depends on rejected item_master,1,,1
+so_line,121038,depends on rejected item_master,1,,1
+so_line,121072,depends on rejected item_master,1,,1
+so_line,121081,depends on rejected item_master,1,,1
+so_line,121082,depends on rejected item_master,1,,1
+so_line,121084,depends on rejected item_master,1,,1
+so_line,121087,depends on rejected item_master,1,,1
+so_line,121098,depends on rejected item_master,1,,1
+so_line,121104,depends on rejected item_master,1,,1
+so_line,121105,depends on rejected item_master,1,,1
+so_line,121111,depends on rejected item_master,1,,1
+so_line,121115,depends on rejected item_master,1,,1
+so_line,121128,depends on rejected item_master,1,,1
+so_line,121138,depends on rejected item_master,1,,1
+so_line,121144,depends on rejected item_master,1,,1
+so_line,121146,depends on rejected item_master,1,,1
+so_line,121149,depends on rejected item_master,1,,1
+so_line,121151,depends on rejected item_master,1,,1
+so_line,121160,depends on rejected item_master,1,,1
+so_line,121162,depends on rejected item_master,1,,1
+so_line,121167,depends on rejected item_master,1,,1
+so_line,121170,depends on rejected item_master,1,,1
+so_line,121174,depends on rejected item_master,1,,1
+so_line,121179,depends on rejected item_master,1,,1
+so_line,121182,depends on rejected item_master,1,,1
+so_line,121190,depends on rejected item_master,1,,1
+so_line,121194,depends on rejected item_master,1,,1
+so_line,121218,depends on rejected item_master,1,,1
+so_line,121222,depends on rejected item_master,1,,1
+so_line,121227,depends on rejected item_master,1,,1
+so_line,121232,depends on rejected item_master,1,,1
+so_line,121238,depends on rejected item_master,1,,1
+so_line,121242,depends on rejected item_master,1,,1
+so_line,121243,depends on rejected item_master,1,,1
+so_line,121245,depends on rejected item_master,1,,1
+so_line,121248,depends on rejected item_master,1,,1
+so_line,121295,depends on rejected item_master,1,,1
+so_line,121297,depends on rejected item_master,1,,1
+so_line,121298,depends on rejected item_master,1,,1
+so_line,121300,depends on rejected item_master,1,,1
+so_line,121303,depends on rejected item_master,1,,1
+info_record,341|1614,depends on rejected vendor,1,,1
+info_record,342|1614,depends on rejected vendor,1,,1
+info_record,343|1614,depends on rejected vendor,1,,1
+info_record,344|1614,depends on rejected vendor,1,,1
+info_record,345|1614,depends on rejected vendor,1,,1
+info_record,346|1614,depends on rejected vendor,1,,1
+info_record,347|1614,depends on rejected vendor,1,,1
+info_record,348|1614,depends on rejected vendor,1,,1
+info_record,349|1614,depends on rejected vendor,1,,1
+info_record,524|1626,depends on rejected vendor,1,,1
+info_record,842|1518,depends on rejected vendor,1,,1
+info_record,843|1518,depends on rejected vendor,1,,1
+info_record,844|1518,depends on rejected vendor,1,,1
+info_record,845|1518,depends on rejected vendor,1,,1
+info_record,846|1518,depends on rejected vendor,1,,1
+info_record,847|1518,depends on rejected vendor,1,,1
+info_record,848|1518,depends on rejected vendor,1,,1
+info_record,908|1570,depends on rejected vendor,1,,1
+info_record,909|1570,depends on rejected vendor,1,,1
+info_record,913|1570,depends on rejected vendor,1,,1
+po_header,3441,depends on rejected vendor,1,,1
+po_header,3492,depends on rejected vendor,1,,1
+po_header,3495,depends on rejected vendor,1,,1
+po_header,3520,depends on rejected vendor,1,,1
+po_header,4006,depends on rejected vendor,1,,1
+po_line,7603,depends on rejected po_header,1,,1
+po_line,7604,depends on rejected po_header,1,,1
+po_line,7723,depends on rejected po_header,1,,1
+po_line,7724,depends on rejected po_header,1,,1
+po_line,7729,depends on rejected po_header,1,,1
+po_line,7778,depends on rejected po_header,1,,1
+po_line,7779,depends on rejected po_header,1,,1
+po_line,7780,depends on rejected po_header,1,,1
+po_line,8800,depends on rejected po_header,1,,1
+po_line,8801,depends on rejected po_header,1,,1
+po_line,8802,depends on rejected po_header,1,,1
+po_line,8803,depends on rejected po_header,1,,1
+po_line,8804,depends on rejected po_header,1,,1
+po_line,8805,depends on rejected po_header,1,,1
+po_line,8806,depends on rejected po_header,1,,1
+item_master,381,DQ-005,1,,2
+item_master,408,DQ-005,1,,2
+item_master,838,DQ-005,1,,2
+item_master,850,DQ-005,1,,2
+item_master,985,DQ-005,1,,2
+item_master,753,DQ-006,1,,2
+item_master,876,DQ-006,1,,2
+item_master,883,DQ-006,1,,2
+item_master,923,DQ-006,1,,2
+item_master,988,DQ-006,1,,2
+item_master,722,DQ-009,1,,2
+item_master,771,DQ-009,1,,2
+item_master,834,DQ-009,1,,2
+item_master,836,DQ-009,1,,2
+item_master,837,DQ-009,1,,2
+item_master,902,DQ-009,1,,2
+item_master,981,DQ-009,1,,2
+item_master,990,DQ-009,1,,2
+bom,120,DQ-011,1,,2
+bom,1248,DQ-011,1,,2
+bom,1366,DQ-011,1,,2
+bom,1815,DQ-011,1,,2
+bom,1890,DQ-011,1,,2
+bom,2105,DQ-011,1,,2
+bom,2377,DQ-011,1,,2
+bom,2559,DQ-011,1,,2
+bom,3023,DQ-011,1,,2
+bom,3459,DQ-011,1,,2
+bom,1224,DQ-012,1,,2
+bom,2130,DQ-012,1,,2
+bom,2338,DQ-012,1,,2
+bom,2682,DQ-012,1,,2
+bom,3215,DQ-012,1,,2
+bom,3460,DQ-012,1,,2
+bom,517,DQ-013,1,,2
+bom,877,DQ-013,1,,2
+bom,934,DQ-013,1,,2
+bom,1905,DQ-013,1,,2
+bom,2128,DQ-013,1,,2
+bom,3077,DQ-013,1,,2
+bom,900039,DQ-013,1,,2
+bom,900040,DQ-013,1,,2
+bom,900041,DQ-013,1,,2
+bom,900042,DQ-013,1,,2
+bom,151,DQ-014,1,,2
+bom,446,DQ-014,1,,2
+bom,457,DQ-014,1,,2
+bom,752,DQ-014,1,,2
+bom,1019,DQ-014,1,,2
+bom,1688,DQ-014,1,,2
+bom,1909,DQ-014,1,,2
+bom,2108,DQ-014,1,,2
+bom,49,DQ-017,1,,2
+bom,79,DQ-017,1,,2
+bom,502,DQ-017,1,,2
+bom,595,DQ-017,1,,2
+bom,2508,DQ-017,1,,2
+bom,2740,DQ-017,1,,2
+bom,2880,DQ-017,1,,2
+bom,3029,DQ-017,1,,2
+inventory,371|50|E|13,DQ-019,1,-547.0,2
+inventory,396|50|E|38,DQ-019,1,-603.0,2
+inventory,412|1|F|11,DQ-019,1,-299.0,2
+inventory,431|6|G|32,DQ-019,1,-505.0,2
+inventory,432|6|G|33,DQ-019,1,-508.0,2
+inventory,533|6|F|1,DQ-019,1,-443.0,2
+inventory,828|50|V|6,DQ-019,1,-284.0,2
+inventory,862|7|N/A|0,DQ-019,1,-108.0,2
+inventory,900056|6|R|32,DQ-020,1,140.0,2
+inventory,900053|6|G|24,DQ-020,1,513.0,2
+inventory,900060|6|F|2,DQ-020,1,600.0,2
+inventory,900059|60|N/A|0,DQ-020,1,123.0,2
+inventory,900058|60|F|10,DQ-020,1,246.0,2
+inventory,900055|7|N/A|0,DQ-020,1,91.0,2
+inventory,900054|7|N/A|0,DQ-020,1,67.0,2
+inventory,900057|60|N/A|0,DQ-020,1,60.0,2
+vendor,1518,DQ-024,1,,2
+vendor,1570,DQ-024,1,,2
+vendor,1614,DQ-024,1,,2
+vendor,1626,DQ-024,1,,2
+info_record,360|900070,DQ-025,1,,2
+info_record,374|900072,DQ-025,1,,2
+info_record,384|900068,DQ-025,1,,2
+info_record,427|900067,DQ-025,1,,2
+info_record,473|900069,DQ-025,1,,2
+info_record,508|900071,DQ-025,1,,2
+po_line,7697,DQ-027,1,,2
+po_line,7738,DQ-027,1,,2
+po_line,7770,DQ-027,1,,2
+po_line,7794,DQ-027,1,,2
+po_line,2232,DQ-028,1,,2
+po_line,5495,DQ-028,1,,2
+po_line,7593,DQ-028,1,,2
+po_line,7764,DQ-028,1,,2
+po_line,7836,DQ-028,1,,2
+po_line,7904,DQ-028,1,,2
+so_line,121019,DQ-029,1,,2
+so_line,121110,DQ-029,1,,2
+so_line,121131,DQ-029; DQ-030,1,,2
+so_line,121139,DQ-029,1,,2
+so_line,121229,DQ-029; DQ-030,1,,2
+so_line,121287,DQ-029,1,,2
+so_line,121288,DQ-029; DQ-030,1,,2
+bom,21,depends on rejected item_master,1,,2
+bom,42,depends on rejected item_master,1,,2
+bom,47,depends on rejected item_master,1,,2
+bom,97,depends on rejected item_master,1,,2
+bom,101,depends on rejected item_master,1,,2
+bom,123,depends on rejected item_master,1,,2
+bom,195,depends on rejected item_master,1,,2
+bom,210,depends on rejected item_master,1,,2
+bom,212,depends on rejected item_master,1,,2
+bom,213,depends on rejected item_master,1,,2
+bom,214,depends on rejected item_master,1,,2
+bom,241,depends on rejected item_master,1,,2
+bom,378,depends on rejected item_master,1,,2
+bom,397,depends on rejected item_master,1,,2
+bom,402,depends on rejected item_master,1,,2
+bom,406,depends on rejected item_master,1,,2
+bom,409,depends on rejected item_master,1,,2
+bom,412,depends on rejected item_master,1,,2
+bom,486,depends on rejected item_master,1,,2
+bom,490,depends on rejected item_master,1,,2
+bom,585,depends on rejected item_master,1,,2
+bom,617,depends on rejected item_master,1,,2
+bom,618,depends on rejected item_master,1,,2
+bom,621,depends on rejected item_master,1,,2
+bom,622,depends on rejected item_master,1,,2
+bom,623,depends on rejected item_master,1,,2
+bom,646,depends on rejected item_master,1,,2
+bom,786,depends on rejected item_master,1,,2
+bom,804,depends on rejected item_master,1,,2
+bom,813,depends on rejected item_master,1,,2
+bom,820,depends on rejected item_master,1,,2
+bom,822,depends on rejected item_master,1,,2
+bom,824,depends on rejected item_master,1,,2
+bom,868,depends on rejected item_master,1,,2
+bom,870,depends on rejected item_master,1,,2
+bom,872,depends on rejected item_master,1,,2
+bom,899,depends on rejected item_master,1,,2
+bom,931,depends on rejected item_master,1,,2
+bom,966,depends on rejected item_master,1,,2
+bom,981,depends on rejected item_master,1,,2
+bom,983,depends on rejected item_master,1,,2
+bom,984,depends on rejected item_master,1,,2
+bom,1007,depends on rejected item_master,1,,2
+bom,1043,depends on rejected item_master,1,,2
+bom,1045,depends on rejected item_master,1,,2
+bom,1119,depends on rejected item_master,1,,2
+bom,1151,depends on rejected item_master,1,,2
+bom,1165,depends on rejected item_master,1,,2
+bom,1212,depends on rejected item_master,1,,2
+bom,1284,depends on rejected item_master,1,,2
+bom,1326,depends on rejected item_master,1,,2
+bom,1327,depends on rejected item_master,1,,2
+bom,1332,depends on rejected item_master,1,,2
+bom,1337,depends on rejected item_master,1,,2
+bom,1409,depends on rejected item_master,1,,2
+bom,1410,depends on rejected item_master,1,,2
+bom,1411,depends on rejected item_master,1,,2
+bom,1436,depends on rejected item_master,1,,2
+bom,1438,depends on rejected item_master,1,,2
+bom,1439,depends on rejected item_master,1,,2
+bom,1440,depends on rejected item_master,1,,2
+bom,1470,depends on rejected item_master,1,,2
+bom,1471,depends on rejected item_master,1,,2
+bom,1495,depends on rejected item_master,1,,2
+bom,1550,depends on rejected item_master,1,,2
+bom,1615,depends on rejected item_master,1,,2
+bom,1639,depends on rejected item_master,1,,2
+bom,1669,depends on rejected item_master,1,,2
+bom,1678,depends on rejected item_master,1,,2
+bom,1683,depends on rejected item_master,1,,2
+bom,1690,depends on rejected item_master,1,,2
+bom,1760,depends on rejected item_master,1,,2
+bom,1763,depends on rejected item_master,1,,2
+bom,1765,depends on rejected item_master,1,,2
+bom,1768,depends on rejected item_master,1,,2
+bom,1798,depends on rejected item_master,1,,2
+bom,1860,depends on rejected item_master,1,,2
+bom,1875,depends on rejected item_master,1,,2
+bom,1877,depends on rejected item_master,1,,2
+bom,1878,depends on rejected item_master,1,,2
+bom,1896,depends on rejected item_master,1,,2
+bom,1910,depends on rejected item_master,1,,2
+bom,2004,depends on rejected item_master,1,,2
+bom,2008,depends on rejected item_master,1,,2
+bom,2024,depends on rejected item_master,1,,2
+bom,2028,depends on rejected item_master,1,,2
+bom,2129,depends on rejected item_master,1,,2
+bom,2152,depends on rejected item_master,1,,2
+bom,2158,depends on rejected item_master,1,,2
+bom,2172,depends on rejected item_master,1,,2
+bom,2174,depends on rejected item_master,1,,2
+bom,2178,depends on rejected item_master,1,,2
+bom,2330,depends on rejected item_master,1,,2
+bom,2334,depends on rejected item_master,1,,2
+bom,2336,depends on rejected item_master,1,,2
+bom,2341,depends on rejected item_master,1,,2
+bom,2346,depends on rejected item_master,1,,2
+bom,2420,depends on rejected item_master,1,,2
+bom,2423,depends on rejected item_master,1,,2
+bom,2424,depends on rejected item_master,1,,2
+bom,2468,depends on rejected item_master,1,,2
+bom,2480,depends on rejected item_master,1,,2
+bom,2520,depends on rejected item_master,1,,2
+bom,2535,depends on rejected item_master,1,,2
+bom,2537,depends on rejected item_master,1,,2
+bom,2538,depends on rejected item_master,1,,2
+bom,2556,depends on rejected item_master,1,,2
+bom,2701,depends on rejected item_master,1,,2
+bom,2746,depends on rejected item_master,1,,2
+bom,2749,depends on rejected item_master,1,,2
+bom,2753,depends on rejected item_master,1,,2
+bom,2756,depends on rejected item_master,1,,2
+bom,2807,depends on rejected item_master,1,,2
+bom,2901,depends on rejected item_master,1,,2
+bom,3001,depends on rejected item_master,1,,2
+bom,3021,depends on rejected item_master,1,,2
+bom,3080,depends on rejected item_master,1,,2
+bom,3086,depends on rejected item_master,1,,2
+bom,3126,depends on rejected item_master,1,,2
+bom,3128,depends on rejected item_master,1,,2
+bom,3169,depends on rejected item_master,1,,2
+bom,3184,depends on rejected item_master,1,,2
+bom,3186,depends on rejected item_master,1,,2
+bom,3187,depends on rejected item_master,1,,2
+bom,3205,depends on rejected item_master,1,,2
+bom,3229,depends on rejected item_master,1,,2
+bom,3242,depends on rejected item_master,1,,2
+bom,3243,depends on rejected item_master,1,,2
+bom,3248,depends on rejected item_master,1,,2
+bom,3253,depends on rejected item_master,1,,2
+bom,3257,depends on rejected item_master,1,,2
+bom,3269,depends on rejected item_master,1,,2
+bom,3276,depends on rejected item_master,1,,2
+bom,3331,depends on rejected item_master,1,,2
+bom,3334,depends on rejected item_master,1,,2
+bom,3336,depends on rejected item_master,1,,2
+bom,3339,depends on rejected item_master,1,,2
+bom,3378,depends on rejected item_master,1,,2
+bom,3382,depends on rejected item_master,1,,2
+bom,3383,depends on rejected item_master,1,,2
+bom,3432,depends on rejected item_master,1,,2
+bom,3447,depends on rejected item_master,1,,2
+bom,3449,depends on rejected item_master,1,,2
+bom,3450,depends on rejected item_master,1,,2
+bom,3468,depends on rejected item_master,1,,2
+bom,465,depends on rejected item_master,1,,2
+bom,555,depends on rejected item_master,1,,2
+bom,2035,depends on rejected item_master,1,,2
+bom,2101,depends on rejected item_master,1,,2
+bom,2349,depends on rejected item_master,1,,2
+bom,2437,depends on rejected item_master,1,,2
+bom,2811,depends on rejected item_master,1,,2
+bom,2869,depends on rejected item_master,1,,2
+bom,3261,depends on rejected item_master,1,,2
+bom,3263,depends on rejected item_master,1,,2
+inventory,381|1|C|30,depends on rejected item_master,1,163.0,2
+inventory,381|6|R|23,depends on rejected item_master,1,270.0,2
+inventory,381|50|E|23,depends on rejected item_master,1,356.0,2
+inventory,408|1|F|7,depends on rejected item_master,1,417.0,2
+inventory,408|6|G|9,depends on rejected item_master,1,344.0,2
+inventory,408|50|T|7,depends on rejected item_master,1,296.0,2
+inventory,753|7|N/A|0,depends on rejected item_master,1,112.0,2
+inventory,753|60|N/A|0,depends on rejected item_master,1,51.0,2
+inventory,771|7|N/A|0,depends on rejected item_master,1,49.0,2
+inventory,771|60|N/A|0,depends on rejected item_master,1,100.0,2
+inventory,850|7|N/A|0,depends on rejected item_master,1,144.0,2
+inventory,876|7|N/A|0,depends on rejected item_master,1,0.0,2
+inventory,883|7|N/A|0,depends on rejected item_master,1,36.0,2
+inventory,923|6|L|18,depends on rejected item_master,1,262.0,2
+inventory,923|50|R|18,depends on rejected item_master,1,240.0,2
+inventory,981|7|N/A|0,depends on rejected item_master,1,86.0,2
+inventory,981|60|N/A|0,depends on rejected item_master,1,67.0,2
+inventory,985|7|N/A|0,depends on rejected item_master,1,60.0,2
+inventory,985|60|N/A|0,depends on rejected item_master,1,104.0,2
+inventory,988|7|N/A|0,depends on rejected item_master,1,78.0,2
+inventory,988|60|N/A|0,depends on rejected item_master,1,116.0,2
+inventory,990|7|N/A|0,depends on rejected item_master,1,86.0,2
+inventory,990|60|N/A|0,depends on rejected item_master,1,67.0,2
+info_record,381|1536,depends on rejected item_master,1,,2
+info_record,381|1562,depends on rejected item_master,1,,2
+info_record,381|1656,depends on rejected item_master,1,,2
+info_record,408|1616,depends on rejected item_master,1,,2
+info_record,408|1672,depends on rejected item_master,1,,2
+info_record,408|1686,depends on rejected item_master,1,,2
+info_record,850|1594,depends on rejected item_master,1,,2
+info_record,876|1546,depends on rejected item_master,1,,2
+info_record,883|1636,depends on rejected item_master,1,,2
+info_record,923|1652,depends on rejected item_master,1,,2
+routing,753|7,depends on rejected item_master,1,,2
+routing,771|7,depends on rejected item_master,1,,2
+routing,981|7,depends on rejected item_master,1,,2
+routing,985|7,depends on rejected item_master,1,,2
+routing,988|7,depends on rejected item_master,1,,2
+routing,990|7,depends on rejected item_master,1,,2
+po_line,7624,depends on rejected item_master,1,,2
+po_line,7718,depends on rejected item_master,1,,2
+po_line,7759,depends on rejected item_master,1,,2
+po_line,7766,depends on rejected item_master,1,,2
+po_line,8808,depends on rejected item_master,1,,2
+po_line,8837,depends on rejected item_master,1,,2
+po_line,8844,depends on rejected item_master,1,,2
+so_line,121004,depends on rejected item_master,1,,2
+so_line,121007,depends on rejected item_master,1,,2
+so_line,121009,depends on rejected item_master,1,,2
+so_line,121015,depends on rejected item_master,1,,2
+so_line,121029,depends on rejected item_master,1,,2
+so_line,121072,depends on rejected item_master,1,,2
+so_line,121081,depends on rejected item_master,1,,2
+so_line,121084,depends on rejected item_master,1,,2
+so_line,121087,depends on rejected item_master,1,,2
+so_line,121115,depends on rejected item_master,1,,2
+so_line,121128,depends on rejected item_master,1,,2
+so_line,121138,depends on rejected item_master,1,,2
+so_line,121146,depends on rejected item_master,1,,2
+so_line,121151,depends on rejected item_master,1,,2
+so_line,121160,depends on rejected item_master,1,,2
+so_line,121182,depends on rejected item_master,1,,2
+so_line,121222,depends on rejected item_master,1,,2
+so_line,121245,depends on rejected item_master,1,,2
+so_line,121297,depends on rejected item_master,1,,2
+so_line,121298,depends on rejected item_master,1,,2
+so_line,121300,depends on rejected item_master,1,,2
+so_line,121303,depends on rejected item_master,1,,2
+info_record,341|1614,depends on rejected vendor,1,,2
+info_record,342|1614,depends on rejected vendor,1,,2
+info_record,343|1614,depends on rejected vendor,1,,2
+info_record,344|1614,depends on rejected vendor,1,,2
+info_record,345|1614,depends on rejected vendor,1,,2
+info_record,346|1614,depends on rejected vendor,1,,2
+info_record,347|1614,depends on rejected vendor,1,,2
+info_record,348|1614,depends on rejected vendor,1,,2
+info_record,349|1614,depends on rejected vendor,1,,2
+info_record,524|1626,depends on rejected vendor,1,,2
+info_record,842|1518,depends on rejected vendor,1,,2
+info_record,843|1518,depends on rejected vendor,1,,2
+info_record,844|1518,depends on rejected vendor,1,,2
+info_record,845|1518,depends on rejected vendor,1,,2
+info_record,846|1518,depends on rejected vendor,1,,2
+info_record,847|1518,depends on rejected vendor,1,,2
+info_record,848|1518,depends on rejected vendor,1,,2
+info_record,908|1570,depends on rejected vendor,1,,2
+info_record,909|1570,depends on rejected vendor,1,,2
+info_record,913|1570,depends on rejected vendor,1,,2
+po_header,3441,depends on rejected vendor,1,,2
+po_header,3492,depends on rejected vendor,1,,2
+po_header,3495,depends on rejected vendor,1,,2
+po_header,3520,depends on rejected vendor,1,,2
+po_header,4006,depends on rejected vendor,1,,2
+po_line,7603,depends on rejected po_header,1,,2
+po_line,7604,depends on rejected po_header,1,,2
+po_line,7723,depends on rejected po_header,1,,2
+po_line,7724,depends on rejected po_header,1,,2
+po_line,7729,depends on rejected po_header,1,,2
+po_line,7778,depends on rejected po_header,1,,2
+po_line,7779,depends on rejected po_header,1,,2
+po_line,7780,depends on rejected po_header,1,,2
+po_line,8800,depends on rejected po_header,1,,2
+po_line,8801,depends on rejected po_header,1,,2
+po_line,8802,depends on rejected po_header,1,,2
+po_line,8803,depends on rejected po_header,1,,2
+po_line,8804,depends on rejected po_header,1,,2
+po_line,8805,depends on rejected po_header,1,,2
+po_line,8806,depends on rejected po_header,1,,2

@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request triage</title>
+<style>
+:root { color-scheme: light; --page: #f9f9f9; --surface: #fff; --ink: #191919; --ink-2: #666; --line: rgba(11,11,11,.12); --accent: #257de0; --warn: #fbb315; }
+@media (prefers-color-scheme: dark) { :root { color-scheme: dark; --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink-2: #9c9c9c; --line: rgba(255,255,255,.14); --accent: #338ced; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 20px 48px; }
+h1 { font-size: 22px; margin: 0 0 4px; }
+h2 { font-size: 15px; margin: 0 0 8px; }
+.muted { color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-top: 16px; }
+textarea { width: 100%; min-height: 88px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px; }
+button { font: inherit; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.route { font-size: 28px; font-weight: 600; }
+.bar { display: grid; grid-template-columns: 90px 1fr 48px; gap: 8px; align-items: center; margin: 3px 0; }
+.track { background: var(--line); border-radius: 4px; height: 10px; }
+.fill { background: var(--accent); border-radius: 4px; height: 10px; }
+.flag { display: inline-block; border: 1px solid var(--warn); border-radius: 12px; padding: 1px 10px; margin: 0 6px 6px 0; font-size: 12px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+td, th { text-align: left; padding: 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Request triage</h1>
+  <p class="muted">Describe what you need. The tool suggests whether it is a job for analytics, automation or AI. It runs in this page; nothing is sent anywhere.</p>
+  <div class="card">
+    <label for="request">Your request</label>
+    <textarea id="request" placeholder="For example: send buyers a list of late orders every morning"></textarea>
+    <div class="row">
+      <button type="button" class="primary" id="go">Sort request</button>
+      <button type="button" class="example">Which vendors shipped late last quarter?</button>
+      <button type="button" class="example">Read supplier invoices and pull out the totals</button>
+      <button type="button" class="example">Lock the price list at month end</button>
+    </div>
+  </div>
+  <div class="card" id="result" hidden aria-live="polite"></div>
+  <div class="card" id="log" hidden>
+    <h2>Sorted in this session</h2>
+    <table><thead><tr><th>Request</th><th>Route</th><th>Confidence</th><th>Checks</th></tr></thead><tbody id="rows"></tbody></table>
+    <div class="row"><button type="button" id="export">Download CSV</button></div>
+  </div>
+  <p class="muted" id="tested"></p>
+</main>
+<script type="application/json" id="bundle">/*BUNDLE*/</script>
+<script>
+/*CLASSIFY*/
+</script>
+<script>
+'use strict';
+const bundle = JSON.parse(document.getElementById('bundle').textContent);
+const NEXT = {
+  analytics: 'Write down the question and the decision it feeds, then check the data is already in the warehouse.',
+  automation: 'Write the rule as "when this, do that", list the exceptions and name who handles them.',
+  ai: 'Agree the baseline it has to beat, what happens when it is wrong, and who checks it.',
+  'needs review': 'The tool is not sure. A person should read it and ask what will be done with the result.',
+};
+const LABEL = { analytics: 'Analytics', automation: 'Automation', ai: 'AI', 'needs review': 'Needs a person' };
+const history_ = [];
+const node = (tag, text, cls) => {
+  const out = document.createElement(tag);
+  if (text !== undefined) out.textContent = text;
+  if (cls) out.className = cls;
+  return out;
+};
+
+function show() {
+  const text = document.getElementById('request').value.trim();
+  const box = document.getElementById('result');
+  if (!text) { box.hidden = true; return; }
+  const r = classify(bundle, text);
+  box.hidden = false;
+  box.replaceChildren(node('div', 'Suggested route', 'muted'), node('div', LABEL[r.route], 'route'));
+  bundle.rules.classes.forEach((name, i) => {
+    const row = node('div', undefined, 'bar');
+    const track = node('div', undefined, 'track');
+    const fill = node('div', undefined, 'fill');
+    fill.style.width = `${(100 * r.probabilities[i]).toFixed(0)}%`;
+    track.append(fill);
+    row.append(node('span', LABEL[name]), track, node('span', `${(100 * r.probabilities[i]).toFixed(0)}%`));
+    box.append(row);
+  });
+  box.append(node('p', NEXT[r.route]));
+  box.append(node('p', r.signals.length ? `Signals seen: ${r.signals.join('; ')}.` : 'No rule matched; the answer rests on the text model alone.', 'muted'));
+  if (r.flags.length) {
+    const flags = node('div');
+    flags.append(node('div', 'Send to governance review before building:'));
+    r.flags.forEach((f) => flags.append(node('span', `⚠ ${f}`, 'flag')));
+    box.append(flags);
+  }
+  history_.unshift({ text, route: r.route, confidence: r.confidence, flags: r.flags.join('; ') });
+  const body = document.getElementById('rows');
+  body.replaceChildren(...history_.map((h) => {
+    const tr = node('tr');
+    tr.append(node('td', h.text), node('td', LABEL[h.route]), node('td', `${(100 * h.confidence).toFixed(0)}%`), node('td', h.flags));
+    return tr;
+  }));
+  document.getElementById('log').hidden = false;
+}
+
+document.getElementById('go').addEventListener('click', show);
+document.getElementById('request').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) show();
+});
+document.querySelectorAll('.example').forEach((b) => b.addEventListener('click', () => {
+  document.getElementById('request').value = b.textContent;
+  show();
+}));
+document.getElementById('export').addEventListener('click', () => {
+  // A leading =, +, - or @ would run as a formula when the file is opened in a spreadsheet.
+  const quote = (v) => `"${String(v).replace(/^([=+\-@])/, "'$1").replaceAll('"', '""')}"`;
+  const lines = [['request', 'route', 'confidence', 'checks'], ...history_.map((h) => [h.text, h.route, h.confidence.toFixed(2), h.flags])];
+  const link = node('a');
+  link.href = URL.createObjectURL(new Blob([lines.map((l) => l.map(quote).join(',')).join('\n')], { type: 'text/csv' }));
+  link.download = 'triage.csv';
+  link.click();
+  URL.revokeObjectURL(link.href);
+});
+const t = bundle.tested;
+document.getElementById('tested').textContent =
+  `Tested on ${t.requests} hand-written requests: it answered ${t.answered_pct}% of them itself and was right on ${t.accuracy_when_answered_pct}% of those. Expect less on real requests.`;
+</script>
+</body>
+</html>

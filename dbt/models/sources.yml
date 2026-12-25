@@ -1,0 +1,41 @@
+version: 2
+sources:
+  - name: raw_mfg
+    description: Manufacturing. SAP-style tables from mock load 3, plus corrected order history.
+    tables:
+      - {name: sap_mara}
+      - {name: sap_makt}
+      - {name: sap_marc}
+      - {name: sap_mbew}
+      - {name: sap_konp}
+      - {name: sap_mard}
+      - {name: sap_lfa1}
+      - {name: sap_eina}
+      - {name: sap_eine}
+      - {name: sap_kna1}
+      - {name: sap_mast}
+      - {name: sap_stko}
+      - {name: sap_stpo}
+      - {name: sap_crhd}
+      - {name: hist_location}
+      - {name: sap_ekko}
+      - {name: sap_ekpo}
+      - {name: sap_vbak}
+      - {name: sap_vbap}
+      - {name: hist_item_master}
+      - {name: hist_so_header}
+      - {name: hist_so_line}
+      - {name: hist_po_header}
+      - {name: hist_po_line}
+      - {name: hist_vendor}
+      - {name: hist_customer}
+      - {name: hist_work_order}
+      - {name: ref_territory}
+  - name: raw_retail
+    description: M5 Walmart data. Shares no products with the manufacturing schemas.
+    tables:
+      - {name: calendar}
+      - {name: sell_prices}
+      - {name: sales_wide}
+      - {name: sales_holdout_wide}
+      - {name: m5_weights}

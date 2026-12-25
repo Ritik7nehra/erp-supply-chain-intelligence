@@ -1,0 +1,16 @@
+domain,stage,checks,score_pct,weakest_pct,records_failed,weakest_check
+Bills of materials,after cleansing and stewardship,8,100.0,100.0,0,Component exists in the material master
+Bills of materials,as extracted,8,99.12,94.94,183,BOM unit matches the component's base unit
+Customers,current,1,95.25,95.25,942,Customer has a usable map location
+Materials,after cleansing and stewardship,11,96.98,67.79,168,Every item has a standard cost
+Materials,as extracted,11,94.5,60.84,318,Every item has a standard cost
+Purchasing,after cleansing and stewardship,5,99.98,99.92,7,Due date is not before the order date
+Purchasing,as extracted,5,99.67,98.7,35,Info record points to a known item and vendor
+Retail,current,4,100.0,100.0,0,"Days with sales have a shelf price for that store, item and week"
+Sales,after cleansing and stewardship,3,100.0,100.0,0,Line total equals quantity times net price
+Sales,as extracted,3,99.99,99.99,20,Line total equals quantity times net price
+Stock,after cleansing and stewardship,4,100.0,100.0,0,Stock is not negative
+Stock,as extracted,4,99.43,99.27,25,Stock is not negative
+Vendors,after cleansing and stewardship,2,100.0,100.0,0,Vendor appears once
+Vendors,as extracted,2,95.45,94.54,10,Vendor appears once
+Vendors,current,1,100.0,100.0,0,Vendor has a usable map location
