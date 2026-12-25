@@ -1,5 +1,5 @@
-# Only `local` has been run. The other two show how the same project would point
-# at a cloud warehouse; the SQL uses some DuckDB syntax and would need changes.
+# `local` is the default. `snowflake` is run by `make snowflake` (pipeline/load_snowflake.py).
+# `bigquery` only shows how the project would point there; it has not been run.
 scip:
   target: local
   outputs:
@@ -12,12 +12,12 @@ scip:
     snowflake:
       type: snowflake
       account: "{{ env_var('SNOWFLAKE_ACCOUNT', '') }}"
-      user: "{{ env_var('SNOWFLAKE_USER', '') }}"
-      authenticator: externalbrowser
-      role: "{{ env_var('SNOWFLAKE_ROLE', 'TRANSFORMER') }}"
-      warehouse: "{{ env_var('SNOWFLAKE_WAREHOUSE', 'TRANSFORMING') }}"
-      database: "{{ env_var('SNOWFLAKE_DATABASE', 'SCIP') }}"
-      schema: public
+      user: SCIP_LOADER
+      private_key_path: "{{ env_var('SNOWFLAKE_PRIVATE_KEY_PATH', '') }}"
+      role: SCIP_ROLE
+      warehouse: SCIP_WH
+      database: SCIP
+      schema: ANALYTICS
       threads: 4
     bigquery:
       type: bigquery

@@ -3,8 +3,8 @@
 with sold as (
     select material_id, sum(quantity) as qty
     from {{ ref('fct_sales_order_line') }}
-    where order_date > date '{{ var("cutover_date") }}' - interval '{{ var("history_days") }} days'
-      and order_date <= date '{{ var("cutover_date") }}'
+    where order_date > cast('{{ var("cutover_date") }}' as date) - {{ var("history_days") }}
+      and order_date <= cast('{{ var("cutover_date") }}' as date)
     group by 1
 ),
 dependent as (
@@ -30,7 +30,7 @@ joined as (
         coalesce(k.stock_value, 0)                                      as stock_value,
         coalesce(sold.qty, 0)                                           as direct_demand,
         coalesce(d.qty, 0)                                              as dependent_demand,
-        (coalesce(sold.qty, 0) + coalesce(d.qty, 0)) / {{ var("history_days") }}.0 as daily_demand
+        cast(coalesce(sold.qty, 0) + coalesce(d.qty, 0) as double) / {{ var("history_days") }} as daily_demand
     from {{ ref('dim_material') }} m
     left join stock k using (material_id)
     left join sold using (material_id)

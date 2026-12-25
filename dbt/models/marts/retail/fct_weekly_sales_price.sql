@@ -6,7 +6,7 @@ with weekly as (
            min(c.date) as week_start,
            sum(s.units) as units,
            count(*) as days,
-           max(cast(c.event_name is not null as int)) as has_event,
+           max(case when c.event_name is not null then 1 else 0 end) as has_event,
            sum(case d.state_id when 'CA' then c.snap_CA when 'TX' then c.snap_TX else c.snap_WI end) as snap_days
     from {{ ref('fct_daily_sales') }} s
     join {{ ref('dim_calendar') }} c using (day_index)

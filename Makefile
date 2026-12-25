@@ -1,7 +1,7 @@
 PY := .venv/bin/python
 AIRFLOW_ENV := AIRFLOW_HOME="$(CURDIR)/.airflow" AIRFLOW__CORE__DAGS_FOLDER="$(CURDIR)/orchestration/dags" AIRFLOW__CORE__LOAD_EXAMPLES=False
 
-.PHONY: setup data all prepare warehouse models reports test airflow-test
+.PHONY: setup data all prepare warehouse models reports test airflow-test snowflake-deps snowflake-setup snowflake
 
 setup:  ## create both Python environments (needs uv and Node)
 	uv venv --python 3.12 .venv
@@ -51,3 +51,12 @@ airflow-test:  ## run both DAGs once through Airflow
 	$(AIRFLOW_ENV) .venv-airflow/bin/airflow db migrate
 	$(AIRFLOW_ENV) .venv-airflow/bin/airflow dags test scip_daily
 	$(AIRFLOW_ENV) .venv-airflow/bin/airflow dags test scip_weekly
+
+snowflake-deps:
+	uv pip install --python .venv/bin/python -r requirements-snowflake.txt -c requirements.txt
+
+snowflake-setup:  ## once: make a key pair and the SQL to paste into Snowflake
+	$(PY) -m pipeline.snowflake_setup
+
+snowflake:  ## load Snowflake, build the dbt project there, compare with the local warehouse
+	$(PY) -m pipeline.load_snowflake

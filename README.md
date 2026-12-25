@@ -33,13 +33,35 @@ Power BI extracts (`dashboards/powerbi/data/`). `make data` downloads the source
 
 Thread and memory use are capped (`SCIP_THREADS`, default 6; `SCIP_MEMORY_LIMIT`, default 8GB).
 
+## Snowflake
+
+The same dbt project also builds on Snowflake. It has been run there: the dbt tests passed, and the column-by-column
+comparison with the local warehouse matched in full (`outputs/snowflake/comparison.csv`). To repeat it, after `make all`:
+
+```bash
+make snowflake-deps
+```
+
+```bash
+make snowflake-setup
+```
+
+```bash
+make snowflake
+```
+
+The second command makes a key pair in `~/.snowflake/scip/` and writes SQL for you to run in Snowflake. That SQL
+creates a service user limited to one database and one extra-small warehouse; no password is stored. The third uploads
+about 7 million raw rows (personal data already masked), runs `dbt build`, and compares every mart with the local
+one, writing `outputs/snowflake/comparison.csv`.
+
 ## The seven steps
 
 | Step | Where | What is here | What is not |
 |---|---|---|---|
 | 1. Plan | `docs/01_plan/` | Requirements, process flows, source-to-target mapping, rules, backlog CSV | Nothing created in Jira or Confluence |
 | 2. Migrate | `pipeline/`, `outputs/` | Deliberate errors with a ledger, rules, 3 mock loads, reconciliation and cutover workbooks | SAP-*style* tables; nothing loaded into SAP |
-| 3. Model | `dbt/`, `orchestration/` | DuckDB warehouse, dbt models and tests, Airflow DAGs | Not run on Snowflake or BigQuery |
+| 3. Model | `dbt/`, `orchestration/` | DuckDB warehouse, dbt models and tests, Airflow DAGs; also built on Snowflake | Not run on BigQuery; Airflow does not schedule the Snowflake run |
 | 4. Integrate | `edi/` | EDI 850, 856, 810 writer, parser, validator and three-way match in JavaScript | Not checked by a trading partner or a commercial validator |
 | 5. Predict | `pipeline/forecast.py`, `elasticity.py`, `allocate.py`, `mrp.py` | Forecast, price sensitivity, stock allocation, material planning | No price experiments |
 | 6. Report | `dashboards/` | Self-contained dashboard with map; CSV extracts, DAX and guides for Power BI and Looker Studio | No Power BI or Looker Studio report was built |

@@ -4,10 +4,10 @@
 with recursive lines as (
     select parent_material_id, component_material_id, quantity_per
     from {{ ref('stg_bom_item') }}
-    where valid_from <= date '{{ var("cutover_date") }}'
-      and valid_to   >= date '{{ var("cutover_date") }}'
+    where valid_from <= cast('{{ var("cutover_date") }}' as date)
+      and valid_to   >= cast('{{ var("cutover_date") }}' as date)
 ),
-walk as (
+walk (top_material_id, component_material_id, quantity, depth) as (
     select
         parent_material_id  as top_material_id,
         component_material_id,
