@@ -1,6 +1,6 @@
 select
     a.LIFNR                      as vendor_id,
-    concat_ws('', a.NAME1, a.NAME2) as vendor_name,
+    concat_ws('', coalesce(a.NAME1, ''), coalesce(a.NAME2, '')) as vendor_name,
     a.ORT01                      as city,
     a.REGIO                      as region,
     a.LAND1                      as country,

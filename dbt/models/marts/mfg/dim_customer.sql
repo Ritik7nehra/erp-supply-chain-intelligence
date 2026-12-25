@@ -2,7 +2,7 @@
 select
     a.KUNNR                                            as customer_id,
     case a.KTOKD when 'ZSTR' then 'Store' else 'Individual' end as customer_type,
-    nullif(concat_ws('', a.NAME1, a.NAME2), '')        as store_name,
+    nullif(concat_ws('', coalesce(a.NAME1, ''), coalesce(a.NAME2, '')), '')        as store_name,
     a.ORT01                                            as city,
     a.REGIO                                            as region,
     a.LAND1                                            as country,
