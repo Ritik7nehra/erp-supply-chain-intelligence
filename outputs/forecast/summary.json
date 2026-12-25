@@ -1,0 +1,62 @@
+{
+  "chosen": "ensemble",
+  "members": [
+    {
+      "name": "poisson",
+      "rows": 3000000,
+      "lookback": 730,
+      "iterations": 300,
+      "learning_rate": 0.08,
+      "leaves": 127,
+      "min_leaf": 200,
+      "weighted": false
+    },
+    {
+      "name": "poisson_1y",
+      "rows": 3000000,
+      "lookback": 365,
+      "iterations": 300,
+      "learning_rate": 0.08,
+      "leaves": 127,
+      "min_leaf": 200,
+      "weighted": false
+    },
+    {
+      "name": "poisson_weighted",
+      "rows": 3000000,
+      "lookback": 730,
+      "iterations": 300,
+      "learning_rate": 0.08,
+      "leaves": 127,
+      "min_leaf": 200,
+      "weighted": true
+    },
+    {
+      "name": "poisson_small",
+      "rows": 3000000,
+      "lookback": 730,
+      "iterations": 250,
+      "learning_rate": 0.08,
+      "leaves": 63,
+      "min_leaf": 200,
+      "weighted": false
+    }
+  ],
+  "best_single": "poisson_weighted",
+  "best_single_holdout_wrmsse": 0.6251,
+  "validation_windows": 4,
+  "holdout_window": "d_1942..d_1969",
+  "holdout_wrmsse": 0.5926,
+  "best_baseline": "weekday average, 8 weeks",
+  "best_baseline_wrmsse": 0.753,
+  "seasonal_naive_wrmsse": 0.847,
+  "holdout_bias_pct": 2.82,
+  "validation_wrmsse": {
+    "ensemble": 0.5872,
+    "poisson": 0.5998,
+    "poisson_1y": 0.5936,
+    "poisson_small": 0.6073,
+    "poisson_weighted": 0.5876
+  },
+  "minutes": 8.5
+}

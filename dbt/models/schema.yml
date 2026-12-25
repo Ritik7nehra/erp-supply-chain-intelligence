@@ -1,0 +1,148 @@
+version: 2
+
+models:
+  - name: stg_material
+    description: SAP material views joined to one row per material.
+    columns:
+      - {name: material_id, tests: [unique, not_null]}
+      - name: material_type
+        tests:
+          - accepted_values: {arguments: {values: [FERT, HALB, HAWA, ROH]}}
+      - {name: base_uom, tests: [not_null]}
+  - name: dim_material
+    description: Material dimension with product category.
+    columns:
+      - {name: material_id, description: 18-character SAP material number., tests: [unique, not_null]}
+      - {name: description, tests: [not_null]}
+      - {name: standard_cost, tests: [not_null]}
+  - name: dim_vendor
+    description: Vendor dimension with location.
+    columns:
+      - {name: vendor_id, tests: [unique, not_null]}
+  - name: dim_customer
+    description: Customer dimension. Individuals are not identifiable by name or street.
+    columns:
+      - {name: customer_id, tests: [unique, not_null]}
+  - name: stg_bom_item
+    description: BOM lines as parent and component.
+    columns:
+      - name: parent_material_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: component_material_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - {name: quantity_per, tests: [not_null]}
+  - name: fct_sales_order_line
+    description: One row per sales order line, full history.
+    columns:
+      - {name: so_line_id, tests: [unique, not_null]}
+      - name: material_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: customer_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_id}}
+  - name: fct_purchase_order_line
+    description: One row per purchase order line, full history.
+    columns:
+      - {name: po_line_id, tests: [unique, not_null]}
+      - name: material_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: vendor_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_vendor'), field: vendor_id}}
+  - name: fct_work_order
+    description: One row per work order.
+    columns:
+      - {name: work_order_id, tests: [unique, not_null]}
+  - name: fct_inventory
+    description: Stock by material and storage location, valued at standard cost.
+    columns:
+      - name: material_id
+        tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - {name: quantity, tests: [not_null]}
+  - name: bom_exploded
+    description: All components under each assembly with total quantity per unit.
+  - name: mart_inventory_health
+    description: Stock position against demand (direct sales plus BOM-driven).
+    columns:
+      - {name: material_id, tests: [unique, not_null]}
+      - name: stock_status
+        tests:
+          - accepted_values:
+              arguments: {values: [Out of stock, Below reorder point, No demand, Excess, Healthy]}
+  - name: mart_vendor_scorecard
+    description: Spend, on-time shipping and rejection rate per vendor.
+    columns:
+      - {name: vendor_id, tests: [unique, not_null]}
+  - name: mart_monthly_sales
+    description: Sales by month, category, territory and channel.
+
+  - name: dim_item
+    description: M5 items.
+    columns:
+      - {name: item_id, tests: [unique, not_null]}
+  - name: dim_store
+    description: M5 stores.
+    columns:
+      - {name: store_id, tests: [unique, not_null]}
+  - name: dim_calendar
+    description: M5 calendar with events and SNAP days.
+    columns:
+      - {name: d, tests: [unique, not_null]}
+      - {name: day_index, tests: [unique, not_null]}
+  - name: fct_daily_sales
+    description: Units sold per item, store and day.
+    columns:
+      - {name: units, tests: [not_null]}
+      - name: store_id
+        tests:
+          - relationships: {arguments: {to: ref('dim_store'), field: store_id}}
+  - name: fct_weekly_sales_price
+    description: Weekly units and shelf price for weeks the item was on sale.
+    columns:
+      - {name: sell_price, tests: [not_null]}
+  - name: mart_store_month
+    description: Units and revenue by month, store and department.
+
+unit_tests:
+  - name: inventory_health_status
+    description: Each stock status is assigned by the intended rule.
+    model: mart_inventory_health
+    overrides: {vars: {cutover_date: "2025-07-01", history_days: 10}}
+    given:
+      - input: ref('fct_sales_order_line')
+        rows:
+          - {material_id: a, quantity: 100, order_date: "2025-06-25"}
+          - {material_id: b, quantity: 10, order_date: "2025-06-25"}
+          - {material_id: c, quantity: 1, order_date: "2025-06-25"}
+          - {material_id: e, quantity: 500, order_date: "2024-01-01"}
+      - input: ref('bom_exploded')
+        rows:
+          - {top_material_id: a, component_material_id: f, quantity_per_top: 2}
+      - input: ref('fct_inventory')
+        rows:
+          - {material_id: b, quantity: 5, stock_value: 5}
+          - {material_id: c, quantity: 900, stock_value: 900}
+          - {material_id: e, quantity: 50, stock_value: 50}
+          - {material_id: f, quantity: 1000, stock_value: 1000}
+      - input: ref('dim_material')
+        rows:
+          - {material_id: a, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: b, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: c, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: e, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: f, reorder_point: 10, is_flagged_for_deletion: false}
+    expect:
+      rows:
+        - {material_id: a, stock_status: Out of stock, dependent_demand: 0}
+        - {material_id: b, stock_status: Below reorder point, dependent_demand: 0}
+        - {material_id: c, stock_status: Excess, dependent_demand: 0}
+        - {material_id: e, stock_status: No demand, dependent_demand: 0}
+        - {material_id: f, stock_status: Healthy, dependent_demand: 200}

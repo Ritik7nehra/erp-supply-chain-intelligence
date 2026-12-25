@@ -1,0 +1,17 @@
+{
+  "optimised_vs_by_forecast_pct": {
+    "tight (80% of forecast)": 0.025,
+    "matched (100%)": 0.019,
+    "ample (120%)": 0.052
+  },
+  "optimised_vs_recent_sales_pct": {
+    "tight (80% of forecast)": 0.914,
+    "matched (100%)": 1.233,
+    "ample (120%)": 1.602
+  },
+  "optimised_vs_equal_pct": {
+    "tight (80% of forecast)": 11.45,
+    "matched (100%)": 12.71,
+    "ample (120%)": 11.98
+  }
+}

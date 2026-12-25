@@ -1,0 +1,17 @@
+.venv/
+.venv-airflow/
+.airflow/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+outputs/**/*.duckdb
+dbt/target/
+dbt/logs/
+logs/
+.DS_Store
+.claude/
+warehouse/
+# Row-level extracts: rebuilt by `make all`. Kept out because they are large and include Walmart M5 data.
+dashboards/powerbi/data/
+outputs/forecast/*.parquet

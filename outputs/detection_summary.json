@@ -1,0 +1,19 @@
+[
+  {
+    "injected":239,
+    "caught":207,
+    "detection_pct":86.6,
+    "detectable_injected":194,
+    "detectable_caught_pct":100.0,
+    "new_findings":381,
+    "precision_pct":66.7,
+    "knock_on_findings":127,
+    "false_alarms":0,
+    "baseline_findings":211,
+    "seeds":20,
+    "detection_min":84.9,
+    "detection_max":87.4,
+    "detection_mean":86.3,
+    "false_alarms_max":2
+  }
+]

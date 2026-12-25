@@ -1,0 +1,33 @@
+Issue Id,Parent,Issue Type,Summary,Description,Priority,Story Points,Labels
+1,,Epic,Plan the migration,Epic: Plan the migration,High,,erp-migration
+2,1,Story,Write requirements and scope,"Objectives, scope, stakeholders, risks with sign-off roles.",High,3,erp-migration
+3,1,Story,Map source to target,"Field-level mapping for every SAP-style table, with transform rules.",High,5,erp-migration
+4,1,Story,Draw process flows,"Migration, procure to pay, plan to produce and order to cash.",Medium,2,erp-migration
+5,1,Story,Agree data quality rules,Rule list with severity and owner.,High,3,erp-migration
+6,,Epic,Migrate and reconcile,Epic: Migrate and reconcile,High,,erp-migration
+7,6,Story,Extract legacy data,Typed extract that fails on unreadable values.,High,3,erp-migration
+8,6,Story,Build error injection and ledger,Known errors with an answer key for measuring the rules.,Medium,5,erp-migration
+9,6,Story,Run mock load 1,Load as is and publish rejects.,High,3,erp-migration
+10,6,Story,Add cleansing rules and run mock load 2,"Merge duplicates, derive units and costs.",High,8,erp-migration
+11,6,Story,Steward corrections and mock load 3,Correct flagged records and count high-value stock.,High,5,erp-migration
+12,6,Story,Reconcile and prepare cutover checklist,"Row balance, value bridge, sign-off workbook.",High,5,erp-migration
+13,,Epic,Warehouse,Epic: Warehouse,High,,erp-migration
+14,13,Story,Model staging and marts in dbt,Separate manufacturing and retail schemas.,High,8,erp-migration
+15,13,Story,Add dbt tests,"Keys, relationships and business rules.",High,3,erp-migration
+16,13,Story,Schedule with Airflow,Daily DAG with a reconciliation gate.,Medium,3,erp-migration
+17,,Epic,Integration,Epic: Integration,High,,erp-migration
+18,17,Story,"Generate EDI 850, 856 and 810",X12 004010 from open purchase orders.,Medium,5,erp-migration
+19,17,Story,Validate EDI and three-way match,"Envelope, segment and business checks.",Medium,5,erp-migration
+20,,Epic,Prediction,Epic: Prediction,High,,erp-migration
+21,20,Story,Forecast demand,28-day item-store forecast with baselines and WRMSSE.,High,8,erp-migration
+22,20,Story,Estimate price sensitivity,Elasticity with confidence intervals.,Medium,5,erp-migration
+23,20,Story,Allocate stock across stores,Split limited weekly supply to maximise expected revenue.,Medium,5,erp-migration
+24,,Epic,Reporting,Epic: Reporting,High,,erp-migration
+25,24,Story,Build executive dashboard,"Headline measures, trends and map.",High,5,erp-migration
+26,24,Story,Build self-service explorer,"Filter and export by category, store and time.",Medium,3,erp-migration
+27,24,Story,Prepare Power BI and Looker Studio pack,"Star schema exports, measures and build guide.",Low,3,erp-migration
+28,,Epic,Governance and AI,Epic: Governance and AI,High,,erp-migration
+29,28,Story,Publish data inventory,"Tables, columns, owners, classification and lineage.",Medium,3,erp-migration
+30,28,Story,Publish quality scorecard,Pass rate by dimension and mock load.,Medium,2,erp-migration
+31,28,Story,Build request triage tool,"Sort requests into AI, automation or analytics.",Medium,5,erp-migration
+32,28,Story,Draft ServiceNow integration,"Script include, business rule and import mapping.",Low,3,erp-migration

@@ -1,0 +1,23 @@
+ISA*00*          *00*          *ZZ*ADVWORKS       *ZZ*V1616          *250612*0600*U*00401*000000680*0*T*>~
+GS*PO*ADVWORKS*V1616*20250612*0600*680*X*004010~
+ST*850*0680~
+BEG*00*SA*3306**20250612~
+CUR*BY*USD~
+REF*VR*1616~
+DTM*002*20250626~
+N1*BY*Adventure Works Cycles*92*1000~
+N1*SE*Aurora Bike Center*92*1616~
+N3*65 Park Glen Court~
+N4*Port Orchard*WA*98366*US~
+PO1*1*3*EA*43.3440*PE*BP*LI-1201~
+PID*F****Internal Lock Washer 9~
+PO1*2*3*EA*39.0705*PE*BP*LI-1400~
+PID*F****Internal Lock Washer 5~
+PO1*3*3*EA*36.9705*PE*BP*LI-3800~
+PID*F****Internal Lock Washer 7~
+PO1*4*3*EA*41.2440*PE*BP*LI-5160~
+PID*F****Internal Lock Washer 6~
+CTT*4*12~
+SE*19*0680~
+GE*1*680~
+IEA*1*000000680~

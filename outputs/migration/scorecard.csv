@@ -1,0 +1,100 @@
+rule_id,table_name,rule,dimension,severity,records,failed,pass_pct,mock
+DQ-001,item_master,Item number is unique,uniqueness,reject,526,16,96.958,1
+DQ-002,item_master,Item description is unique,uniqueness,reject,526,18,96.578,1
+DQ-003,item_master,Base unit of measure is filled,completeness,reject,526,10,98.099,1
+DQ-004,item_master,Base unit of measure exists,validity,reject,526,8,98.479,1
+DQ-005,item_master,Description is filled,completeness,reject,526,5,99.049,1
+DQ-006,item_master,Standard cost is not negative,validity,reject,526,5,99.049,1
+DQ-007,item_master,Sellable items are priced at or above cost,consistency,warn,526,14,97.338,1
+DQ-008,item_master,Every item has a standard cost,completeness,warn,526,206,60.837,1
+DQ-009,item_master,Weight and weight unit come together,completeness,reject,526,8,98.479,1
+DQ-010,item_master,Cost is in line with the same subcategory,validity,warn,526,10,98.099,1
+DQ-033,item_master,No second item with the same attributes and a near-identical name,uniqueness,warn,526,18,96.578,1
+DQ-011,bom,Component exists in the material master,integrity,reject,2590,10,99.614,1
+DQ-012,bom,Parent exists in the material master,integrity,reject,2590,6,99.768,1
+DQ-013,bom,"No item is its own component, directly or indirectly",consistency,reject,2590,10,99.614,1
+DQ-014,bom,Component quantity is positive,validity,reject,2590,8,99.691,1
+DQ-015,bom,A component appears once per parent and start date,uniqueness,reject,2590,10,99.614,1
+DQ-016,bom,Unit of measure is filled and exists,validity,reject,2590,8,99.691,1
+DQ-017,bom,BOM unit matches the component's base unit,consistency,reject,2590,131,94.942,1
+DQ-018,bom,Quantity above 50 needs engineering review,validity,warn,2590,0,100.0,1
+DQ-019,inventory,Stock is not negative,validity,reject,1099,8,99.272,1
+DQ-020,inventory,Stock belongs to a known item,integrity,reject,1099,8,99.272,1
+DQ-021,inventory,One stock row per item and bin,uniqueness,reject,1099,8,99.272,1
+DQ-022,inventory,Bin quantity is plausible for the item,validity,warn,1099,1,99.909,1
+DQ-023,vendor,Vendor appears once,uniqueness,reject,110,6,94.545,1
+DQ-024,vendor,"Vendor has a city, postal code and country",completeness,reject,110,4,96.364,1
+DQ-025,info_record,Info record points to a known item and vendor,integrity,reject,460,6,98.696,1
+DQ-026,po_line,Due date is not before the order date,consistency,warn,8845,15,99.83,1
+DQ-027,po_line,Line total equals quantity times price,consistency,reject,8845,8,99.91,1
+DQ-028,po_line,Line has a purchase order and a known item,integrity,reject,8845,6,99.932,1
+DQ-029,so_line,Line total equals quantity times net price,consistency,reject,121317,14,99.988,1
+DQ-030,so_line,Order quantity is positive,validity,reject,121317,6,99.995,1
+DQ-031,po_header,Purchase order has a known vendor,integrity,reject,4012,0,100.0,1
+DQ-032,so_header,Sales order has a known customer,integrity,reject,31465,0,100.0,1
+DQ-001,item_master,Item number is unique,uniqueness,reject,508,0,100.0,2
+DQ-002,item_master,Item description is unique,uniqueness,reject,508,0,100.0,2
+DQ-003,item_master,Base unit of measure is filled,completeness,reject,508,0,100.0,2
+DQ-004,item_master,Base unit of measure exists,validity,reject,508,0,100.0,2
+DQ-005,item_master,Description is filled,completeness,reject,508,5,99.016,2
+DQ-006,item_master,Standard cost is not negative,validity,reject,508,5,99.016,2
+DQ-007,item_master,Sellable items are priced at or above cost,consistency,warn,508,14,97.244,2
+DQ-008,item_master,Every item has a standard cost,completeness,warn,508,167,67.126,2
+DQ-009,item_master,Weight and weight unit come together,completeness,reject,508,8,98.425,2
+DQ-010,item_master,Cost is in line with the same subcategory,validity,warn,508,11,97.835,2
+DQ-033,item_master,No second item with the same attributes and a near-identical name,uniqueness,warn,508,3,99.409,2
+DQ-011,bom,Component exists in the material master,integrity,reject,2580,10,99.612,2
+DQ-012,bom,Parent exists in the material master,integrity,reject,2580,6,99.767,2
+DQ-013,bom,"No item is its own component, directly or indirectly",consistency,reject,2580,10,99.612,2
+DQ-014,bom,Component quantity is positive,validity,reject,2580,8,99.69,2
+DQ-015,bom,A component appears once per parent and start date,uniqueness,reject,2580,0,100.0,2
+DQ-016,bom,Unit of measure is filled and exists,validity,reject,2580,0,100.0,2
+DQ-017,bom,BOM unit matches the component's base unit,consistency,reject,2580,8,99.69,2
+DQ-018,bom,Quantity above 50 needs engineering review,validity,warn,2580,0,100.0,2
+DQ-019,inventory,Stock is not negative,validity,reject,1091,8,99.267,2
+DQ-020,inventory,Stock belongs to a known item,integrity,reject,1091,8,99.267,2
+DQ-021,inventory,One stock row per item and bin,uniqueness,reject,1091,0,100.0,2
+DQ-022,inventory,Bin quantity is plausible for the item,validity,warn,1091,1,99.908,2
+DQ-023,vendor,Vendor appears once,uniqueness,reject,104,0,100.0,2
+DQ-024,vendor,"Vendor has a city, postal code and country",completeness,reject,104,4,96.154,2
+DQ-025,info_record,Info record points to a known item and vendor,integrity,reject,460,6,98.696,2
+DQ-026,po_line,Due date is not before the order date,consistency,warn,8845,15,99.83,2
+DQ-027,po_line,Line total equals quantity times price,consistency,reject,8845,8,99.91,2
+DQ-028,po_line,Line has a purchase order and a known item,integrity,reject,8845,6,99.932,2
+DQ-029,so_line,Line total equals quantity times net price,consistency,reject,121317,14,99.988,2
+DQ-030,so_line,Order quantity is positive,validity,reject,121317,6,99.995,2
+DQ-031,po_header,Purchase order has a known vendor,integrity,reject,4012,0,100.0,2
+DQ-032,so_header,Sales order has a known customer,integrity,reject,31465,0,100.0,2
+DQ-001,item_master,Item number is unique,uniqueness,reject,506,0,100.0,3
+DQ-002,item_master,Item description is unique,uniqueness,reject,506,0,100.0,3
+DQ-003,item_master,Base unit of measure is filled,completeness,reject,506,0,100.0,3
+DQ-004,item_master,Base unit of measure exists,validity,reject,506,0,100.0,3
+DQ-005,item_master,Description is filled,completeness,reject,506,0,100.0,3
+DQ-006,item_master,Standard cost is not negative,validity,reject,506,0,100.0,3
+DQ-007,item_master,Sellable items are priced at or above cost,consistency,warn,506,0,100.0,3
+DQ-008,item_master,Every item has a standard cost,completeness,warn,506,163,67.787,3
+DQ-009,item_master,Weight and weight unit come together,completeness,reject,506,0,100.0,3
+DQ-010,item_master,Cost is in line with the same subcategory,validity,warn,506,4,99.209,3
+DQ-033,item_master,No second item with the same attributes and a near-identical name,uniqueness,warn,506,1,99.802,3
+DQ-011,bom,Component exists in the material master,integrity,reject,2576,0,100.0,3
+DQ-012,bom,Parent exists in the material master,integrity,reject,2576,0,100.0,3
+DQ-013,bom,"No item is its own component, directly or indirectly",consistency,reject,2576,0,100.0,3
+DQ-014,bom,Component quantity is positive,validity,reject,2576,0,100.0,3
+DQ-015,bom,A component appears once per parent and start date,uniqueness,reject,2576,0,100.0,3
+DQ-016,bom,Unit of measure is filled and exists,validity,reject,2576,0,100.0,3
+DQ-017,bom,BOM unit matches the component's base unit,consistency,reject,2576,0,100.0,3
+DQ-018,bom,Quantity above 50 needs engineering review,validity,warn,2576,0,100.0,3
+DQ-019,inventory,Stock is not negative,validity,reject,1091,0,100.0,3
+DQ-020,inventory,Stock belongs to a known item,integrity,reject,1091,0,100.0,3
+DQ-021,inventory,One stock row per item and bin,uniqueness,reject,1091,0,100.0,3
+DQ-022,inventory,Bin quantity is plausible for the item,validity,warn,1091,0,100.0,3
+DQ-023,vendor,Vendor appears once,uniqueness,reject,104,0,100.0,3
+DQ-024,vendor,"Vendor has a city, postal code and country",completeness,reject,104,0,100.0,3
+DQ-025,info_record,Info record points to a known item and vendor,integrity,reject,460,0,100.0,3
+DQ-026,po_line,Due date is not before the order date,consistency,warn,8845,7,99.921,3
+DQ-027,po_line,Line total equals quantity times price,consistency,reject,8845,0,100.0,3
+DQ-028,po_line,Line has a purchase order and a known item,integrity,reject,8845,0,100.0,3
+DQ-029,so_line,Line total equals quantity times net price,consistency,reject,121317,0,100.0,3
+DQ-030,so_line,Order quantity is positive,validity,reject,121317,0,100.0,3
+DQ-031,po_header,Purchase order has a known vendor,integrity,reject,4012,0,100.0,3
+DQ-032,so_header,Sales order has a known customer,integrity,reject,31465,0,100.0,3

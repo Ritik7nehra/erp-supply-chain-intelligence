@@ -1,0 +1,4 @@
+mock,source_rows,loaded_rows,rejected_rows,unexplained_rows,open_findings,open_reject_findings,missing_records,extra_records,wrong_fields,field_accuracy_pct,record_completeness_pct,bins_counted,count_corrections
+1,25824,25000,824,0,591,327,1000,24,103,99.9527,96.496,0,0
+2,25824,25416,366,0,331,120,490,24,67,99.9696,98.283,0,0
+3,25824,25773,0,0,175,0,2,12,25,99.9888,99.993,106,5

@@ -1,0 +1,147 @@
+target_table,target_field,type,length,mandatory,source,rule
+MARA,MANDT,VARCHAR,3,Y,,Constant client 100
+MARA,MATNR,VARCHAR,18,Y,item_master.item_id,Zero-pad to 18
+MARA,BISMT,VARCHAR,18,Y,item_master.item_no,Old material number
+MARA,MTART,VARCHAR,4,Y,"item_master.is_made, is_sellable","Made+sold=FERT, made=HALB, sold=HAWA, else ROH"
+MARA,MBRSH,VARCHAR,1,Y,,Constant: mechanical engineering
+MARA,MATKL,VARCHAR,9,Y,item_master.subcategory_id,"SC + subcategory, GEN when none"
+MARA,MEINS,VARCHAR,3,Y,item_master.base_uom,Direct
+MARA,BRGEW,"DECIMAL(13,3)",,N,item_master.weight,Direct
+MARA,GEWEI,VARCHAR,3,N,item_master.weight_uom,Direct
+MARA,GROES,VARCHAR,32,N,"item_master.size, size_uom",Concatenate size and unit
+MARA,ERSDA,DATE,,Y,item_master.sell_start,Direct
+MARA,LVORM,VARCHAR,1,N,item_master.sell_end,Flag for deletion when sales ended before cutover
+MAKT,MANDT,VARCHAR,3,Y,,Constant client 100
+MAKT,MATNR,VARCHAR,18,Y,item_master.item_id,Direct
+MAKT,SPRAS,VARCHAR,1,Y,,Constant: English
+MAKT,MAKTX,VARCHAR,40,Y,item_master.description,Direct
+MARC,MANDT,VARCHAR,3,Y,,Constant client 100
+MARC,MATNR,VARCHAR,18,Y,item_master.item_id,Direct
+MARC,WERKS,VARCHAR,4,Y,,Single plant
+MARC,DISMM,VARCHAR,2,Y,,Reorder point planning
+MARC,MINBE,BIGINT,,N,item_master.reorder_point,Direct
+MARC,EISBE,BIGINT,,N,item_master.safety_stock,Direct
+MARC,BESKZ,VARCHAR,1,Y,item_master.is_made,"E in-house, F external"
+MARC,DZEIT,BIGINT,,N,item_master.days_to_make,Direct
+MARC,PLIFZ,BIGINT,,N,info_record.lead_time_days,Shortest vendor lead time
+MBEW,MANDT,VARCHAR,3,Y,,Constant client 100
+MBEW,MATNR,VARCHAR,18,Y,item_master.item_id,Direct
+MBEW,BWKEY,VARCHAR,4,Y,,Valuation area = plant
+MBEW,VPRSV,VARCHAR,1,Y,,Standard price control
+MBEW,STPRS,"DECIMAL(19,4)",,Y,item_master.std_cost,Direct
+MBEW,PEINH,BIGINT,,Y,,Price per one unit
+MBEW,BKLAS,VARCHAR,4,Y,derived MTART,Valuation class
+KONP,MANDT,VARCHAR,3,Y,,Constant client 100
+KONP,KSCHL,VARCHAR,4,Y,,Base price condition
+KONP,VKORG,VARCHAR,4,Y,,Single sales organisation
+KONP,MATNR,VARCHAR,18,Y,item_master.item_id,Direct
+KONP,KBETR,"DECIMAL(19,4)",,Y,item_master.list_price,Direct
+KONP,KONWA,VARCHAR,5,Y,,Constant currency
+MARD,MANDT,VARCHAR,3,Y,,Constant client 100
+MARD,MATNR,VARCHAR,18,Y,inventory.item_id,Direct
+MARD,WERKS,VARCHAR,4,Y,,Single plant
+MARD,LGORT,VARCHAR,4,Y,inventory.location_id,L + location
+MARD,LABST,"DECIMAL(13,3)",,Y,inventory.qty_on_hand,Sum over shelves and bins
+LFA1,MANDT,VARCHAR,3,Y,,Constant client 100
+LFA1,LIFNR,VARCHAR,10,Y,vendor.vendor_id,Zero-pad to 10
+LFA1,NAME1,VARCHAR,35,Y,vendor.name,First 35
+LFA1,NAME2,VARCHAR,35,N,vendor.name,Overflow
+LFA1,STRAS,VARCHAR,35,N,vendor.address_line1,Direct
+LFA1,ORT01,VARCHAR,35,Y,vendor.city,Direct
+LFA1,PSTLZ,VARCHAR,10,Y,vendor.postal_code,Direct
+LFA1,REGIO,VARCHAR,3,N,vendor.region,Direct
+LFA1,LAND1,VARCHAR,3,Y,vendor.country,Direct
+LFA1,SPERR,VARCHAR,1,N,vendor.active,Block inactive vendors
+LFM1,MANDT,VARCHAR,3,Y,,Constant client 100
+LFM1,LIFNR,VARCHAR,10,Y,vendor.vendor_id,Direct
+LFM1,EKORG,VARCHAR,4,Y,,Single purchasing organisation
+LFM1,WAERS,VARCHAR,5,Y,,Constant currency
+EINA,MANDT,VARCHAR,3,Y,,Constant client 100
+EINA,INFNR,VARCHAR,10,Y,,Generated
+EINA,MATNR,VARCHAR,18,Y,info_record.item_id,Direct
+EINA,LIFNR,VARCHAR,10,Y,info_record.vendor_id,Direct
+EINE,MANDT,VARCHAR,3,Y,,Constant client 100
+EINE,INFNR,VARCHAR,10,Y,,Generated
+EINE,EKORG,VARCHAR,4,Y,,Direct
+EINE,APLFZ,BIGINT,,N,info_record.lead_time_days,Direct
+EINE,NETPR,"DECIMAL(19,4)",,Y,info_record.std_price,Direct
+EINE,MINBM,BIGINT,,N,info_record.min_qty,Direct
+EINE,BPRME,VARCHAR,3,Y,info_record.order_uom,Direct
+KNA1,MANDT,VARCHAR,3,Y,,Constant client 100
+KNA1,KUNNR,VARCHAR,10,Y,customer.customer_id,Zero-pad to 10
+KNA1,KTOKD,VARCHAR,4,Y,customer.customer_type,Account group
+KNA1,NAME1,VARCHAR,35,Y,customer.name,First 35
+KNA1,NAME2,VARCHAR,35,N,customer.name,Overflow
+KNA1,STRAS,VARCHAR,35,N,customer.address_line1,Direct
+KNA1,ORT01,VARCHAR,35,N,customer.city,Direct
+KNA1,PSTLZ,VARCHAR,10,N,customer.postal_code,Direct
+KNA1,REGIO,VARCHAR,3,N,customer.region,Direct
+KNA1,LAND1,VARCHAR,3,Y,customer.country,Direct
+MAST,MANDT,VARCHAR,3,Y,,Constant client 100
+MAST,MATNR,VARCHAR,18,Y,bom.parent_item_id,Direct
+MAST,WERKS,VARCHAR,4,Y,,Direct
+MAST,STLAN,VARCHAR,1,Y,,Production BOM
+MAST,STLNR,VARCHAR,8,Y,,Generated
+MAST,STLAL,VARCHAR,2,Y,,Single alternative
+STKO,MANDT,VARCHAR,3,Y,,Constant client 100
+STKO,STLNR,VARCHAR,8,Y,,Generated
+STKO,STLAL,VARCHAR,2,Y,,Direct
+STKO,BMENG,"DECIMAL(13,3)",,Y,,Quantities are per one unit
+STKO,BMEIN,VARCHAR,3,Y,item_master.base_uom (parent),Direct
+STKO,DATUV,DATE,,Y,bom.valid_from,Earliest line
+STPO,MANDT,VARCHAR,3,Y,,Constant client 100
+STPO,STLNR,VARCHAR,8,Y,,Generated
+STPO,STLKN,VARCHAR,8,Y,bom.bom_line_id,Direct
+STPO,POSNR,VARCHAR,4,Y,,"10, 20, 30"
+STPO,POSTP,VARCHAR,1,Y,,Stock item
+STPO,IDNRK,VARCHAR,18,Y,bom.component_item_id,Direct
+STPO,MENGE,"DECIMAL(13,3)",,Y,bom.qty,Direct
+STPO,MEINS,VARCHAR,3,Y,bom.uom,Direct
+STPO,DATUV,DATE,,Y,bom.valid_from,Direct
+STPO,DATUB,DATE,,Y,bom.valid_to,Open end = 9999-12-31
+CRHD,MANDT,VARCHAR,3,Y,,Constant client 100
+CRHD,ARBPL,VARCHAR,8,Y,location.location_id,WC + location
+CRHD,WERKS,VARCHAR,4,Y,,Direct
+CRHD,KTEXT,VARCHAR,40,Y,location.name,Direct
+MAPL,MANDT,VARCHAR,3,Y,,Constant client 100
+MAPL,MATNR,VARCHAR,18,Y,routing.item_id,Direct
+MAPL,WERKS,VARCHAR,4,Y,,Direct
+MAPL,PLNNR,VARCHAR,8,Y,,Generated
+PLKO,MANDT,VARCHAR,3,Y,,Constant client 100
+PLKO,PLNTY,VARCHAR,1,Y,,Routing
+PLKO,PLNNR,VARCHAR,8,Y,,Generated
+PLKO,VERWE,VARCHAR,3,Y,,Production
+PLKO,STATU,VARCHAR,3,Y,,Released
+PLPO,MANDT,VARCHAR,3,Y,,Constant client 100
+PLPO,PLNNR,VARCHAR,8,Y,,Generated
+PLPO,VORNR,VARCHAR,4,Y,routing.op_seq,Direct
+PLPO,ARBPL,VARCHAR,8,Y,routing.location_id,Direct
+PLPO,VGW01,"DECIMAL(9,3)",,Y,routing.std_hours,Median actual hours
+EKKO,MANDT,VARCHAR,3,Y,,Constant client 100
+EKKO,EBELN,VARCHAR,10,Y,po_header.po_id,Direct
+EKKO,BSART,VARCHAR,4,Y,,Standard order
+EKKO,LIFNR,VARCHAR,10,Y,po_header.vendor_id,Direct
+EKKO,EKORG,VARCHAR,4,Y,,Direct
+EKKO,BEDAT,DATE,,Y,po_header.order_date,Direct
+EKPO,MANDT,VARCHAR,3,Y,,Constant client 100
+EKPO,EBELN,VARCHAR,10,Y,po_line.po_id,Direct
+EKPO,EBELP,VARCHAR,5,Y,,"10, 20, 30"
+EKPO,MATNR,VARCHAR,18,Y,po_line.item_id,Direct
+EKPO,MENGE,"DECIMAL(13,3)",,Y,po_line.qty,Direct
+EKPO,NETPR,"DECIMAL(19,4)",,Y,po_line.unit_price,Direct
+EKPO,NETWR,"DECIMAL(19,4)",,Y,po_line.line_total,Direct
+EKPO,EINDT,DATE,,Y,po_line.due_date,Delivery date
+VBAK,MANDT,VARCHAR,3,Y,,Constant client 100
+VBAK,VBELN,VARCHAR,10,Y,so_header.so_id,Direct
+VBAK,AUART,VARCHAR,4,Y,,Standard order
+VBAK,VKORG,VARCHAR,4,Y,,Direct
+VBAK,KUNNR,VARCHAR,10,Y,so_header.customer_id,Direct
+VBAK,ERDAT,DATE,,Y,so_header.order_date,Direct
+VBAK,VDATU,DATE,,Y,so_header.due_date,Requested delivery date
+VBAP,MANDT,VARCHAR,3,Y,,Constant client 100
+VBAP,VBELN,VARCHAR,10,Y,so_line.so_id,Direct
+VBAP,POSNR,VARCHAR,6,Y,,"10, 20, 30"
+VBAP,MATNR,VARCHAR,18,Y,so_line.item_id,Direct
+VBAP,KWMENG,"DECIMAL(15,3)",,Y,so_line.qty,Direct
+VBAP,NETPR,"DECIMAL(19,4)",,Y,"so_line.unit_price, discount",Price after discount
+VBAP,NETWR,"DECIMAL(19,4)",,Y,so_line.line_total,Direct

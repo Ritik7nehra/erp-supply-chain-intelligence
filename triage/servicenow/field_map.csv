@@ -1,0 +1,10 @@
+import_set,source_column,target_table,target_field,coalesce,note
+request log (web tool export),request,u_scm_request,short_description,false,
+request log (web tool export),route,u_scm_request,u_route,false,choice: analytics | automation | ai | needs review
+request log (web tool export),confidence,u_scm_request,u_confidence,false,decimal
+request log (web tool export),checks,u_scm_request,u_governance_note,false,
+open data quality findings,rule_id,u_data_quality_issue,u_rule,true,coalesce on rule and record so reruns update
+open data quality findings,record_key,u_data_quality_issue,u_record,true,
+open data quality findings,table_name,u_data_quality_issue,u_table,false,
+open data quality findings,severity,u_data_quality_issue,urgency,false,reject -> 1 ; warn -> 3
+open data quality findings,dimension,u_data_quality_issue,u_dimension,false,

@@ -1,0 +1,27 @@
+name: scip
+version: "1.0.0"
+config-version: 2
+profile: scip
+
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target"]
+
+models:
+  scip:
+    staging:
+      +materialized: view
+      mfg: {+schema: mfg_staging}
+      retail: {+schema: retail_staging}
+    marts:
+      +materialized: table
+      mfg: {+schema: mfg_marts}
+      retail: {+schema: retail_marts}
+
+vars:
+  cutover_date: "2025-07-01"
+  history_days: 365
+
+flags:
+  send_anonymous_usage_stats: false

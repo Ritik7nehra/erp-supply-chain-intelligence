@@ -1,0 +1,11 @@
+pandas
+numpy
+pyarrow
+duckdb
+dbt-core
+dbt-duckdb
+scikit-learn
+scipy
+openpyxl
+pytest
+formulas

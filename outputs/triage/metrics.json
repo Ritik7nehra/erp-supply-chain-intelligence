@@ -1,0 +1,185 @@
+{
+  "training_requests": 1800,
+  "settings_chosen_on_dev": {
+    "model_weight": 0.75,
+    "threshold": 0.4
+  },
+  "test": {
+    "requests": 60,
+    "accuracy_best_guess_pct": 93.3,
+    "answered_pct": 95.0,
+    "accuracy_when_answered_pct": 96.5,
+    "confusion_true_by_guess": {
+      "analytics": {
+        "analytics": 17,
+        "automation": 2,
+        "ai": 1
+      },
+      "automation": {
+        "analytics": 0,
+        "automation": 20,
+        "ai": 0
+      },
+      "ai": {
+        "analytics": 0,
+        "automation": 1,
+        "ai": 19
+      }
+    },
+    "wrong": [
+      {
+        "text": "How long does it usually take from raising a purchase order to receiving the goods?",
+        "truth": "analytics",
+        "guess": "automation",
+        "confidence": 0.44,
+        "sent_to_review": false
+      },
+      {
+        "text": "The sales director wants to know which regions grew and which shrank",
+        "truth": "analytics",
+        "guess": "ai",
+        "confidence": 0.4,
+        "sent_to_review": true
+      },
+      {
+        "text": "We keep arguing about lead times; can we get the facts on the table",
+        "truth": "analytics",
+        "guess": "automation",
+        "confidence": 0.4,
+        "sent_to_review": true
+      },
+      {
+        "text": "Find material records that probably describe the same part even when the names differ",
+        "truth": "ai",
+        "guess": "automation",
+        "confidence": 0.61,
+        "sent_to_review": false
+      }
+    ]
+  },
+  "test_rules_only": {
+    "requests": 60,
+    "accuracy_best_guess_pct": 98.3,
+    "answered_pct": 96.7,
+    "accuracy_when_answered_pct": 98.3,
+    "confusion_true_by_guess": {
+      "analytics": {
+        "analytics": 19,
+        "automation": 0,
+        "ai": 1
+      },
+      "automation": {
+        "analytics": 0,
+        "automation": 20,
+        "ai": 0
+      },
+      "ai": {
+        "analytics": 0,
+        "automation": 0,
+        "ai": 20
+      }
+    },
+    "wrong": [
+      {
+        "text": "I'd like a monthly view of how accurate last month's forecast turned out",
+        "truth": "analytics",
+        "guess": "ai",
+        "confidence": 0.53,
+        "sent_to_review": false
+      }
+    ]
+  },
+  "test_model_only": {
+    "requests": 60,
+    "accuracy_best_guess_pct": 91.7,
+    "answered_pct": 96.7,
+    "accuracy_when_answered_pct": 93.1,
+    "confusion_true_by_guess": {
+      "analytics": {
+        "analytics": 16,
+        "automation": 2,
+        "ai": 2
+      },
+      "automation": {
+        "analytics": 0,
+        "automation": 20,
+        "ai": 0
+      },
+      "ai": {
+        "analytics": 0,
+        "automation": 1,
+        "ai": 19
+      }
+    },
+    "wrong": [
+      {
+        "text": "How long does it usually take from raising a purchase order to receiving the goods?",
+        "truth": "analytics",
+        "guess": "automation",
+        "confidence": 0.53,
+        "sent_to_review": false
+      },
+      {
+        "text": "The sales director wants to know which regions grew and which shrank",
+        "truth": "analytics",
+        "guess": "ai",
+        "confidence": 0.42,
+        "sent_to_review": false
+      },
+      {
+        "text": "Put together an overview of open orders for the leadership review",
+        "truth": "analytics",
+        "guess": "ai",
+        "confidence": 0.39,
+        "sent_to_review": true
+      },
+      {
+        "text": "We keep arguing about lead times; can we get the facts on the table",
+        "truth": "analytics",
+        "guess": "automation",
+        "confidence": 0.48,
+        "sent_to_review": false
+      },
+      {
+        "text": "Find material records that probably describe the same part even when the names differ",
+        "truth": "ai",
+        "guess": "automation",
+        "confidence": 0.67,
+        "sent_to_review": false
+      }
+    ]
+  },
+  "dev": {
+    "requests": 30,
+    "accuracy_best_guess_pct": 96.7,
+    "answered_pct": 100.0,
+    "accuracy_when_answered_pct": 96.7,
+    "confusion_true_by_guess": {
+      "analytics": {
+        "analytics": 10,
+        "automation": 0,
+        "ai": 0
+      },
+      "automation": {
+        "analytics": 0,
+        "automation": 10,
+        "ai": 0
+      },
+      "ai": {
+        "analytics": 0,
+        "automation": 1,
+        "ai": 9
+      }
+    },
+    "wrong": [
+      {
+        "text": "Classify service tickets by urgency from the description the user types",
+        "truth": "ai",
+        "guess": "automation",
+        "confidence": 0.49,
+        "sent_to_review": false
+      }
+    ]
+  },
+  "caveat": "One author wrote the test sentences and then, knowing them, the training templates and the rules. The scores, the rules-only one most of all, are higher than real requests would get. The tie-break between equally accurate mixes was changed from summed confidence to Brier score after the first test run."
+}

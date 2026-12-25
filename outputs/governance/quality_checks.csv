@@ -1,0 +1,73 @@
+domain,dimension,check,stage,records,failed,pass_pct
+Materials,uniqueness,Item number is unique,as extracted,526,16,96.958
+Materials,uniqueness,Item description is unique,as extracted,526,18,96.578
+Materials,completeness,Base unit of measure is filled,as extracted,526,10,98.099
+Materials,validity,Base unit of measure exists,as extracted,526,8,98.479
+Materials,completeness,Description is filled,as extracted,526,5,99.049
+Materials,validity,Standard cost is not negative,as extracted,526,5,99.049
+Materials,consistency,Sellable items are priced at or above cost,as extracted,526,14,97.338
+Materials,completeness,Every item has a standard cost,as extracted,526,206,60.837
+Materials,completeness,Weight and weight unit come together,as extracted,526,8,98.479
+Materials,validity,Cost is in line with the same subcategory,as extracted,526,10,98.099
+Materials,uniqueness,No second item with the same attributes and a near-identical name,as extracted,526,18,96.578
+Bills of materials,integrity,Component exists in the material master,as extracted,2590,10,99.614
+Bills of materials,integrity,Parent exists in the material master,as extracted,2590,6,99.768
+Bills of materials,consistency,"No item is its own component, directly or indirectly",as extracted,2590,10,99.614
+Bills of materials,validity,Component quantity is positive,as extracted,2590,8,99.691
+Bills of materials,uniqueness,A component appears once per parent and start date,as extracted,2590,10,99.614
+Bills of materials,validity,Unit of measure is filled and exists,as extracted,2590,8,99.691
+Bills of materials,consistency,BOM unit matches the component's base unit,as extracted,2590,131,94.942
+Bills of materials,validity,Quantity above 50 needs engineering review,as extracted,2590,0,100.0
+Stock,validity,Stock is not negative,as extracted,1099,8,99.272
+Stock,integrity,Stock belongs to a known item,as extracted,1099,8,99.272
+Stock,uniqueness,One stock row per item and bin,as extracted,1099,8,99.272
+Stock,validity,Bin quantity is plausible for the item,as extracted,1099,1,99.909
+Vendors,uniqueness,Vendor appears once,as extracted,110,6,94.545
+Vendors,completeness,"Vendor has a city, postal code and country",as extracted,110,4,96.364
+Purchasing,integrity,Info record points to a known item and vendor,as extracted,460,6,98.696
+Purchasing,consistency,Due date is not before the order date,as extracted,8845,15,99.83
+Purchasing,consistency,Line total equals quantity times price,as extracted,8845,8,99.91
+Purchasing,integrity,Line has a purchase order and a known item,as extracted,8845,6,99.932
+Sales,consistency,Line total equals quantity times net price,as extracted,121317,14,99.988
+Sales,validity,Order quantity is positive,as extracted,121317,6,99.995
+Purchasing,integrity,Purchase order has a known vendor,as extracted,4012,0,100.0
+Sales,integrity,Sales order has a known customer,as extracted,31465,0,100.0
+Materials,uniqueness,Item number is unique,after cleansing and stewardship,506,0,100.0
+Materials,uniqueness,Item description is unique,after cleansing and stewardship,506,0,100.0
+Materials,completeness,Base unit of measure is filled,after cleansing and stewardship,506,0,100.0
+Materials,validity,Base unit of measure exists,after cleansing and stewardship,506,0,100.0
+Materials,completeness,Description is filled,after cleansing and stewardship,506,0,100.0
+Materials,validity,Standard cost is not negative,after cleansing and stewardship,506,0,100.0
+Materials,consistency,Sellable items are priced at or above cost,after cleansing and stewardship,506,0,100.0
+Materials,completeness,Every item has a standard cost,after cleansing and stewardship,506,163,67.787
+Materials,completeness,Weight and weight unit come together,after cleansing and stewardship,506,0,100.0
+Materials,validity,Cost is in line with the same subcategory,after cleansing and stewardship,506,4,99.209
+Materials,uniqueness,No second item with the same attributes and a near-identical name,after cleansing and stewardship,506,1,99.802
+Bills of materials,integrity,Component exists in the material master,after cleansing and stewardship,2576,0,100.0
+Bills of materials,integrity,Parent exists in the material master,after cleansing and stewardship,2576,0,100.0
+Bills of materials,consistency,"No item is its own component, directly or indirectly",after cleansing and stewardship,2576,0,100.0
+Bills of materials,validity,Component quantity is positive,after cleansing and stewardship,2576,0,100.0
+Bills of materials,uniqueness,A component appears once per parent and start date,after cleansing and stewardship,2576,0,100.0
+Bills of materials,validity,Unit of measure is filled and exists,after cleansing and stewardship,2576,0,100.0
+Bills of materials,consistency,BOM unit matches the component's base unit,after cleansing and stewardship,2576,0,100.0
+Bills of materials,validity,Quantity above 50 needs engineering review,after cleansing and stewardship,2576,0,100.0
+Stock,validity,Stock is not negative,after cleansing and stewardship,1091,0,100.0
+Stock,integrity,Stock belongs to a known item,after cleansing and stewardship,1091,0,100.0
+Stock,uniqueness,One stock row per item and bin,after cleansing and stewardship,1091,0,100.0
+Stock,validity,Bin quantity is plausible for the item,after cleansing and stewardship,1091,0,100.0
+Vendors,uniqueness,Vendor appears once,after cleansing and stewardship,104,0,100.0
+Vendors,completeness,"Vendor has a city, postal code and country",after cleansing and stewardship,104,0,100.0
+Purchasing,integrity,Info record points to a known item and vendor,after cleansing and stewardship,460,0,100.0
+Purchasing,consistency,Due date is not before the order date,after cleansing and stewardship,8845,7,99.921
+Purchasing,consistency,Line total equals quantity times price,after cleansing and stewardship,8845,0,100.0
+Purchasing,integrity,Line has a purchase order and a known item,after cleansing and stewardship,8845,0,100.0
+Sales,consistency,Line total equals quantity times net price,after cleansing and stewardship,121317,0,100.0
+Sales,validity,Order quantity is positive,after cleansing and stewardship,121317,0,100.0
+Purchasing,integrity,Purchase order has a known vendor,after cleansing and stewardship,4012,0,100.0
+Sales,integrity,Sales order has a known customer,after cleansing and stewardship,31465,0,100.0
+Retail,completeness,"Days with sales have a shelf price for that store, item and week",current,19321177,0,100.0
+Retail,uniqueness,"One price per store, item and week",current,6841121,0,100.0
+Retail,validity,Shelf prices are above zero,current,6841121,0,100.0
+Retail,completeness,The calendar has every day in its range,current,1969,0,100.0
+Customers,completeness,Customer has a usable map location,current,19820,942,95.247
+Vendors,completeness,Vendor has a usable map location,current,104,0,100.0

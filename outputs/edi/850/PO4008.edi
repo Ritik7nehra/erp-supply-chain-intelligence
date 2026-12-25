@@ -1,0 +1,45 @@
+ISA*00*          *00*          *ZZ*ADVWORKS       *ZZ*V1676          *250421*0600*U*00401*000001421*0*T*>~
+GS*PO*ADVWORKS*V1676*20250421*0600*1421*X*004010~
+ST*850*1421~
+BEG*00*SA*4008**20250421~
+CUR*BY*USD~
+REF*VR*1676~
+DTM*002*20250521~
+N1*BY*Adventure Works Cycles*92*1000~
+N1*SE*Team Athletic Co.*92*1676~
+N3*581 Roundtree Place~
+N4*Spokane*WA*99202*US~
+PO1*1*700*EA*9.1500*PE*BP*GL-H102-S~
+PID*F****Half-Finger Gloves, S~
+PO1*2*700*EA*9.1500*PE*BP*GL-H102-M~
+PID*F****Half-Finger Gloves, M~
+PO1*3*700*EA*9.1500*PE*BP*GL-H102-L~
+PID*F****Half-Finger Gloves, L~
+PO1*4*900*EA*15.6700*PE*BP*GL-F110-S~
+PID*F****Full-Finger Gloves, S~
+PO1*5*900*EA*15.6700*PE*BP*GL-F110-M~
+PID*F****Full-Finger Gloves, M~
+PO1*6*900*EA*15.6700*PE*BP*GL-F110-L~
+PID*F****Full-Finger Gloves, L~
+PO1*7*1250*EA*23.7500*PE*BP*VE-C304-S~
+PID*F****Classic Vest, S~
+PO1*8*1250*EA*23.7500*PE*BP*VE-C304-M~
+PID*F****Classic Vest, M~
+PO1*9*1250*EA*23.7500*PE*BP*VE-C304-L~
+PID*F****Classic Vest, L~
+PO1*10*1250*EA*23.7500*PE*BP*VE-C304-M~
+PID*F****Classic Vest, M~
+PO1*11*1250*EA*23.7500*PE*BP*VE-C304-L~
+PID*F****Classic Vest, L~
+PO1*12*2000*EA*26.1800*PE*BP*SH-W890-S~
+PID*F****Women's Mountain Shorts, S~
+PO1*13*2000*EA*26.1800*PE*BP*SH-W890-M~
+PID*F****Women's Mountain Shorts, M~
+PO1*14*1250*EA*23.7500*PE*BP*VE-C304-M~
+PID*F****Classic Vest, M~
+PO1*15*2000*EA*26.1800*PE*BP*SH-W890-L~
+PID*F****Women's Mountain Shorts, L~
+CTT*15*18300~
+SE*41*1421~
+GE*1*1421~
+IEA*1*000001421~
