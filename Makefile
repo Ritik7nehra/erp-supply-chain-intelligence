@@ -41,6 +41,7 @@ models:  ## step 5: forecast, price sensitivity, allocation
 extras:  ## steps 6 and 7 that need no model run
 	$(PY) -m pipeline.data_dictionary
 	$(PY) -m pipeline.findings
+	$(PY) -m pipeline.analysis
 	$(PY) -m pipeline.bi_extracts
 	$(PY) -m triage.model
 	$(PY) -m pipeline.governance
@@ -57,8 +58,9 @@ check:  ## what CI runs: everything but the slow models and the site rebuild
 	SCIP_REBUILT=1 $(MAKE) test
 
 lineage:  ## one HTML page of dbt's documentation and lineage graph (after make warehouse)
-	cd dbt && DBT_PROFILES_DIR=. ../.venv/bin/dbt docs generate --static
-	@echo "open dbt/target/static_index.html"
+	@# its own folder, so the last build's results, which the README quotes, are not overwritten
+	cd dbt && DBT_PROFILES_DIR=. ../.venv/bin/dbt docs generate --static --target-path target/lineage
+	@echo "open dbt/target/lineage/static_index.html"
 
 lint:
 	.venv/bin/ruff check pipeline tests triage orchestration

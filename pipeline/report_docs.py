@@ -24,6 +24,7 @@ README = ROOT / "README.md"
 # README blocks this module writes, each between a pair of markers.
 HEADLINE = ("<!-- headline:start -->", "<!-- headline:end -->")
 RESULTS = ("<!-- results:start -->", "<!-- results:end -->")
+ANALYSIS = ("<!-- analysis:start -->", "<!-- analysis:end -->")
 MOCK_CHANGES = {1: "Load the legacy extract as it is", 2: "Add automated cleansing",
                 3: "Add steward corrections and a cycle count"}
 
@@ -64,15 +65,20 @@ def facts() -> dict:
         "triage": read_json(OUTPUTS / "triage" / "metrics.json"),
         "mocks": pd.read_csv(MIGRATION / "mock_summary.csv").set_index("mock"),
     }
+    from . import analysis, findings  # both use this module's formatting, so they are imported here
+
     con = connect(WAREHOUSE_DB, read_only=True)
+    found["analysis"] = analysis.run_all(con)
+    found["channels"] = findings.channel_margin(con)["channels"]
     tables = con.execute("SELECT table_schema, table_name FROM information_schema.tables "
                          "WHERE table_schema <> 'main' ORDER BY 1, 2").fetchall()
     found["warehouse"] = [(f"{s}.{t}", scalar(con, f'SELECT count(*) FROM "{s}"."{t}"')) for s, t in tables]
     con.close()
     run_results = ROOT / "dbt" / "target" / "run_results.json"
     if run_results.exists():
-        statuses = Counter(r["status"] for r in json.loads(run_results.read_text())["results"])
-        found["dbt"] = dict(statuses)
+        last = json.loads(run_results.read_text())
+        if last["args"]["which"] == "build":  # `dbt test` or `docs generate` leave a different count behind
+            found["dbt"] = dict(Counter(r["status"] for r in last["results"]))
     comparison = OUTPUTS / "snowflake" / "comparison.csv"
     if comparison.exists():
         checks = pd.read_csv(comparison)
@@ -544,7 +550,13 @@ def readme_results(f: dict) -> str:
 
 
 def readme_headline(f: dict) -> str:
-    """The three results a reader sees first."""
+    """The results a reader sees first."""
+    from .analysis import part_count_blind_test
+
+    channels = f["channels"]
+    margin = {name: 100 * float(row.margin) / float(row.revenue) for name, row in channels.iterrows()}
+    blind = part_count_blind_test()
+    alarms = blind["undamaged"] or "no"
     mocks, detection, fc, mrp = f["mocks"], f["detection"], f["forecast"], f["mrp"]
     final = mocks.loc[mocks.index.max()]
     improvement = 100 * (1 - fc["holdout_wrmsse"] / fc["best_baseline_wrmsse"])
@@ -558,7 +570,26 @@ def readme_headline(f: dict) -> str:
         ("Can demand be forecast?",
          f"Error **{abs(improvement):.0f}% {'lower' if improvement > 0 else 'higher'}** than the best simple method, "
          f"on {HORIZON} days the model never saw (retail data)"),
+        ("Where is money being lost?",
+         f"Sales through resellers make **{margin['Reseller']:.1f}% margin**, against {margin['Online']:.1f}% online, "
+         "over twelve months"),
+        ("What did the data rules miss?",
+         f"\"Extra zero\" part counts. A SQL check finds **{blind['found']} of {blind['planted']}** of them on "
+         f"{blind['sets']} new sets of random errors, and flags {alarms} undamaged lines"),
     ])
+
+
+def readme_analysis(f: dict) -> str:
+    """One line per question asked in analysis/*.sql."""
+    from . import analysis
+
+    queries = analysis.queries()
+    rows = []
+    for name, result in f["analysis"].items():
+        question = analysis.header(queries[name], "Title")
+        rows.append((f"[{question}](docs/analysis.md#{analysis.anchor(question)})", analysis.FINDINGS[name](result),
+                     f"[SQL](analysis/{name}.sql)"))
+    return markdown_table(["Question", "Answer", "Query"], rows)
 
 
 def with_block(page: str, markers: tuple[str, str], block: str) -> str:
@@ -571,6 +602,12 @@ def with_block(page: str, markers: tuple[str, str], block: str) -> str:
     return f"{head}{start}\n\n{block.strip()}\n\n{end}{tail}"
 
 
+def readme(page: str, f: dict) -> str:
+    for markers, block in ((HEADLINE, readme_headline), (ANALYSIS, readme_analysis), (RESULTS, readme_results)):
+        page = with_block(page, markers, block(f))
+    return page
+
+
 def run() -> list[str]:
     f = facts()
     documents = {
@@ -578,7 +615,7 @@ def run() -> list[str]:
         DOCS / "02_migration" / "mock_load_log.md": mock_load_log(f),
         DOCS / "05_predict" / "results.md": prediction_results(f),
         ROOT / "notes" / "portfolio.md": portfolio(f),  # private: notes/ is not committed
-        README: with_block(with_block(README.read_text(), HEADLINE, readme_headline(f)), RESULTS, readme_results(f)),
+        README: readme(README.read_text(), f),
     }
     for path, text in documents.items():
         path.parent.mkdir(parents=True, exist_ok=True)
