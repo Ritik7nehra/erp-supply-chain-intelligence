@@ -4,8 +4,15 @@
 __pycache__/
 *.pyc
 .pytest_cache/
-data/
+# Only the data folder at the root. A bare `data/` also hid triage/data/ and broke fresh clones.
+/data/
+# Rebuilt by `python -m triage.model`; dev.csv and test.csv beside it are written by hand and are kept.
+triage/data/train.csv
 outputs/**/*.duckdb
+# The customer load file holds names and addresses, so it is built locally and not published.
+outputs/load_files/mock3/KNA1.csv
+# Private notes, including the generated resume and interview notes.
+notes/
 dbt/target/
 dbt/logs/
 logs/
@@ -15,3 +22,12 @@ warehouse/
 # Row-level extracts: rebuilt by `make all`. Kept out because they are large and include Walmart M5 data.
 dashboards/powerbi/data/
 outputs/forecast/*.parquet
+
+# EDI documents are rebuilt by `make warehouse`. Three orders are committed as examples:
+# one clean (PO3077), one short-shipped (PO3085), one billed for rejected goods (PO3080).
+outputs/edi/850/*
+outputs/edi/856/*
+outputs/edi/810/*
+!outputs/edi/*/PO3077.edi
+!outputs/edi/*/PO3080.edi
+!outputs/edi/*/PO3085.edi
