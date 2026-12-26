@@ -31,6 +31,7 @@ sources:
       - {name: hist_customer}
       - {name: hist_work_order}
       - {name: ref_territory}
+      - {name: hist_product_cost}
   - name: raw_retail
     description: M5 Walmart data. Shares no products with the manufacturing schemas.
     tables:

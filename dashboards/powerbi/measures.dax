@@ -11,12 +11,6 @@ Orders = DISTINCTCOUNT ( fact_sales[sales_order_id] )
 
 Units Sold = SUM ( fact_sales[quantity] )
 
-Shipped On Time % =
-DIVIDE (
-    CALCULATE ( COUNTROWS ( fact_sales ), fact_sales[shipped_on_time] = TRUE () ),
-    CALCULATE ( COUNTROWS ( fact_sales ), NOT ISBLANK ( fact_sales[ship_date] ) )
-)
-
 Revenue Prior Year = CALCULATE ( [Revenue], DATEADD ( dim_date[date], -1, YEAR ) )
 
 Revenue vs Prior Year % = DIVIDE ( [Revenue] - [Revenue Prior Year], [Revenue Prior Year] )
@@ -26,12 +20,6 @@ Stock Value = SUM ( fact_inventory[stock_value] )
 Stock Quantity = SUM ( fact_inventory[quantity] )
 
 Purchase Spend = SUM ( fact_purchase[amount] )
-
-Vendor On Time % =
-DIVIDE (
-    CALCULATE ( COUNTROWS ( fact_purchase ), fact_purchase[is_complete] = TRUE (), fact_purchase[shipped_on_time] = TRUE () ),
-    CALCULATE ( COUNTROWS ( fact_purchase ), fact_purchase[is_complete] = TRUE () )
-)
 
 Rejection Rate % = DIVIDE ( SUM ( fact_purchase[rejected_qty] ), SUM ( fact_purchase[received_qty] ) )
 

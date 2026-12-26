@@ -1,0 +1,61 @@
+text,label
+Which suppliers missed their delivery dates most often last quarter?,analytics
+I need to see stock cover by warehouse before Friday's planning meeting,analytics
+Why did gross margin fall in the hobbies category this spring?,analytics
+Can you pull the ten items with the most write-offs this year,analytics
+Show me how sales in Texas compare with California since January,analytics
+What share of our purchase spend goes to the top five vendors?,analytics
+We want a page where managers can filter revenue by store and department,analytics
+How long does it usually take from raising a purchase order to receiving the goods?,analytics
+Is there a difference in return rates between online and reseller orders,analytics
+Give finance a breakdown of inventory value by product family,analytics
+Count how many materials have no standard cost,analytics
+The sales director wants to know which regions grew and which shrank,analytics
+Could someone chart scrap rates by work centre over the past two years,analytics
+Do promotions actually lift unit sales in our food departments?,analytics
+List customers who have not ordered in twelve months,analytics
+I'd like a monthly view of how accurate last month's forecast turned out,analytics
+Tell me whether late shipments are concentrated in one carrier,analytics
+Put together an overview of open orders for the leadership review,analytics
+What were our best selling bikes during the holiday period?,analytics
+We keep arguing about lead times; can we get the facts on the table,analytics
+Send the warehouse lead the low stock list every morning at six,automation
+When a purchase order is approved create the EDI file and transmit it to the vendor,automation
+Stop anyone saving a material without a unit of measure,automation
+Copy new vendor records from the old system into the new one each night,automation
+If an invoice matches the order and receipt exactly post it without manual review,automation
+Route any purchase request over fifty thousand dollars to the director for sign off,automation
+Remind buyers when a supplier has not confirmed an order after three days,automation
+Every month end lock the price list and archive the previous version,automation
+We retype ship notices from one screen into another all day can that stop,automation
+Open a ticket automatically whenever the nightly load fails,automation
+Rename incoming EDI files with the order number and file them in the right folder,automation
+When stock drops under the reorder point raise a draft requisition,automation
+Disable a vendor in the ordering system once it is marked blocked in master data,automation
+Generate the reconciliation workbook after each mock load without anyone clicking,automation
+Notify the sales rep by text as soon as their customer's order ships,automation
+New starters should get access to the planning tool once their manager approves,automation
+The weekly scorecard should land in the team channel on Mondays without us exporting it,automation
+Fill in the tax code on a sales order from the customer's country using our lookup table,automation
+I want AI to email a reminder when an approval has been waiting two days,automation
+Escalate unanswered helpdesk requests to a supervisor after four hours,automation
+Predict how many units of each item every store will sell over the next four weeks,ai
+Read the scanned supplier invoices and pull out the amounts and line items,ai
+Flag purchase orders that look unusual compared with how that buyer normally orders,ai
+Suggest the price that would clear slow moving stock before the season ends,ai
+Sort incoming supplier emails by what they are asking for,ai
+Which open orders are most at risk of arriving late next week,ai
+Find material records that probably describe the same part even when the names differ,ai
+Let warehouse staff ask questions about procedures in plain language and get an answer,ai
+Estimate the lead time for a new part we have never bought before,ai
+Look at photos of received goods and tell us if the packaging is damaged,ai
+Recommend how to split limited stock between stores when demand is uncertain,ai
+Draft a reply to a customer complaint based on what they wrote,ai
+Work out from the free text on returns what the main defect is,ai
+Forecast cash tied up in inventory for the next six months,ai
+Spot suppliers whose quality is likely to deteriorate before it happens,ai
+Summarise each new supplier contract and highlight the risky clauses,ai
+Learn which data entry mistakes tend to happen and warn the clerk while typing,ai
+Turn handwritten delivery notes into structured records,ai
+Tell us which customers are likely to stop buying from us,ai
+Propose safety stock levels that adjust as demand patterns change,ai

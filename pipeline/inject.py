@@ -14,8 +14,8 @@ import random
 import pandas as pd
 
 from .config import CUTOVER_DATE, LEGACY_DB, OUTPUTS, SEED, connect
-from .legacy import KEYS
 from .dq import record_key
+from .legacy import KEYS
 
 LEDGER_COLUMNS = ["error_id", "error_type", "table_name", "record_key", "field",
                   "original_value", "injected_value", "expected"]

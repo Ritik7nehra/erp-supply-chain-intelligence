@@ -98,7 +98,7 @@ function caveats(panel) {
   ]);
   add(box, 'h3', {}, 'What the sample data cannot show');
   bullets(box, [
-    'Delivery performance: every AdventureWorks order ships the same number of days after it is placed.',
+    'Delivery performance: every sale and every completed purchase ships by its due date, so no on-time figure is given.',
     'Many addresses have coordinates (0, 0); they are left off the map.',
     'Base unit of measure is derived from bill of materials use.',
   ]);

@@ -18,23 +18,26 @@ DOCUMENT = DOCS / "07_governance" / "data_inventory.md"
 
 # table (lower case) -> business domain
 DOMAINS = {
-    "Materials": ["item_master", "mara", "makt", "marc", "mbew", "hist_item_master", "dim_material", "stg_material"],
+    "Materials": ["item_master", "mara", "makt", "marc", "mbew", "hist_item_master", "dim_material", "stg_material",
+                  "hist_product_cost", "stg_product_cost", "stg_item_category"],
     "Pricing": ["konp"],
     "Bills of materials": ["bom", "mast", "stko", "stpo", "stg_bom_item", "bom_exploded"],
-    "Stock": ["inventory", "mard", "fct_inventory", "mart_inventory_health"],
-    "Locations and work centres": ["location", "crhd", "hist_location"],
+    "Stock": ["inventory", "mard", "fct_inventory", "mart_inventory_health", "stg_stock"],
+    "Locations and work centres": ["location", "crhd", "hist_location", "stg_storage_location"],
     "Routings": ["routing", "mapl", "plko", "plpo"],
-    "Vendors": ["vendor", "lfa1", "lfm1", "hist_vendor", "dim_vendor", "mart_vendor_scorecard"],
+    "Vendors": ["vendor", "lfa1", "lfm1", "hist_vendor", "dim_vendor", "mart_vendor_scorecard",
+                "stg_vendor", "stg_vendor_history"],
     "Purchasing": ["info_record", "po_header", "po_line", "eina", "eine", "ekko", "ekpo", "hist_po_header",
                    "hist_po_line", "stg_purchase_line", "fct_purchase_order_line"],
-    "Customers": ["customer", "kna1", "hist_customer", "dim_customer"],
+    "Customers": ["customer", "kna1", "hist_customer", "dim_customer", "stg_customer", "stg_customer_history"],
     "Sales": ["so_header", "so_line", "vbak", "vbap", "hist_so_header", "hist_so_line", "stg_sales_line",
               "fct_sales_order_line", "mart_monthly_sales"],
-    "Production": ["hist_work_order", "fct_work_order"],
-    "Reference": ["uom", "ref_territory"],
+    "Production": ["hist_work_order", "fct_work_order", "stg_work_order"],
+    "Reference": ["uom", "ref_territory", "stg_territory", "dim_date"],
     "Retail": ["calendar", "sell_prices", "sales_wide", "sales_holdout_wide", "m5_weights", "stg_calendar",
                "stg_sell_price", "dim_calendar", "dim_item", "dim_store", "fct_daily_sales",
-               "fct_weekly_sales_price", "mart_store_month"],
+               "fct_weekly_sales_price", "mart_store_month", "stg_sales_history", "stg_sales_arriving",
+               "stg_sales_series"],
 }
 OWNERS = {
     "Materials": "Materials data steward", "Pricing": "Commercial lead", "Bills of materials": "Engineering lead",
@@ -49,7 +52,8 @@ CLASSIFICATION = {
 IDENTIFIERS = {"name", "name1", "name2", "address_line1", "stras", "postal_code", "pstlz", "account_no"}
 # How each table says that a row is an individual.
 INDIVIDUAL = {"customer": "customer_type = 'PERSON'", "hist_customer": "customer_type = 'PERSON'",
-              "kna1": "KTOKD = 'ZCON'", "sap_kna1": "KTOKD = 'ZCON'", "dim_customer": "customer_type = 'Individual'"}
+              "kna1": "KTOKD = 'ZCON'", "sap_kna1": "KTOKD = 'ZCON'", "dim_customer": "customer_type = 'Individual'",
+              "stg_customer": "customer_type = 'Individual'"}
 LAYERS = {
     ("legacy", "erp"): ("1 Legacy extract", "Delete 90 days after go-live", "One-off per mock load"),
     ("target", "mock3"): ("2 SAP-style load", "Delete 90 days after go-live", "One-off per mock load"),
@@ -84,7 +88,8 @@ def model_parents() -> dict[str, list[str]]:
     for path in sorted((ROOT / "dbt" / "models").rglob("*.sql")):
         sql = path.read_text()
         found = re.findall(r"ref\(\s*'(\w+)'\s*\)", sql)
-        found += [f"{a}.{b}" for a, b in re.findall(r"source\(\s*'(\w+)'\s*,\s*'(\w+)'\s*\)", sql)]
+        # unpivot_days() reads the source it is given.
+        found += [f"{a}.{b}" for a, b in re.findall(r"(?:source|unpivot_days)\(\s*'(\w+)'\s*,\s*'(\w+)'", sql)]
         parents[path.stem] = sorted(set(found))
     return parents
 
@@ -100,7 +105,7 @@ def upstream(database: str, schema: str, table: str, models: dict[str, list[str]
     if schema == "raw_mfg":
         if table.startswith("sap_"):
             return f"target.mock3.{table[4:].upper()}"
-        if table == "hist_work_order" or table == "ref_territory":
+        if table in ("hist_work_order", "hist_product_cost", "ref_territory"):
             return "AdventureWorks extract (schema aw)"
         return f"target.stage3.{table[5:]} (steward-corrected)"
     return ", ".join(models.get(table, []))
@@ -143,7 +148,10 @@ def inventory() -> pd.DataFrame:
         con.close()
     for location, domain, description, source in FILES:
         path = ROOT / location
-        count = len(list(path.iterdir())) if path.is_dir() else None  # "rows" of a folder is its file count
+        # "rows" of a folder is its file count. Only the extracts count in the BI folder: a workbook
+        # made by hand to upload them would otherwise change the published figure.
+        pattern = "*.csv" if location == "dashboards/powerbi/data" else "*"
+        count = len(list(path.glob(pattern))) if path.is_dir() else None
         restricted = location.startswith("outputs/load_files")
         rows.append({
             "asset": location, "layer": "6 Files", "domain": domain, "owner": OWNERS[domain],

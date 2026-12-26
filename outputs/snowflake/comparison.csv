@@ -35,9 +35,25 @@ mfg_marts.dim_customer,territory: filled,19820,19820,True
 mfg_marts.dim_customer,territory: distinct,10,10,True
 mfg_marts.dim_customer,territory: characters,173342,173342,True
 mfg_marts.dim_customer,latitude: filled,18878,18878,True
-mfg_marts.dim_customer,latitude: total,553680.1298815944,553680.1298815936,True
+mfg_marts.dim_customer,latitude: total,553680.1298815956,553680.1298815936,True
 mfg_marts.dim_customer,longitude: filled,18878,18878,True
-mfg_marts.dim_customer,longitude: total,-682355.8880111296,-682355.8880111269,True
+mfg_marts.dim_customer,longitude: total,-682355.8880111268,-682355.8880111269,True
+mfg_marts.dim_date,rows,5479,5479,True
+mfg_marts.dim_date,date: filled,5479,5479,True
+mfg_marts.dim_date,date: earliest,2011-01-01,2011-01-01,True
+mfg_marts.dim_date,date: latest,2025-12-31,2025-12-31,True
+mfg_marts.dim_date,year: filled,5479,5479,True
+mfg_marts.dim_date,year: total,11056622.0,11056622.0,True
+mfg_marts.dim_date,month_number: filled,5479,5479,True
+mfg_marts.dim_date,month_number: total,35738.0,35738.0,True
+mfg_marts.dim_date,month_name: filled,5479,5479,True
+mfg_marts.dim_date,month_name: distinct,12,12,True
+mfg_marts.dim_date,month_name: characters,16437,16437,True
+mfg_marts.dim_date,year_month: filled,5479,5479,True
+mfg_marts.dim_date,year_month: distinct,180,180,True
+mfg_marts.dim_date,year_month: characters,38353,38353,True
+mfg_marts.dim_date,quarter: filled,5479,5479,True
+mfg_marts.dim_date,quarter: total,13744.0,13744.0,True
 mfg_marts.dim_material,rows,506,506,True
 mfg_marts.dim_material,material_id: filled,506,506,True
 mfg_marts.dim_material,material_id: distinct,506,506,True
@@ -150,9 +166,9 @@ mfg_marts.fct_purchase_order_line,due_date: latest,2025-10-21,2025-10-21,True
 mfg_marts.fct_purchase_order_line,quantity: filled,8845,8845,True
 mfg_marts.fct_purchase_order_line,quantity: total,2348637.0,2348637.0,True
 mfg_marts.fct_purchase_order_line,unit_price: filled,8845,8845,True
-mfg_marts.fct_purchase_order_line,unit_price: total,307301.51760000014,307301.5176,True
+mfg_marts.fct_purchase_order_line,unit_price: total,307301.5176,307301.5176,True
 mfg_marts.fct_purchase_order_line,amount: filled,8845,8845,True
-mfg_marts.fct_purchase_order_line,amount: total,63791994.83799964,63791994.838,True
+mfg_marts.fct_purchase_order_line,amount: total,63791994.83799963,63791994.838,True
 mfg_marts.fct_purchase_order_line,received_qty: filled,8845,8845,True
 mfg_marts.fct_purchase_order_line,received_qty: total,2327299.0,2327299.0,True
 mfg_marts.fct_purchase_order_line,rejected_qty: filled,8845,8845,True
@@ -192,18 +208,23 @@ mfg_marts.fct_sales_order_line,is_online: true,60398,60398,True
 mfg_marts.fct_sales_order_line,quantity: filled,121317,121317,True
 mfg_marts.fct_sales_order_line,quantity: total,274914.0,274914.0,True
 mfg_marts.fct_sales_order_line,unit_price: filled,121317,121317,True
-mfg_marts.fct_sales_order_line,unit_price: total,56423747.61470883,56423747.6147,True
+mfg_marts.fct_sales_order_line,unit_price: total,56423747.6147087,56423747.6147,True
 mfg_marts.fct_sales_order_line,discount: filled,121317,121317,True
-mfg_marts.fct_sales_order_line,discount: total,342.85000000000076,342.85,True
+mfg_marts.fct_sales_order_line,discount: total,342.85000000000525,342.85,True
 mfg_marts.fct_sales_order_line,net_amount: filled,121317,121317,True
-mfg_marts.fct_sales_order_line,net_amount: total,109846381.42497252,109846381.425,True
+mfg_marts.fct_sales_order_line,net_amount: total,109846381.42494728,109846381.425,True
 mfg_marts.fct_sales_order_line,territory: filled,121317,121317,True
 mfg_marts.fct_sales_order_line,territory: distinct,10,10,True
 mfg_marts.fct_sales_order_line,territory: characters,1032807,1032807,True
+mfg_marts.fct_sales_order_line,unit_cost: filled,121317,121317,True
+mfg_marts.fct_sales_order_line,unit_cost: total,43987583.40589915,43987583.4059,True
+mfg_marts.fct_sales_order_line,cost_basis: filled,121317,121317,True
+mfg_marts.fct_sales_order_line,cost_basis: distinct,2,2,True
+mfg_marts.fct_sales_order_line,cost_basis: characters,1212978,1212978,True
 mfg_marts.fct_sales_order_line,standard_cost_amount: filled,121317,121317,True
-mfg_marts.fct_sales_order_line,standard_cost_amount: total,100474477.77350655,100474477.7735,True
+mfg_marts.fct_sales_order_line,standard_cost_amount: total,97288600.80081566,97288600.8008,True
 mfg_marts.fct_sales_order_line,gross_margin: filled,121317,121317,True
-mfg_marts.fct_sales_order_line,gross_margin: total,9371903.651500272,9371903.6515,True
+mfg_marts.fct_sales_order_line,gross_margin: total,12557780.624200273,12557780.6242,True
 mfg_marts.fct_sales_order_line,shipped_on_time: filled,121317,121317,True
 mfg_marts.fct_sales_order_line,shipped_on_time: true,121317,121317,True
 mfg_marts.fct_work_order,rows,72591,72591,True
@@ -280,9 +301,9 @@ mfg_marts.mart_monthly_sales,orders: total,50419.0,50419.0,True
 mfg_marts.mart_monthly_sales,units: filled,1642,1642,True
 mfg_marts.mart_monthly_sales,units: total,274914.0,274914.0,True
 mfg_marts.mart_monthly_sales,revenue: filled,1642,1642,True
-mfg_marts.mart_monthly_sales,revenue: total,109846381.42500012,109846381.425,True
+mfg_marts.mart_monthly_sales,revenue: total,109846381.42500013,109846381.425,True
 mfg_marts.mart_monthly_sales,gross_margin: filled,1642,1642,True
-mfg_marts.mart_monthly_sales,gross_margin: total,9371903.651499998,9371903.6515,True
+mfg_marts.mart_monthly_sales,gross_margin: total,12557780.624199983,12557780.6242,True
 mfg_marts.mart_vendor_scorecard,rows,86,86,True
 mfg_marts.mart_vendor_scorecard,vendor_id: filled,86,86,True
 mfg_marts.mart_vendor_scorecard,vendor_id: distinct,86,86,True
@@ -297,8 +318,6 @@ mfg_marts.mart_vendor_scorecard,orders: filled,86,86,True
 mfg_marts.mart_vendor_scorecard,orders: total,4012.0,4012.0,True
 mfg_marts.mart_vendor_scorecard,spend: filled,86,86,True
 mfg_marts.mart_vendor_scorecard,spend: total,63791994.83800001,63791994.838,True
-mfg_marts.mart_vendor_scorecard,on_time_rate: filled,79,79,True
-mfg_marts.mart_vendor_scorecard,on_time_rate: total,79.0,79.0,True
 mfg_marts.mart_vendor_scorecard,rejection_rate: filled,86,86,True
 mfg_marts.mart_vendor_scorecard,rejection_rate: total,2.023482144714555,2.023482144714555,True
 mfg_marts.mart_vendor_scorecard,avg_days_to_ship: filled,79,79,True
@@ -384,7 +403,7 @@ retail_marts.fct_weekly_sales_price,has_event: total,3172013.0,3172013.0,True
 retail_marts.fct_weekly_sales_price,snap_days: filled,6688671,6688671,True
 retail_marts.fct_weekly_sales_price,snap_days: total,15431646.0,15431646.0,True
 retail_marts.fct_weekly_sales_price,sell_price: filled,6688671,6688671,True
-retail_marts.fct_weekly_sales_price,sell_price: total,29492664.310174134,29492664.31,True
+retail_marts.fct_weekly_sales_price,sell_price: total,29492664.310150735,29492664.31,True
 retail_marts.mart_store_month,rows,4550,4550,True
 retail_marts.mart_store_month,month: filled,4550,4550,True
 retail_marts.mart_store_month,month: earliest,2011-01-01,2011-01-01,True
@@ -404,4 +423,4 @@ retail_marts.mart_store_month,dept_id: characters,39650,39650,True
 retail_marts.mart_store_month,units: filled,4550,4550,True
 retail_marts.mart_store_month,units: total,66927173.0,66927173.0,True
 retail_marts.mart_store_month,revenue: filled,4550,4550,True
-retail_marts.mart_store_month,revenue: total,191577546.03999949,191577546.04,True
+retail_marts.mart_store_month,revenue: total,191577546.03999978,191577546.04,True

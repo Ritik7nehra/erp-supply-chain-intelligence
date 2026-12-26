@@ -16,12 +16,14 @@ import pandas as pd
 
 from .config import DOCS, OUTPUTS, ROOT, WAREHOUSE_DB, connect, scalar
 from .dq_rules import RULES
+from .m5data import HORIZON
 from .wrmsse import PUBLISHED
 
 MIGRATION = OUTPUTS / "migration"
 README = ROOT / "README.md"
-RESULTS_START = "<!-- results:start -->"
-RESULTS_END = "<!-- results:end -->"
+# README blocks this module writes, each between a pair of markers.
+HEADLINE = ("<!-- headline:start -->", "<!-- headline:end -->")
+RESULTS = ("<!-- results:start -->", "<!-- results:end -->")
 MOCK_CHANGES = {1: "Load the legacy extract as it is", 2: "Add automated cleansing",
                 3: "Add steward corrections and a cycle count"}
 
@@ -32,7 +34,8 @@ def read_json(path) -> dict:
 
 
 def money(value: float) -> str:
-    return f"${value:,.0f}"
+    text = f"${abs(value):,.0f}"
+    return f"-{text}" if value <= -0.5 else text
 
 
 def markdown_table(headers: list[str], rows) -> str:
@@ -321,7 +324,7 @@ Queries that behave differently there: `concat_ws` returns NULL if any part is N
 needs an explicit column list, date differences use `datediff`, filtered averages became `case` expressions, and
 ratios are cast to double so both databases round alike. Then every mart was compared column by column.
 """ if ran_snow else "")
-    d, fc, mocks, edi, mrp = f["detection"], f["forecast"], f["mocks"], f["edi"], f["mrp"]
+    d, fc, mocks, mrp = f["detection"], f["forecast"], f["mocks"], f["mrp"]
     final = mocks.loc[mocks.index.max()]
     biggest = max(f["warehouse"], key=lambda t: t[1])
     improvement = 100 * (1 - fc["holdout_wrmsse"] / fc["best_baseline_wrmsse"])
@@ -522,7 +525,7 @@ def readme_results(f: dict) -> str:
             markdown_table(["Set", "Document", "Written"], documents),
             f"Syntax errors in the generated documents: {edi['syntaxErrorsInGeneratedDocuments']}. Three-way match: "
             f"{edi['ordersMatched']} orders, {edi['ordersMatchedClean']} clean, {edi['matchExceptions']} exceptions "
-            f"({exceptions}). [Documents](outputs/edi/)"),
+            f"({exceptions}). [Three example orders](outputs/edi/); `make warehouse` writes them all."),
         collapsed(
             "Warehouse", f"the largest table has {biggest[1] / 1e6:.0f} million rows",
             markdown_table(["Where", "Result"], platforms)),
@@ -540,13 +543,32 @@ def readme_results(f: dict) -> str:
     ]).rstrip()
 
 
-def with_results(page: str, block: str) -> str:
-    """Replace what sits between the two markers, and nothing else."""
-    head, start, rest = page.partition(RESULTS_START)
-    _, end, tail = rest.partition(RESULTS_END)
-    if not (start and end):
-        raise ValueError(f"README.md needs the {RESULTS_START} and {RESULTS_END} markers")
-    return f"{head}{start}\n\n{block}\n\n{end}{tail}"
+def readme_headline(f: dict) -> str:
+    """The three results a reader sees first."""
+    mocks, detection, fc, mrp = f["mocks"], f["detection"], f["forecast"], f["mrp"]
+    final = mocks.loc[mocks.index.max()]
+    improvement = 100 * (1 - fc["holdout_wrmsse"] / fc["best_baseline_wrmsse"])
+    return markdown_table(["Question", "Answer"], [
+        ("What would the bad data have cost?",
+         f"In a planning simulation, **{money(mrp['legacy']['over_order_value'])}** of over-ordering on the old data, "
+         f"{money(mrp['migrated']['over_order_value'])} after migration"),
+        ("Can the migration be trusted?",
+         f"**{int(mocks.unexplained_rows.sum())} rows** lost without a reason; {final.field_accuracy_pct}% of fields "
+         f"right; {detection['caught']} of {detection['injected']} planted errors caught"),
+        ("Can demand be forecast?",
+         f"Error **{abs(improvement):.0f}% {'lower' if improvement > 0 else 'higher'}** than the best simple method, "
+         f"on {HORIZON} days the model never saw (retail data)"),
+    ])
+
+
+def with_block(page: str, markers: tuple[str, str], block: str) -> str:
+    """Replace what sits between a pair of markers, and nothing else."""
+    start, end = markers
+    head, found_start, rest = page.partition(start)
+    _, found_end, tail = rest.partition(end)
+    if not (found_start and found_end):
+        raise ValueError(f"README.md needs the {start} and {end} markers")
+    return f"{head}{start}\n\n{block.strip()}\n\n{end}{tail}"
 
 
 def run() -> list[str]:
@@ -555,8 +577,8 @@ def run() -> list[str]:
         DOCS / "results.md": overview(f),
         DOCS / "02_migration" / "mock_load_log.md": mock_load_log(f),
         DOCS / "05_predict" / "results.md": prediction_results(f),
-        DOCS / "portfolio.md": portfolio(f),
-        README: with_results(README.read_text(), readme_results(f)),
+        ROOT / "notes" / "portfolio.md": portfolio(f),  # private: notes/ is not committed
+        README: with_block(with_block(README.read_text(), HEADLINE, readme_headline(f)), RESULTS, readme_results(f)),
     }
     for path, text in documents.items():
         path.parent.mkdir(parents=True, exist_ok=True)

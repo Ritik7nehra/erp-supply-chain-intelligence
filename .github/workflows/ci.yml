@@ -1,0 +1,35 @@
+# Downloads the two public datasets, runs the pipeline up to the warehouse and reports, and tests it all.
+# The forecasting models take about ten minutes more and are not run here; their result files are committed.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      SCIP_THREADS: "4"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          python-version: "3.12"
+      - run: make setup-core
+      - run: make lint
+      - run: make data
+      - run: make check
