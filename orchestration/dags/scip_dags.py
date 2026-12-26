@@ -52,6 +52,7 @@ with DAG(
     warehouse = module("load_warehouse", "pipeline.load_warehouse")
     models = task("dbt_build", f'cd dbt && DBT_PROFILES_DIR=. "{DBT}" build')
     dictionary = module("data_dictionary", "pipeline.data_dictionary")
+    analysis = module("sql_analysis", "pipeline.analysis")
     edi = task("edi_documents", f'"{PYTHON}" -m pipeline.edi_export && node edi/run.js')
     mrp = module("material_planning", "pipeline.mrp")
     # The reports need forecast results. On a new install the weekly models have
@@ -76,7 +77,7 @@ with DAG(
     extract >> legacy >> [plan, inject, sorter]
     inject >> [score, migrate]
     migrate >> gate >> [warehouse, mrp]
-    warehouse >> models >> [dictionary, edi, first_models]
+    warehouse >> models >> [dictionary, analysis, edi, first_models]
     first_models >> extracts
     [edi, extracts] >> governance
     [score, gate] >> excel

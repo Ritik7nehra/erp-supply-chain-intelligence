@@ -2,6 +2,16 @@
 
 [![CI](https://github.com/Ritik7nehra/erp-supply-chain-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Ritik7nehra/erp-supply-chain-intelligence/actions/workflows/ci.yml)
 
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![SQL](https://img.shields.io/badge/SQL-DuckDB-FFF000?logo=duckdb&logoColor=black)
+![dbt](https://img.shields.io/badge/dbt-FF694B?logo=dbt&logoColor=white)
+![Snowflake](https://img.shields.io/badge/Snowflake-29B5E8?logo=snowflake&logoColor=white)
+![Airflow](https://img.shields.io/badge/Apache%20Airflow-017CEE?logo=apacheairflow&logoColor=white)
+![Power BI](https://img.shields.io/badge/Power%20BI-F2C811)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?logo=scikitlearn&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![GitHub Actions](https://img.shields.io/badge/GitHub%20Actions-2088FF?logo=githubactions&logoColor=white)
+
 A manufacturer is replacing its ERP, and its material, bill of materials and stock data is bad. This project checks
 and migrates that data, builds a tested warehouse on it, and shows in reports what the bad data would have cost.
 
@@ -18,16 +28,98 @@ and migrates that data, builds a tested warehouse on it, and shows in reports wh
 | What would the bad data have cost? | In a planning simulation, **$408,581** of over-ordering on the old data, $2,289 after migration |
 | Can the migration be trusted? | **0 rows** lost without a reason; 99.9888% of fields right; 207 of 239 planted errors caught |
 | Can demand be forecast? | Error **21% lower** than the best simple method, on 28 days the model never saw (retail data) |
+| Where is money being lost? | Sales through resellers make **-1.8% margin**, against 41.4% online, over twelve months |
+| What did the data rules miss? | "Extra zero" part counts. A SQL check finds **214 of 220** of them on 30 new sets of random errors, and flags no undamaged lines |
 
 <!-- headline:end -->
 
 All of it runs on public sample data. The errors were planted on purpose and the data steward is simulated; see
 [before quoting a number](#read-before-quoting-a-number).
 
-**[How it works](#how-it-works)** · **[Where to look](#where-to-look)** · **[Check it yourself](#check-it-yourself)** ·
-**[Results](#results)** · **[See it](#see-it)** · **[Outputs](#open-the-outputs)**
+**[Screens](#screens)** · **[Skills](#skills-and-technology)** · **[SQL findings](#what-the-sql-analysis-found)** ·
+**[How it works](#how-it-works)** · **[Check it yourself](#check-it-yourself)** · **[All results](#results)** ·
+**[Outputs](#open-the-outputs)**
+
+## Screens
 
 [![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/)
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/"><img src="docs/images/supply.png" alt="Supply and inventory page"></a>
+<br><b>Supply and inventory</b>: stock position, items to replenish, planning errors, EDI exceptions
+</td>
+<td width="50%" valign="top">
+<a href="https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/"><img src="docs/images/demand.png" alt="Demand and pricing page"></a>
+<br><b>Demand and pricing</b>: forecast against actual, error by method and level
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/"><img src="docs/images/migration.png" alt="Data migration page"></a>
+<br><b>Data migration</b>: three mock loads and control totals
+</td>
+<td width="50%" valign="top">
+<a href="https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/"><img src="docs/images/map.png" alt="Map page"></a>
+<br><b>Map</b>: customer cities and vendors
+</td>
+</tr>
+</table>
+
+<details>
+<summary><b>Request sorter</b>: should a request be handled by analytics, automation or AI?</summary>
+
+[![Request sorter answering an example request](docs/images/sorter.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/)
+
+</details>
+
+## Skills and technology
+
+Every line points to the files that show it.
+
+| Role | Skill | Proof |
+|---|---|---|
+| **Data analyst** | SQL: CTEs, window functions, ABC-XYZ, RFM, outlier checks | [`analysis/`](analysis/), [results](docs/analysis.md) |
+| | Findings and recommendations for a decision maker | [findings memo](docs/findings.md) |
+| | KPI definitions, Excel reconciliation with live formulas | [KPIs](docs/kpis.md), [workbook](outputs/reconciliation.xlsx) |
+| **Analytics engineer** | dbt: staging and marts, macros, incremental model, data tests and unit tests | [`dbt/`](dbt/) |
+| | Documentation and lineage | [data dictionary](docs/data_dictionary.md), `make lineage` |
+| **BI developer** | A dashboard written from scratch in JavaScript and SVG, with filters, a map and dark mode | [`dashboards/src/`](dashboards/src/) |
+| | Power BI: star schema, date table, DAX measures | [`dashboards/powerbi/`](dashboards/powerbi/) |
+| **Data engineer** | Python pipeline that stops when totals do not reconcile | [`pipeline/`](pipeline/) |
+| | Orchestration with Apache Airflow | [`orchestration/`](orchestration/) |
+| | Snowflake: key-pair login, the same dbt project, column-by-column comparison | [loader](pipeline/load_snowflake.py), [comparison](outputs/snowflake/comparison.csv) |
+| | CI with GitHub Actions, pytest and Node tests, ruff linting | [`ci.yml`](.github/workflows/ci.yml), [`tests/`](tests/) |
+| **ERP and supply chain** | Migration: field mapping, cleansing, mock loads, cutover | [plan](docs/01_plan/), [load files](outputs/load_files/mock3/) |
+| | EDI 850, 856 and 810 with a three-way match | [`edi/`](edi/) |
+| | Material planning and stock allocation | [`mrp.py`](pipeline/mrp.py), [`allocate.py`](pipeline/allocate.py) |
+| **Data science** | Demand forecasting with gradient boosting, scored as in the M5 competition | [`forecast.py`](pipeline/forecast.py) |
+| | Price elasticity with Poisson regression | [`elasticity.py`](pipeline/elasticity.py) |
+| | Text classification: TF-IDF and logistic regression, combined with rules | [`triage/`](triage/) |
+| **Governance** | Data inventory, classification, quality scorecard, masked personal data | [`docs/07_governance/`](docs/07_governance/) |
+
+Three things worth a minute: [why gross margin changed](docs/kpis.md#a-definition-that-changed),
+[the SQL check that finds what the rules miss](docs/analysis.md#which-part-counts-look-like-typing-mistakes) and
+[the test that two loads equal one full build](tests/test_incremental.py).
+
+## What the SQL analysis found
+
+Seven business questions, each answered by one query you can read. [Tables and notes](docs/analysis.md).
+
+<!-- analysis:start -->
+
+| Question | Answer | Query |
+|---|---|---|
+| [Which products deserve the closest planning? (ABC-XYZ)](docs/analysis.md#which-products-deserve-the-closest-planning-abc-xyz) | 44 of 215 products bring 80% of revenue, and 43 of those sell steadily: the natural ones to replenish automatically. | [SQL](analysis/01_abc_xyz_products.sql) |
+| [Is revenue growing?](docs/analysis.md#is-revenue-growing) | Revenue over the twelve months was $51,353,629, 52% up on the twelve before, but single months move by -32% to +55%. | [SQL](analysis/02_sales_trend.sql) |
+| [Do discounts explain the losses on reseller sales?](docs/analysis.md#do-discounts-explain-the-losses-on-reseller-sales) | Without any discount, reseller sales make 1.2% margin, and every discount band loses money. The price itself is the problem, and discounts make it worse. | [SQL](analysis/03_reseller_discounts.sql) |
+| [How much do we depend on a few suppliers?](docs/analysis.md#how-much-do-we-depend-on-a-few-suppliers) | 13 of 86 vendors take half of all purchase spend. The largest, Superior Bicycles, takes 7.1% and had 5.25% of its goods rejected. | [SQL](analysis/04_vendor_concentration.sql) |
+| [What will run out before a new delivery can arrive?](docs/analysis.md#what-will-run-out-before-a-new-delivery-can-arrive) | 121 products would run out before new stock could arrive. 49 have none left, and 71 are still marked Healthy, so their reorder points are too low. | [SQL](analysis/05_stock_that_runs_out.sql) |
+| [Which store customers are we at risk of losing? (RFM)](docs/analysis.md#which-store-customers-are-we-at-risk-of-losing-rfm) | 124 store customers who used to order often have stopped (half of them more than 458 days ago). They brought 16.5% of store revenue. | [SQL](analysis/06_store_customer_segments.sql) |
+| [Which part counts look like typing mistakes?](docs/analysis.md#which-part-counts-look-like-typing-mistakes) | All 6 lines flagged are planted "extra zero" errors, which none of the 33 rules caught. They are every one of those errors on part lists in use. On 30 new sets of random errors it found 214 of 220, and flagged no undamaged lines. | [SQL](analysis/07_part_counts_to_check.sql) |
+
+<!-- analysis:end -->
 
 ## How it works
 
@@ -46,6 +138,7 @@ flowchart LR
     MART --> EDI["EDI<br/>850, 856, 810"]
     MART --> ML["Forecast, price,<br/>allocation, planning"]
     MART --> BI["Dashboard and<br/>BI extracts"]
+    MART --> SQL["SQL analysis"]
     ML --> BI
     GATE --> GOV["Data inventory<br/>and scorecard"]
 ```
@@ -53,17 +146,9 @@ flowchart LR
 The two datasets are Microsoft's AdventureWorks sample (the manufacturer) and the M5 Walmart sales data (retail
 demand). They share no products and are never joined.
 
-## Where to look
+How one warehouse table is built, as dbt draws it:
 
-| If you care about | Open | What is there |
-|---|---|---|
-| Analysis | [Findings and recommendations](docs/findings.md), [KPI definitions](docs/kpis.md), [dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/), [reconciliation workbook](outputs/reconciliation.xlsx) | What the numbers say and what to do about it, one definition per number, and a source-to-load reconciliation with formulas |
-| Analytics engineering | [`dbt/`](dbt/), [data dictionary](docs/data_dictionary.md) | Staging then marts, a custom grain test, unit tests, an incremental model, every mart column described |
-| BI | [`dashboards/powerbi/`](dashboards/powerbi/), [`dashboards/src/`](dashboards/src/) | Star-schema extracts with a date table, DAX measures, a dashboard written from scratch |
-| Data engineering | [`pipeline/`](pipeline/), [`orchestration/`](orchestration/), [`ci.yml`](.github/workflows/ci.yml) | A load that stops when totals do not reconcile, Airflow DAGs, the same dbt project on two databases |
-
-Two details worth a minute: [why gross margin changed](docs/kpis.md#a-definition-that-changed), and
-[the test that two loads equal one full build](tests/test_incremental.py).
+![Lineage of the sales order line table, from raw tables through staging to the fact table](docs/images/lineage.png)
 
 ## Check it yourself
 
@@ -91,7 +176,7 @@ writes the EDI documents and the extracts, and runs every test. It leaves out th
 make all
 ```
 
-`make lineage` writes dbt's documentation and lineage graph to `dbt/target/static_index.html`.
+`make lineage` writes dbt's documentation and lineage graph to `dbt/target/lineage/static_index.html`.
 
 `make setup` also creates the Airflow environment, after which `make airflow-test` runs the same steps through Airflow.
 
@@ -264,52 +349,6 @@ One author wrote the rules and the test sentences, so expect less on real reques
 
 <!-- results:end -->
 
-## See it
-
-Open a line to see the screen.
-
-<details>
-<summary><b>Supply and inventory</b>: stock position, items to replenish, planning errors, EDI exceptions</summary>
-
-![Supply and inventory page](docs/images/supply.png)
-
-</details>
-
-<details>
-<summary><b>Demand and pricing</b>: forecast against actual, error by method and level</summary>
-
-![Demand and pricing page](docs/images/demand.png)
-
-</details>
-
-<details>
-<summary><b>Data migration</b>: three mock loads and control totals</summary>
-
-![Data migration page](docs/images/migration.png)
-
-</details>
-
-<details>
-<summary><b>Map</b>: customer cities and vendors</summary>
-
-![Map page](docs/images/map.png)
-
-</details>
-
-<details>
-<summary><b>Request sorter</b>: analytics, automation or AI?</summary>
-
-[![Request sorter answering an example request](docs/images/sorter.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/)
-
-</details>
-
-<details>
-<summary><b>Power BI report</b>: the Executive page (all years together)</summary>
-
-![Power BI Executive page](docs/images/powerbi_executive.png)
-
-</details>
-
 ## Try it
 
 **Nothing to install.** The [live site](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) runs in your browser:
@@ -375,6 +414,13 @@ together, while the HTML dashboard's show twelve months, and `theme.json` has no
 The report and its screenshot were made before margin moved to the cost on the order date, so its margin card reads
 8.5% where the same data now gives 11.4% ([why](docs/kpis.md#a-definition-that-changed)).
 
+<details>
+<summary><b>The Executive page</b> (all years together, before the margin change)</summary>
+
+![Power BI Executive page](docs/images/powerbi_executive.png)
+
+</details>
+
 The [build guide](dashboards/powerbi/build_guide.md) lists the model and pages. It is written for Power BI Desktop; in
 the service the tables were loaded from one Excel workbook instead of the CSV files.
 
@@ -383,6 +429,7 @@ the service the tables were loaded from one Excel workbook instead of the CSV fi
 | File | What it is |
 |---|---|
 | [`docs/findings.md`](docs/findings.md) | Three findings and what to do about each |
+| [`docs/analysis.md`](docs/analysis.md) | Seven business questions, their SQL and their answers |
 | [`docs/results.md`](docs/results.md) | Objectives and one paragraph per step |
 | [`docs/kpis.md`](docs/kpis.md) · [`docs/data_dictionary.md`](docs/data_dictionary.md) | What each number and column means |
 | [`reconciliation.xlsx`](outputs/reconciliation.xlsx) | Source-to-load reconciliation, with formulas |
