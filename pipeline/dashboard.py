@@ -55,36 +55,37 @@ def manufacturing(con) -> dict:
         FROM mfg_marts.mart_monthly_sales GROUP BY ALL ORDER BY ALL""")
     inventory = q("""
         SELECT stock_status AS status, count(*) AS items, round(sum(stock_value), 0) AS value
-        FROM mfg_marts.mart_inventory_health GROUP BY 1""")
+        FROM mfg_marts.mart_inventory_health GROUP BY 1 ORDER BY 1""")
     shortages = q("""
         SELECT material_id AS material, description, stock_status AS status,
                round(on_hand, 0) AS on_hand, reorder_point, round(daily_demand, 2) AS daily_demand
         FROM mfg_marts.mart_inventory_health
         WHERE stock_status IN ('Out of stock', 'Below reorder point')
-        ORDER BY daily_demand DESC""")
+        ORDER BY daily_demand DESC, material""")
     vendors = q("""
         SELECT vendor_name AS vendor, orders, round(spend, 0) AS spend,
                round(100 * rejection_rate, 2) AS rejected_pct,
                round(avg_days_to_ship, 1) AS days_to_ship
-        FROM mfg_marts.mart_vendor_scorecard ORDER BY spend DESC""")
+        FROM mfg_marts.mart_vendor_scorecard ORDER BY spend DESC, vendor""")
     stock_value = q("SELECT sum(stock_value) v FROM mfg_marts.fct_inventory").v[0]
 
     customer_points = q("""
         WITH revenue AS (
             SELECT customer_id, sum(net_amount) revenue FROM mfg_marts.fct_sales_order_line GROUP BY 1
         )
-        SELECT c.city, c.region, c.country, round(avg(c.latitude), 1) lat, round(avg(c.longitude), 1) lon,
+        SELECT c.city, c.region, c.country, round(avg(CAST(c.latitude AS DECIMAL(9, 6))), 1) lat,
+               round(avg(CAST(c.longitude AS DECIMAL(9, 6))), 1) lon,
                count(*) customers, count(*) FILTER (WHERE c.customer_type = 'Store') stores,
                round(coalesce(sum(r.revenue), 0), 0) revenue
         FROM mfg_marts.dim_customer c LEFT JOIN revenue r USING (customer_id)
         WHERE c.latitude IS NOT NULL
-        GROUP BY c.city, c.region, c.country ORDER BY revenue DESC""")
+        GROUP BY c.city, c.region, c.country ORDER BY revenue DESC, c.country, c.region, c.city""")
     vendor_points = q("""
         SELECT v.vendor_name AS vendor, v.city, v.region, v.country,
                round(v.latitude, 1) lat, round(v.longitude, 1) lon,
                round(coalesce(s.spend, 0), 0) spend
         FROM mfg_marts.dim_vendor v LEFT JOIN mfg_marts.mart_vendor_scorecard s USING (vendor_id)
-        WHERE v.latitude IS NOT NULL ORDER BY spend DESC""")
+        WHERE v.latitude IS NOT NULL ORDER BY spend DESC, vendor""")
 
     unmapped = q("SELECT count(*) n FROM mfg_marts.dim_customer WHERE latitude IS NULL").n[0]
 

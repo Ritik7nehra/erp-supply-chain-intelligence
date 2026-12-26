@@ -118,7 +118,8 @@ def dbt_build(account: str) -> None:
     env = os.environ | {"SNOWFLAKE_ACCOUNT": account, "SNOWFLAKE_PRIVATE_KEY_PATH": str(setup.KEY_FILE),
                         "DBT_PROFILES_DIR": "."}
     # Its own target folder, so the local run's artefacts are not overwritten.
-    subprocess.run([str(ROOT / ".venv" / "bin" / "dbt"), "build", "--target", "snowflake",
+    # The raw tables were just replaced, so the incremental model is rebuilt from them too.
+    subprocess.run([str(ROOT / ".venv" / "bin" / "dbt"), "build", "--full-refresh", "--target", "snowflake",
                     "--target-path", "target/snowflake"], cwd=ROOT / "dbt", env=env, check=True)
 
 
@@ -160,7 +161,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as folder:
         if args.dry_run:
             exported = export(local, Path(folder))
-            for schema, table, cols, path, rows in exported:
+            for schema, table, cols, _path, _rows in exported:
                 sql = create_sql(schema, table, cols)
                 print(sql if len(sql) < 200 else f"{sql[:180]}... ({len(cols)} columns)")
             total = sum(p.stat().st_size for *_, p, _ in exported)

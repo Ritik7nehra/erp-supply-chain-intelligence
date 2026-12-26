@@ -1,0 +1,11 @@
+# Errors, likely bugs and import order. Run with `make lint`.
+line-length = 140
+target-version = "py312"
+
+[lint]
+select = ["E", "F", "W", "I", "B"]
+ignore = ["B905"]  # zip() without strict=: the lengths here are built to match
+
+[lint.isort]
+known-first-party = ["pipeline", "triage"]
+known-local-folder = ["excel_eval"]

@@ -1,31 +1,28 @@
--- One row per item, store and day. d_1942 onwards is the 28-day holdout that no
--- model may train on.
-{% if target.type == 'snowflake' %}
+-- One row per item, store and day, about 60 million rows. d_1942 onwards is the
+-- 28-day holdout that no model may train on.
+--
+-- Incremental: the first build loads the history and whatever has arrived; a later
+-- run reads only the arriving table and appends days after the newest one held.
+-- `--vars '{arrived_through: 1955}'` stands in for "only this much has arrived".
+{{ config(materialized='incremental', incremental_strategy='append') }}
+
 with long as (
-{%- for table, first, last in [('sales_wide', 1, 1941), ('sales_holdout_wide', 1942, 1969)] %}
-    select item_id, store_id, d, units
-    from {{ source('raw_retail', table) }}
-    unpivot (units for d in (
-        {%- for day in range(first, last + 1) %}d_{{ day }}{{ ', ' if not loop.last }}{% endfor %}))
-    {% if not loop.last %}union all{% endif %}
-{%- endfor %}
-)
-{% else %}
-with long as (
-    unpivot (
-        select item_id, store_id, columns('^d_[0-9]+$') from {{ source('raw_retail', 'sales_wide') }}
-    ) on columns('^d_[0-9]+$') into name d value units
+{%- if is_incremental() %}
+    select * from {{ ref('stg_sales_arriving') }}
+    where day_index <= {{ var('arrived_through') }}
+      and day_index > (select max(day_index) from {{ this }})
+{%- else %}
+    select * from {{ ref('stg_sales_history') }}
     union all
-    unpivot (
-        select item_id, store_id, columns('^d_[0-9]+$') from {{ source('raw_retail', 'sales_holdout_wide') }}
-    ) on columns('^d_[0-9]+$') into name d value units
+    select * from {{ ref('stg_sales_arriving') }}
+    where day_index <= {{ var('arrived_through') }}
+{%- endif %}
 )
-{% endif %}
 select
-    long.item_id,
-    long.store_id,
-    cast(substr(long.d, 3) as smallint)  as day_index,
-    cast(long.units as smallint)         as units,
-    cast(substr(long.d, 3) as smallint) > 1941 as is_holdout
+    item_id,
+    store_id,
+    day_index,
+    units,
+    day_index > 1941  as is_holdout
 from long
 order by store_id, item_id, day_index

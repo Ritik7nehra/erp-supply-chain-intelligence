@@ -60,7 +60,7 @@ function overview() {
   const change = 100 * (h.revenue / h.revenue_previous - 1);
   tile(top, { hero: true, label: `Manufacturer revenue, ${period}`, value: fmt.money(h.revenue),
     note: `${change >= 0 ? '+' : ''}${fmt.pct(change)} on the twelve months before`, good: change >= 0 });
-  tile(top, { label: 'Gross margin', value: fmt.pct(100 * h.margin_rate), note: 'at current standard cost' });
+  tile(top, { label: 'Gross margin', value: fmt.pct(100 * h.margin_rate), note: 'at standard cost on the order date' });
   tile(top, { label: 'Sales orders', value: fmt.int(h.orders), note: period });
   tile(top, { label: 'Items out of stock', value: fmt.int((M.inventory.find((r) => r.status === 'Out of stock') || { items: 0 }).items),
     note: 'with demand, after migration' });
@@ -180,7 +180,7 @@ function explorer() {
       } else barChart(host, width, { rows: result, format });
     },
     data: { headers: [set.dims[state.dim], set.measures[state.measure]], rows: result.map((r) => [r.label, Number(r.value.toFixed(2))]) },
-    note: state.set === 'manufacturing' ? 'Gross margin uses today\'s standard cost, not the cost when the order was placed.' : null,
+    note: state.set === 'manufacturing' ? 'Gross margin uses the standard cost in force when each order was placed.' : null,
   });
   const download = el('button', { type: 'button', class: 'ghost' }, 'Download CSV');
   download.addEventListener('click', () => {

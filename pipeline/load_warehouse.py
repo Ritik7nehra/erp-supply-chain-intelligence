@@ -50,6 +50,9 @@ def load() -> dict[str, int]:
         name = f"hist_{table}"
         make("raw_mfg", name, f"SELECT * {MASKED.get(name, '')} FROM tgt.stage3.{table}")
     make("raw_mfg", "hist_work_order", 'SELECT * FROM src.aw."WorkOrder"')
+    make("raw_mfg", "hist_product_cost", 'SELECT ProductID AS item_id, CAST(StartDate AS DATE) AS valid_from, '
+                                         'CAST(EndDate AS DATE) AS valid_to, StandardCost AS standard_cost '
+                                         'FROM src.aw."ProductCostHistory"')
     make("raw_mfg", "ref_territory", 'SELECT TerritoryID AS territory_id, Name AS territory, '
                                      'trim(CountryRegionCode) AS country, "Group" AS region_group '
                                      'FROM src.aw."SalesTerritory"')

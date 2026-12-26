@@ -1,0 +1,272 @@
+version: 2
+
+# Every column of every mart is described here. tests/test_dbt_project.py fails if one is not,
+# and docs/data_dictionary.md is generated from these descriptions.
+models:
+  - name: dim_date
+    description: One row per calendar day, covering both subject areas.
+    columns:
+      - {name: date, description: Calendar day., data_tests: [unique, not_null]}
+      - {name: year, description: Calendar year.}
+      - {name: month_number, description: "Month, 1 to 12."}
+      - {name: month_name, description: Three-letter English month name.}
+      - {name: year_month, description: "Year and month as YYYY-MM, which sorts correctly."}
+      - {name: quarter, description: "Calendar quarter, 1 to 4."}
+
+  - name: dim_material
+    description: One row per material in the migrated system.
+    columns:
+      - {name: material_id, description: 18-character SAP material number., data_tests: [unique, not_null]}
+      - {name: legacy_item_number, description: Item number in the old ERP.}
+      - {name: description, description: Material name., data_tests: [not_null]}
+      - {name: material_type, description: "SAP type: FERT finished, HALB semi-finished, HAWA traded, ROH raw."}
+      - {name: material_group, description: SAP material group.}
+      - {name: base_uom, description: Unit the material is counted in.}
+      - {name: gross_weight, description: Weight of one unit, in weight_uom.}
+      - {name: weight_uom, description: Unit of gross_weight.}
+      - {name: is_flagged_for_deletion, description: True if marked for deletion.}
+      - {name: procurement_type, description: "E made in-house, F bought."}
+      - {name: reorder_point, description: Stock level below which the item should be reordered.}
+      - {name: safety_stock, description: Stock kept as a buffer.}
+      - {name: days_to_make, description: Days to manufacture one order.}
+      - {name: vendor_lead_days, description: Days a vendor needs to deliver.}
+      - {name: standard_cost, description: Current standard cost of one unit., data_tests: [not_null]}
+      - {name: list_price, description: List price of one unit; empty if not sold.}
+      - {name: category, description: "Product category; empty for parts that are not sold."}
+      - {name: subcategory, description: "Product subcategory; empty for parts that are not sold."}
+
+  - name: dim_vendor
+    description: One row per vendor.
+    columns:
+      - {name: vendor_id, description: 10-character SAP vendor number., data_tests: [unique, not_null]}
+      - {name: vendor_name, description: Company name.}
+      - {name: city, description: City.}
+      - {name: region, description: State or province code.}
+      - {name: country, description: Two-letter country code.}
+      - {name: is_blocked, description: True if purchasing from the vendor is blocked.}
+      - {name: latitude, description: "Latitude; empty if unknown."}
+      - {name: longitude, description: "Longitude; empty if unknown."}
+      - {name: credit_rating, description: "1 superior to 5 below average."}
+      - {name: is_preferred, description: True for a preferred vendor.}
+
+  - name: dim_customer
+    description: One row per customer. Individuals are not identifiable by name or street.
+    columns:
+      - {name: customer_id, description: 10-character SAP customer number., data_tests: [unique, not_null]}
+      - {name: customer_type, description: Store or Individual.}
+      - {name: store_name, description: "Name of a store customer; always empty for individuals."}
+      - {name: city, description: City.}
+      - {name: region, description: State or province code.}
+      - {name: country, description: Two-letter country code.}
+      - {name: territory, description: Sales territory.}
+      - {name: latitude, description: "Latitude, rounded to one decimal for individuals."}
+      - {name: longitude, description: "Longitude, rounded to one decimal for individuals."}
+
+  - name: fct_sales_order_line
+    description: One row per sales order line, full history.
+    columns:
+      - {name: so_line_id, description: Order line identifier., data_tests: [unique, not_null]}
+      - {name: sales_order_id, description: Order identifier.}
+      - name: material_id
+        description: Material sold.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: customer_id
+        description: Customer who ordered.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_customer'), field: customer_id}}
+      - {name: territory_id, description: Sales territory identifier.}
+      - {name: order_date, description: Day the order was placed., data_tests: [not_null]}
+      - {name: due_date, description: Day the order was due.}
+      - {name: ship_date, description: Day the order shipped.}
+      - {name: is_online, description: "True if ordered online, false if through a salesperson."}
+      - {name: quantity, description: Units ordered.}
+      - {name: unit_price, description: Price of one unit before discount.}
+      - {name: discount, description: "Discount as a fraction: 0.02 is 2%."}
+      - {name: net_amount, description: "Revenue of the line after discount, without tax or freight."}
+      - {name: territory, description: Sales territory name.}
+      - {name: unit_cost, description: Standard cost of one unit in force on the order date.}
+      - name: cost_basis
+        description: "'order date' when a cost period covers the order date, otherwise 'current'."
+        data_tests:
+          - accepted_values: {arguments: {values: [order date, current]}}
+      - {name: standard_cost_amount, description: quantity times unit_cost.}
+      - {name: gross_margin, description: net_amount minus standard_cost_amount.}
+      - {name: shipped_on_time, description: "Shipped by the due date. Always true in this sample."}
+
+  - name: fct_purchase_order_line
+    description: One row per purchase order line, full history.
+    columns:
+      - {name: po_line_id, description: Order line identifier., data_tests: [unique, not_null]}
+      - {name: purchase_order_id, description: Order identifier.}
+      - name: material_id
+        description: Material bought.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: vendor_id
+        description: Vendor ordered from.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_vendor'), field: vendor_id}}
+      - name: status
+        description: "1 pending, 2 approved, 3 rejected, 4 complete."
+        data_tests:
+          - accepted_values: {arguments: {values: [1, 2, 3, 4], quote: false}}
+      - {name: order_date, description: Day the order was placed.}
+      - {name: ship_date, description: Day the vendor shipped.}
+      - {name: due_date, description: Day the goods were due.}
+      - {name: quantity, description: Units ordered.}
+      - {name: unit_price, description: Price of one unit.}
+      - {name: amount, description: "Line value without tax or freight."}
+      - {name: received_qty, description: Units received.}
+      - {name: rejected_qty, description: Units that failed inspection.}
+      - {name: is_complete, description: True when status is complete.}
+      - {name: is_open, description: True when status is pending or approved.}
+      - {name: days_to_ship, description: Days from order to shipment.}
+      - {name: shipped_on_time, description: "Shipped by the due date. Always true on completed lines in this sample."}
+
+  - name: fct_work_order
+    description: One row per production work order.
+    columns:
+      - {name: work_order_id, description: Work order identifier., data_tests: [unique, not_null]}
+      - {name: material_id, description: Material produced.}
+      - {name: order_qty, description: Units to produce.}
+      - {name: scrapped_qty, description: Units scrapped.}
+      - {name: start_date, description: Day production started.}
+      - {name: end_date, description: Day production ended.}
+      - {name: due_date, description: Day the units were due.}
+      - {name: finished_on_time, description: True if end_date is on or before due_date.}
+
+  - name: fct_inventory
+    description: Stock by material and storage location.
+    data_tests:
+      - unique_grain: {arguments: {columns: [material_id, storage_location]}}
+    columns:
+      - name: material_id
+        description: Material held.
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - {name: storage_location, description: SAP storage location code.}
+      - {name: storage_location_name, description: Storage location name.}
+      - {name: quantity, description: Units on hand., data_tests: [not_null]}
+      - {name: stock_value, description: quantity times the current standard cost.}
+
+  - name: bom_exploded
+    description: Every component under every assembly, with the quantity needed for one unit of the top item.
+    data_tests:
+      - unique_grain: {arguments: {columns: [top_material_id, component_material_id]}}
+    columns:
+      - {name: top_material_id, description: Assembly at the top.}
+      - {name: component_material_id, description: Component somewhere below it.}
+      - {name: quantity_per_top, description: Units of the component in one unit of the assembly.}
+      - {name: shallowest_level, description: Fewest levels between the two.}
+      - {name: deepest_level, description: Most levels between the two.}
+
+  - name: mart_inventory_health
+    description: Stock position of each material against a year of demand, direct and through other products.
+    columns:
+      - {name: material_id, description: Material., data_tests: [unique, not_null]}
+      - {name: legacy_item_number, description: Item number in the old ERP.}
+      - {name: description, description: Material name.}
+      - {name: material_type, description: "SAP type: FERT, HALB, HAWA or ROH."}
+      - {name: procurement_type, description: "E made in-house, F bought."}
+      - {name: reorder_point, description: Stock level below which the item should be reordered.}
+      - {name: safety_stock, description: Stock kept as a buffer.}
+      - {name: on_hand, description: Units in stock across all locations.}
+      - {name: stock_value, description: Value of that stock at current standard cost.}
+      - {name: direct_demand, description: Units sold in the last 365 days.}
+      - {name: dependent_demand, description: Units used inside other products sold in the same days.}
+      - {name: daily_demand, description: Direct plus dependent demand divided by 365.}
+      - {name: days_of_cover, description: "on_hand divided by daily_demand; empty when there is no demand."}
+      - name: stock_status
+        description: "Out of stock, Below reorder point, No demand, Excess (over 365 days of cover) or Healthy."
+        data_tests:
+          - accepted_values:
+              arguments: {values: [Out of stock, Below reorder point, No demand, Excess, Healthy]}
+
+  - name: mart_vendor_scorecard
+    description: Spend, rejection rate and shipping time per vendor, over the full history.
+    columns:
+      - {name: vendor_id, description: Vendor., data_tests: [unique, not_null]}
+      - {name: vendor_name, description: Company name.}
+      - {name: country, description: Two-letter country code.}
+      - {name: orders, description: Purchase orders placed.}
+      - {name: spend, description: Total line value.}
+      - {name: rejection_rate, description: Rejected units divided by received units.}
+      - {name: avg_days_to_ship, description: Average days from order to shipment on completed lines.}
+
+  - name: mart_monthly_sales
+    description: Sales by month, category, territory and channel.
+    data_tests:
+      - unique_grain: {arguments: {columns: [month, category, territory, channel]}}
+    columns:
+      - {name: month, description: First day of the month of the order date.}
+      - {name: category, description: "Product category, or Uncategorised."}
+      - {name: territory, description: "Sales territory, or Unknown."}
+      - {name: channel, description: Online or Reseller.}
+      - {name: orders, description: "Distinct orders in the group. Do not add this across categories."}
+      - {name: units, description: Units ordered.}
+      - {name: revenue, description: Sum of net_amount.}
+      - {name: gross_margin, description: Sum of line gross margin.}
+
+unit_tests:
+  - name: inventory_health_status
+    description: Each stock status is assigned by the intended rule.
+    model: mart_inventory_health
+    overrides: {vars: {cutover_date: "2025-07-01", history_days: 10}}
+    given:
+      - input: ref('fct_sales_order_line')
+        rows:
+          - {material_id: a, quantity: 100, order_date: "2025-06-25"}
+          - {material_id: b, quantity: 10, order_date: "2025-06-25"}
+          - {material_id: c, quantity: 1, order_date: "2025-06-25"}
+          - {material_id: e, quantity: 500, order_date: "2024-01-01"}
+      - input: ref('bom_exploded')
+        rows:
+          - {top_material_id: a, component_material_id: f, quantity_per_top: 2}
+      - input: ref('fct_inventory')
+        rows:
+          - {material_id: b, quantity: 5, stock_value: 5}
+          - {material_id: c, quantity: 900, stock_value: 900}
+          - {material_id: e, quantity: 50, stock_value: 50}
+          - {material_id: f, quantity: 1000, stock_value: 1000}
+      - input: ref('dim_material')
+        rows:
+          - {material_id: a, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: b, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: c, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: e, reorder_point: 10, is_flagged_for_deletion: false}
+          - {material_id: f, reorder_point: 10, is_flagged_for_deletion: false}
+    expect:
+      rows:
+        - {material_id: a, stock_status: Out of stock, dependent_demand: 0}
+        - {material_id: b, stock_status: Below reorder point, dependent_demand: 0}
+        - {material_id: c, stock_status: Excess, dependent_demand: 0}
+        - {material_id: e, stock_status: No demand, dependent_demand: 0}
+        - {material_id: f, stock_status: Healthy, dependent_demand: 200}
+
+  - name: margin_uses_the_cost_on_the_order_date
+    description: An old sale keeps the cost of its day; a sale with no cost period uses today's cost and says so.
+    model: fct_sales_order_line
+    given:
+      - input: ref('stg_sales_line')
+        rows:
+          - {so_line_id: 1, material_id: a, territory_id: 1, order_date: "2023-03-01", quantity: 2, net_amount: 100}
+          - {so_line_id: 2, material_id: a, territory_id: 1, order_date: "2024-03-01", quantity: 2, net_amount: 100}
+          - {so_line_id: 3, material_id: b, territory_id: 1, order_date: "2024-03-01", quantity: 1, net_amount: 50}
+      - input: ref('stg_product_cost')
+        rows:
+          - {material_id: a, valid_from: "2022-01-01", valid_to: "2023-12-31", standard_cost: 10}
+          - {material_id: a, valid_from: "2024-01-01", valid_to: null, standard_cost: 30}
+      - input: ref('dim_material')
+        rows:
+          - {material_id: a, standard_cost: 30}
+          - {material_id: b, standard_cost: 20}
+      - input: ref('stg_territory')
+        rows:
+          - {territory_id: 1, territory: North}
+    expect:
+      rows:
+        - {so_line_id: 1, standard_cost_amount: 20, gross_margin: 80, cost_basis: order date}
+        - {so_line_id: 2, standard_cost_amount: 60, gross_margin: 40, cost_basis: order date}
+        - {so_line_id: 3, standard_cost_amount: 20, gross_margin: 30, cost_basis: current}

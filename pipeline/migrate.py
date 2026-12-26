@@ -332,7 +332,7 @@ class Stage:
             ("po_header", "po_id", [("po_line", "po_id")]),
             ("so_header", "so_id", [("so_line", "so_id")]),
         ]
-        for parent, parent_key, children in dependents:
+        for parent, _parent_key, children in dependents:
             bad = [key for (table, key) in reasons if table == parent]
             if not bad:
                 continue
@@ -365,6 +365,7 @@ class Stage:
         for table, key, *_ in sorted(rejects, key=lambda r: order.index(r[0])):
             where = " AND ".join(f"CAST({k} AS VARCHAR) = ?" for k in KEYS[table])
             self.con.execute(f"DELETE FROM {self.s}.{table} WHERE {where}", key.split("|"))
+        rejects.sort(key=lambda r: (order.index(r[0]), r[1]))
         return pd.DataFrame(rejects, columns=["table_name", "record_key", "reason", "rows", "stock_qty"])
 
 
@@ -568,6 +569,7 @@ def run() -> dict:
         acc = accuracy(con, out, "truth_target")
 
         actions = pd.DataFrame(stage.actions, columns=["action", "table_name", "record_key", "detail"])
+        actions = actions.sort_values(list(actions.columns), ignore_index=True)
         for name, frame in (("balance", balance), ("control", control), ("accuracy", acc),
                             ("rejects", rejects), ("actions", actions), ("scorecard", card)):
             results[name].append(frame.assign(mock=mock))

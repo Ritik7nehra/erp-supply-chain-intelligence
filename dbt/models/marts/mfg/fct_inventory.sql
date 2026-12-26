@@ -1,9 +1,9 @@
 select
-    d.MATNR                          as material_id,
-    d.LGORT                          as storage_location,
-    l.name                           as storage_location_name,
-    d.LABST                          as quantity,
-    d.LABST * m.standard_cost        as stock_value
-from {{ source('raw_mfg', 'sap_mard') }} d
-left join {{ ref('dim_material') }} m on m.material_id = d.MATNR
-left join {{ source('raw_mfg', 'hist_location') }} l on 'L' || lpad(cast(l.location_id as varchar), 3, '0') = d.LGORT
+    s.material_id,
+    s.storage_location,
+    l.storage_location_name,
+    s.quantity,
+    s.quantity * m.standard_cost  as stock_value
+from {{ ref('stg_stock') }} s
+left join {{ ref('dim_material') }} m using (material_id)
+left join {{ ref('stg_storage_location') }} l using (storage_location)

@@ -22,6 +22,9 @@ models:
 vars:
   cutover_date: "2025-07-01"
   history_days: 365
+  calendar_start: "2011-01-01"   # first retail day
+  calendar_end: "2026-01-01"     # not included; the manufacturer's orders end in 2025
+  arrived_through: 1969          # newest retail day that has arrived; see fct_daily_sales
 
 flags:
   send_anonymous_usage_stats: false

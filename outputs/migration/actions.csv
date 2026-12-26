@@ -1,34 +1,4 @@
 action,table_name,record_key,detail,mock
-trimmed,item_master,900015,item_no,2
-trimmed,item_master,900009,description,2
-trimmed,item_master,900013,description,2
-trimmed,item_master,900014,description,2
-trimmed,item_master,900015,description,2
-trimmed,item_master,900020,description,2
-merged,item_master,900001,into 897: same item no,2
-merged,item_master,900002,into 741: same item no,2
-merged,item_master,900003,into 828: same item no,2
-merged,item_master,900004,into 783: same item no,2
-merged,item_master,900005,into 853: same item no,2
-merged,item_master,900006,into 782: same item no,2
-merged,item_master,900007,into 736: same item no,2
-merged,item_master,900008,into 874: same item no,2
-merged,item_master,900009,into 824: same item no,2
-merged,item_master,900010,into 800: same item no,2
-merged,item_master,900011,into 803: same item no,2
-merged,item_master,900012,into 841: same item no,2
-merged,item_master,900013,into 906: same item no,2
-merged,item_master,900014,into 879: same item no,2
-merged,item_master,900015,into 928: same item no,2
-merged,item_master,900016,into 799: same item no,2
-merged,item_master,900020,into 877: same description,2
-merged,item_master,900021,into 865: same description,2
-merged,vendor,900061,into 1672: same name,2
-merged,vendor,900062,into 1512: same name,2
-merged,vendor,900063,into 1588: same name,2
-merged,vendor,900064,into 1652: same name,2
-merged,vendor,900065,into 1620: same name,2
-merged,vendor,900066,into 1680: same name,2
 derived_base_uom,item_master,332,EA from BOM usage,2
 derived_base_uom,item_master,461,EA from BOM usage,2
 derived_base_uom,item_master,479,EA by default,2
@@ -47,6 +17,14 @@ derived_base_uom,item_master,961,EA by default,2
 derived_base_uom,item_master,966,EA by default,2
 derived_base_uom,item_master,975,EA by default,2
 derived_base_uom,item_master,979,EA by default,2
+derived_bom_uom,bom,1304,EA from component base unit,2
+derived_bom_uom,bom,1456,EA from component base unit,2
+derived_bom_uom,bom,1787,EA from component base unit,2
+derived_bom_uom,bom,1807,EA from component base unit,2
+derived_bom_uom,bom,2484,EA from component base unit,2
+derived_bom_uom,bom,2793,EA from component base unit,2
+derived_bom_uom,bom,3106,EA from component base unit,2
+derived_bom_uom,bom,3388,EA from component base unit,2
 derived_cost,item_master,317,25.7700 from purchasing info record,2
 derived_cost,item_master,318,31.9800 from purchasing info record,2
 derived_cost,item_master,319,43.8700 from purchasing info record,2
@@ -86,6 +64,30 @@ derived_cost,item_master,535,3.3200 from purchasing info record,2
 derived_cost,item_master,679,5.5000 from purchasing info record,2
 derived_cost,item_master,842,54.2000 from purchasing info record,2
 derived_cost,item_master,936,45.9900 from purchasing info record,2
+merged,item_master,900001,into 897: same item no,2
+merged,item_master,900002,into 741: same item no,2
+merged,item_master,900003,into 828: same item no,2
+merged,item_master,900004,into 783: same item no,2
+merged,item_master,900005,into 853: same item no,2
+merged,item_master,900006,into 782: same item no,2
+merged,item_master,900007,into 736: same item no,2
+merged,item_master,900008,into 874: same item no,2
+merged,item_master,900009,into 824: same item no,2
+merged,item_master,900010,into 800: same item no,2
+merged,item_master,900011,into 803: same item no,2
+merged,item_master,900012,into 841: same item no,2
+merged,item_master,900013,into 906: same item no,2
+merged,item_master,900014,into 879: same item no,2
+merged,item_master,900015,into 928: same item no,2
+merged,item_master,900016,into 799: same item no,2
+merged,item_master,900020,into 877: same description,2
+merged,item_master,900021,into 865: same description,2
+merged,vendor,900061,into 1672: same name,2
+merged,vendor,900062,into 1512: same name,2
+merged,vendor,900063,into 1588: same name,2
+merged,vendor,900064,into 1652: same name,2
+merged,vendor,900065,into 1620: same name,2
+merged,vendor,900066,into 1680: same name,2
 removed_duplicate,bom,900043,identical line,2
 removed_duplicate,bom,900044,identical line,2
 removed_duplicate,bom,900045,identical line,2
@@ -104,44 +106,17 @@ removed_duplicate,inventory,810|20|S|3,qty 270,2
 removed_duplicate,inventory,826|50|V|4,qty 406,2
 removed_duplicate,inventory,870|7|N/A|0,qty 252,2
 removed_duplicate,inventory,992|60|N/A|0,qty 104,2
-derived_bom_uom,bom,1304,EA from component base unit,2
-derived_bom_uom,bom,1456,EA from component base unit,2
-derived_bom_uom,bom,1787,EA from component base unit,2
-derived_bom_uom,bom,1807,EA from component base unit,2
-derived_bom_uom,bom,2484,EA from component base unit,2
-derived_bom_uom,bom,2793,EA from component base unit,2
-derived_bom_uom,bom,3106,EA from component base unit,2
-derived_bom_uom,bom,3388,EA from component base unit,2
-trimmed,item_master,900015,item_no,3
-trimmed,item_master,900009,description,3
-trimmed,item_master,900013,description,3
-trimmed,item_master,900014,description,3
-trimmed,item_master,900015,description,3
-trimmed,item_master,900020,description,3
-merged,item_master,900001,into 897: same item no,3
-merged,item_master,900002,into 741: same item no,3
-merged,item_master,900003,into 828: same item no,3
-merged,item_master,900004,into 783: same item no,3
-merged,item_master,900005,into 853: same item no,3
-merged,item_master,900006,into 782: same item no,3
-merged,item_master,900007,into 736: same item no,3
-merged,item_master,900008,into 874: same item no,3
-merged,item_master,900009,into 824: same item no,3
-merged,item_master,900010,into 800: same item no,3
-merged,item_master,900011,into 803: same item no,3
-merged,item_master,900012,into 841: same item no,3
-merged,item_master,900013,into 906: same item no,3
-merged,item_master,900014,into 879: same item no,3
-merged,item_master,900015,into 928: same item no,3
-merged,item_master,900016,into 799: same item no,3
-merged,item_master,900020,into 877: same description,3
-merged,item_master,900021,into 865: same description,3
-merged,vendor,900061,into 1672: same name,3
-merged,vendor,900062,into 1512: same name,3
-merged,vendor,900063,into 1588: same name,3
-merged,vendor,900064,into 1652: same name,3
-merged,vendor,900065,into 1620: same name,3
-merged,vendor,900066,into 1680: same name,3
+trimmed,item_master,900009,description,2
+trimmed,item_master,900013,description,2
+trimmed,item_master,900014,description,2
+trimmed,item_master,900015,description,2
+trimmed,item_master,900015,item_no,2
+trimmed,item_master,900020,description,2
+count_corrected,inventory,376|1|C|25,"system 58500, counted 585",3
+count_corrected,inventory,488|2|D|0,"system 31200, counted 312",3
+count_corrected,inventory,930|6|L|5,"system 26700, counted 267",3
+count_corrected,inventory,994|50|A|7,"system 21200, counted 212",3
+count_corrected,inventory,998|60|N/A|0,"system 5600, counted 56",3
 derived_base_uom,item_master,332,EA from BOM usage,3
 derived_base_uom,item_master,461,EA from BOM usage,3
 derived_base_uom,item_master,479,EA by default,3
@@ -160,6 +135,14 @@ derived_base_uom,item_master,961,EA by default,3
 derived_base_uom,item_master,966,EA by default,3
 derived_base_uom,item_master,975,EA by default,3
 derived_base_uom,item_master,979,EA by default,3
+derived_bom_uom,bom,1304,EA from component base unit,3
+derived_bom_uom,bom,1456,EA from component base unit,3
+derived_bom_uom,bom,1787,EA from component base unit,3
+derived_bom_uom,bom,1807,EA from component base unit,3
+derived_bom_uom,bom,2484,EA from component base unit,3
+derived_bom_uom,bom,2793,EA from component base unit,3
+derived_bom_uom,bom,3106,EA from component base unit,3
+derived_bom_uom,bom,3388,EA from component base unit,3
 derived_cost,item_master,317,25.7700 from purchasing info record,3
 derived_cost,item_master,318,31.9800 from purchasing info record,3
 derived_cost,item_master,319,43.8700 from purchasing info record,3
@@ -180,6 +163,7 @@ derived_cost,item_master,483,9.2300 from purchasing info record,3
 derived_cost,item_master,484,6.5500 from purchasing info record,3
 derived_cost,item_master,485,7.4300 from purchasing info record,3
 derived_cost,item_master,486,8.3400 from purchasing info record,3
+derived_cost,item_master,486,8.3400 from purchasing info record,3
 derived_cost,item_master,487,5.5300 from purchasing info record,3
 derived_cost,item_master,488,8.4400 from purchasing info record,3
 derived_cost,item_master,489,9.9700 from purchasing info record,3
@@ -199,6 +183,32 @@ derived_cost,item_master,535,3.3200 from purchasing info record,3
 derived_cost,item_master,679,5.5000 from purchasing info record,3
 derived_cost,item_master,842,54.2000 from purchasing info record,3
 derived_cost,item_master,936,45.9900 from purchasing info record,3
+merged,item_master,900001,into 897: same item no,3
+merged,item_master,900002,into 741: same item no,3
+merged,item_master,900003,into 828: same item no,3
+merged,item_master,900004,into 783: same item no,3
+merged,item_master,900005,into 853: same item no,3
+merged,item_master,900006,into 782: same item no,3
+merged,item_master,900007,into 736: same item no,3
+merged,item_master,900008,into 874: same item no,3
+merged,item_master,900009,into 824: same item no,3
+merged,item_master,900010,into 800: same item no,3
+merged,item_master,900011,into 803: same item no,3
+merged,item_master,900012,into 841: same item no,3
+merged,item_master,900013,into 906: same item no,3
+merged,item_master,900014,into 879: same item no,3
+merged,item_master,900015,into 928: same item no,3
+merged,item_master,900016,into 799: same item no,3
+merged,item_master,900018,into 731: confirmed duplicate (DQ-033),3
+merged,item_master,900019,into 723: confirmed duplicate (DQ-033),3
+merged,item_master,900020,into 877: same description,3
+merged,item_master,900021,into 865: same description,3
+merged,vendor,900061,into 1672: same name,3
+merged,vendor,900062,into 1512: same name,3
+merged,vendor,900063,into 1588: same name,3
+merged,vendor,900064,into 1652: same name,3
+merged,vendor,900065,into 1620: same name,3
+merged,vendor,900066,into 1680: same name,3
 removed_duplicate,bom,900043,identical line,3
 removed_duplicate,bom,900044,identical line,3
 removed_duplicate,bom,900045,identical line,3
@@ -217,160 +227,109 @@ removed_duplicate,inventory,810|20|S|3,qty 270,3
 removed_duplicate,inventory,826|50|V|4,qty 406,3
 removed_duplicate,inventory,870|7|N/A|0,qty 252,3
 removed_duplicate,inventory,992|60|N/A|0,qty 104,3
-derived_bom_uom,bom,1304,EA from component base unit,3
-derived_bom_uom,bom,1456,EA from component base unit,3
-derived_bom_uom,bom,1787,EA from component base unit,3
-derived_bom_uom,bom,1807,EA from component base unit,3
-derived_bom_uom,bom,2484,EA from component base unit,3
-derived_bom_uom,bom,2793,EA from component base unit,3
-derived_bom_uom,bom,3106,EA from component base unit,3
-derived_bom_uom,bom,3388,EA from component base unit,3
-steward_corrected,item_master,842,std_cost (review of derived value),3
-steward_corrected,item_master,936,std_cost (review of derived value),3
-steward_corrected,item_master,381,description (DQ-005),3
-steward_corrected,item_master,408,description (DQ-005),3
-steward_corrected,item_master,838,description (DQ-005),3
-steward_corrected,item_master,850,description (DQ-005),3
-steward_corrected,item_master,985,description (DQ-005),3
-steward_corrected,item_master,753,std_cost (DQ-006),3
-steward_corrected,item_master,876,std_cost (DQ-006),3
-steward_corrected,item_master,883,std_cost (DQ-006),3
-steward_corrected,item_master,923,std_cost (DQ-006),3
-steward_corrected,item_master,988,std_cost (DQ-006),3
-steward_corrected,item_master,714,std_cost (DQ-007),3
-steward_corrected,item_master,728,std_cost (DQ-007),3
-steward_corrected,item_master,730,list_price (DQ-007),3
-steward_corrected,item_master,734,std_cost (DQ-007),3
-steward_corrected,item_master,748,list_price (DQ-007),3
-steward_corrected,item_master,752,list_price (DQ-007),3
-steward_corrected,item_master,786,std_cost (DQ-007),3
-steward_corrected,item_master,825,list_price (DQ-007),3
-steward_corrected,item_master,852,std_cost (DQ-007),3
-steward_corrected,item_master,869,std_cost (DQ-007),3
-steward_corrected,item_master,912,std_cost (DQ-007),3
-steward_corrected,item_master,924,list_price (DQ-007),3
-steward_corrected,item_master,939,std_cost (DQ-007),3
-steward_corrected,item_master,942,list_price (DQ-007),3
-steward_corrected,item_master,733,std_cost (DQ-008),3
-steward_corrected,item_master,770,std_cost (DQ-008),3
-steward_corrected,item_master,944,std_cost (DQ-008),3
-steward_corrected,item_master,976,std_cost (DQ-008),3
-steward_corrected,item_master,722,weight_uom (DQ-009),3
-steward_corrected,item_master,771,weight_uom (DQ-009),3
-steward_corrected,item_master,834,weight_uom (DQ-009),3
-steward_corrected,item_master,836,weight_uom (DQ-009),3
-steward_corrected,item_master,837,weight_uom (DQ-009),3
-steward_corrected,item_master,902,weight_uom (DQ-009),3
-steward_corrected,item_master,981,weight_uom (DQ-009),3
-steward_corrected,item_master,990,weight_uom (DQ-009),3
-merged,item_master,900019,into 723: confirmed duplicate (DQ-033),3
-steward_corrected,item_master,486,std_cost (DQ-033),3
-merged,item_master,900018,into 731: confirmed duplicate (DQ-033),3
+steward_corrected,bom,1019,qty (DQ-014),3
 steward_corrected,bom,120,component_item_id (DQ-011),3
+steward_corrected,bom,1224,parent_item_id (DQ-012),3
 steward_corrected,bom,1248,component_item_id (DQ-011),3
 steward_corrected,bom,1366,component_item_id (DQ-011),3
+steward_corrected,bom,151,qty (DQ-014),3
+steward_corrected,bom,1688,qty (DQ-014),3
 steward_corrected,bom,1815,component_item_id (DQ-011),3
 steward_corrected,bom,1890,component_item_id (DQ-011),3
+steward_corrected,bom,1909,qty (DQ-014),3
 steward_corrected,bom,2105,component_item_id (DQ-011),3
-steward_corrected,bom,2377,component_item_id (DQ-011),3
-steward_corrected,bom,2559,component_item_id (DQ-011),3
-steward_corrected,bom,3023,component_item_id (DQ-011),3
-steward_corrected,bom,3459,component_item_id (DQ-011),3
-steward_corrected,bom,1224,parent_item_id (DQ-012),3
+steward_corrected,bom,2108,qty (DQ-014),3
 steward_corrected,bom,2130,parent_item_id (DQ-012),3
 steward_corrected,bom,2338,parent_item_id (DQ-012),3
-steward_corrected,bom,2682,parent_item_id (DQ-012),3
-steward_corrected,bom,3215,parent_item_id (DQ-012),3
-steward_corrected,bom,3460,parent_item_id (DQ-012),3
-steward_removed,bom,900039,DQ-013,3
-steward_removed,bom,900040,DQ-013,3
-steward_removed,bom,900041,DQ-013,3
-steward_removed,bom,900042,DQ-013,3
-steward_corrected,bom,151,qty (DQ-014),3
-steward_corrected,bom,446,qty (DQ-014),3
-steward_corrected,bom,457,qty (DQ-014),3
-steward_corrected,bom,752,qty (DQ-014),3
-steward_corrected,bom,1019,qty (DQ-014),3
-steward_corrected,bom,1688,qty (DQ-014),3
-steward_corrected,bom,1909,qty (DQ-014),3
-steward_corrected,bom,2108,qty (DQ-014),3
-steward_corrected,bom,49,uom (DQ-017),3
-steward_corrected,bom,79,uom (DQ-017),3
-steward_corrected,bom,502,uom (DQ-017),3
-steward_corrected,bom,595,uom (DQ-017),3
+steward_corrected,bom,2377,component_item_id (DQ-011),3
 steward_corrected,bom,2508,uom (DQ-017),3
+steward_corrected,bom,2559,component_item_id (DQ-011),3
+steward_corrected,bom,2682,parent_item_id (DQ-012),3
 steward_corrected,bom,2740,uom (DQ-017),3
 steward_corrected,bom,2880,uom (DQ-017),3
+steward_corrected,bom,3023,component_item_id (DQ-011),3
 steward_corrected,bom,3029,uom (DQ-017),3
+steward_corrected,bom,3215,parent_item_id (DQ-012),3
+steward_corrected,bom,3459,component_item_id (DQ-011),3
+steward_corrected,bom,3460,parent_item_id (DQ-012),3
+steward_corrected,bom,446,qty (DQ-014),3
+steward_corrected,bom,457,qty (DQ-014),3
+steward_corrected,bom,49,uom (DQ-017),3
+steward_corrected,bom,502,uom (DQ-017),3
+steward_corrected,bom,595,uom (DQ-017),3
+steward_corrected,bom,752,qty (DQ-014),3
+steward_corrected,bom,79,uom (DQ-017),3
 steward_corrected,inventory,371|50|E|13,qty_on_hand (DQ-019),3
 steward_corrected,inventory,396|50|E|38,qty_on_hand (DQ-019),3
 steward_corrected,inventory,412|1|F|11,qty_on_hand (DQ-019),3
 steward_corrected,inventory,431|6|G|32,qty_on_hand (DQ-019),3
 steward_corrected,inventory,432|6|G|33,qty_on_hand (DQ-019),3
 steward_corrected,inventory,533|6|F|1,qty_on_hand (DQ-019),3
+steward_corrected,inventory,780|7|N/A|0,qty_on_hand (DQ-022),3
 steward_corrected,inventory,828|50|V|6,qty_on_hand (DQ-019),3
 steward_corrected,inventory,862|7|N/A|0,qty_on_hand (DQ-019),3
-steward_removed,inventory,900056|6|R|32,DQ-020,3
-steward_restored,inventory,390|6|R|32,re-entered from source,3
-steward_removed,inventory,900053|6|G|24,DQ-020,3
-steward_restored,inventory,423|6|G|24,re-entered from source,3
-steward_removed,inventory,900060|6|F|2,DQ-020,3
-steward_restored,inventory,490|6|F|2,re-entered from source,3
-steward_removed,inventory,900059|60|N/A|0,DQ-020,3
-steward_restored,inventory,770|60|N/A|0,re-entered from source,3
-steward_restored,inventory,975|60|N/A|0,re-entered from source,3
-steward_removed,inventory,900058|60|F|10,DQ-020,3
-steward_restored,inventory,912|60|F|10,re-entered from source,3
-steward_removed,inventory,900055|7|N/A|0,DQ-020,3
-steward_restored,inventory,965|7|N/A|0,re-entered from source,3
-steward_restored,inventory,967|7|N/A|0,re-entered from source,3
-steward_removed,inventory,900054|7|N/A|0,DQ-020,3
-steward_removed,inventory,900057|60|N/A|0,DQ-020,3
-steward_corrected,inventory,780|7|N/A|0,qty_on_hand (DQ-022),3
-steward_corrected,vendor,1518,city (DQ-024),3
-steward_corrected,vendor,1570,postal_code (DQ-024),3
-steward_corrected,vendor,1614,postal_code (DQ-024),3
-steward_corrected,vendor,1626,postal_code (DQ-024),3
-steward_removed,info_record,360|900070,DQ-025,3
-steward_restored,info_record,360|1554,re-entered from source,3
-steward_removed,info_record,374|900072,DQ-025,3
-steward_restored,info_record,374|1496,re-entered from source,3
-steward_removed,info_record,384|900068,DQ-025,3
-steward_restored,info_record,384|1536,re-entered from source,3
-steward_removed,info_record,427|900067,DQ-025,3
-steward_restored,info_record,427|1492,re-entered from source,3
-steward_removed,info_record,473|900069,DQ-025,3
-steward_restored,info_record,473|1582,re-entered from source,3
-steward_removed,info_record,508|900071,DQ-025,3
-steward_restored,info_record,508|1624,re-entered from source,3
+steward_corrected,item_master,381,description (DQ-005),3
+steward_corrected,item_master,408,description (DQ-005),3
+steward_corrected,item_master,486,std_cost (DQ-033),3
+steward_corrected,item_master,714,std_cost (DQ-007),3
+steward_corrected,item_master,722,weight_uom (DQ-009),3
+steward_corrected,item_master,728,std_cost (DQ-007),3
+steward_corrected,item_master,730,list_price (DQ-007),3
+steward_corrected,item_master,733,std_cost (DQ-008),3
+steward_corrected,item_master,734,std_cost (DQ-007),3
+steward_corrected,item_master,748,list_price (DQ-007),3
+steward_corrected,item_master,752,list_price (DQ-007),3
+steward_corrected,item_master,753,std_cost (DQ-006),3
+steward_corrected,item_master,770,std_cost (DQ-008),3
+steward_corrected,item_master,771,weight_uom (DQ-009),3
+steward_corrected,item_master,786,std_cost (DQ-007),3
+steward_corrected,item_master,825,list_price (DQ-007),3
+steward_corrected,item_master,834,weight_uom (DQ-009),3
+steward_corrected,item_master,836,weight_uom (DQ-009),3
+steward_corrected,item_master,837,weight_uom (DQ-009),3
+steward_corrected,item_master,838,description (DQ-005),3
+steward_corrected,item_master,842,std_cost (review of derived value),3
+steward_corrected,item_master,850,description (DQ-005),3
+steward_corrected,item_master,852,std_cost (DQ-007),3
+steward_corrected,item_master,869,std_cost (DQ-007),3
+steward_corrected,item_master,876,std_cost (DQ-006),3
+steward_corrected,item_master,883,std_cost (DQ-006),3
+steward_corrected,item_master,902,weight_uom (DQ-009),3
+steward_corrected,item_master,912,std_cost (DQ-007),3
+steward_corrected,item_master,923,std_cost (DQ-006),3
+steward_corrected,item_master,924,list_price (DQ-007),3
+steward_corrected,item_master,936,std_cost (review of derived value),3
+steward_corrected,item_master,939,std_cost (DQ-007),3
+steward_corrected,item_master,942,list_price (DQ-007),3
+steward_corrected,item_master,944,std_cost (DQ-008),3
+steward_corrected,item_master,976,std_cost (DQ-008),3
+steward_corrected,item_master,981,weight_uom (DQ-009),3
+steward_corrected,item_master,985,description (DQ-005),3
+steward_corrected,item_master,988,std_cost (DQ-006),3
+steward_corrected,item_master,990,weight_uom (DQ-009),3
+steward_corrected,po_line,1328,unit_price (DQ-027),3
 steward_corrected,po_line,1453,due_date (DQ-026),3
+steward_corrected,po_line,2232,po_id (DQ-028),3
 steward_corrected,po_line,2577,due_date (DQ-026),3
-steward_corrected,po_line,5154,due_date (DQ-026),3
-steward_corrected,po_line,7243,due_date (DQ-026),3
-steward_corrected,po_line,7577,due_date (DQ-026),3
-steward_corrected,po_line,7702,due_date (DQ-026),3
-steward_corrected,po_line,7773,due_date (DQ-026),3
-steward_corrected,po_line,7801,due_date (DQ-026),3
 steward_corrected,po_line,270,unit_price (DQ-027),3
 steward_corrected,po_line,342,unit_price (DQ-027),3
-steward_corrected,po_line,1328,unit_price (DQ-027),3
-steward_corrected,po_line,6704,unit_price (DQ-027),3
-steward_corrected,po_line,7697,unit_price (DQ-027),3
-steward_corrected,po_line,7738,unit_price (DQ-027),3
-steward_corrected,po_line,7770,unit_price (DQ-027),3
-steward_corrected,po_line,7794,unit_price (DQ-027),3
-steward_corrected,po_line,2232,po_id (DQ-028),3
+steward_corrected,po_line,5154,due_date (DQ-026),3
 steward_corrected,po_line,5495,po_id (DQ-028),3
+steward_corrected,po_line,6704,unit_price (DQ-027),3
+steward_corrected,po_line,7243,due_date (DQ-026),3
+steward_corrected,po_line,7577,due_date (DQ-026),3
 steward_corrected,po_line,7593,po_id (DQ-028),3
+steward_corrected,po_line,7697,unit_price (DQ-027),3
+steward_corrected,po_line,7702,due_date (DQ-026),3
+steward_corrected,po_line,7738,unit_price (DQ-027),3
 steward_corrected,po_line,7764,po_id (DQ-028),3
+steward_corrected,po_line,7770,unit_price (DQ-027),3
+steward_corrected,po_line,7773,due_date (DQ-026),3
+steward_corrected,po_line,7794,unit_price (DQ-027),3
+steward_corrected,po_line,7801,due_date (DQ-026),3
 steward_corrected,po_line,7836,po_id (DQ-028),3
 steward_corrected,po_line,7904,po_id (DQ-028),3
 steward_corrected,so_line,10483,unit_price (DQ-029),3
-steward_corrected,so_line,31418,unit_price (DQ-029),3
-steward_corrected,so_line,40650,qty (DQ-029),3
-steward_corrected,so_line,41605,unit_price (DQ-029),3
-steward_corrected,so_line,80473,qty (DQ-029),3
-steward_corrected,so_line,82431,unit_price (DQ-029),3
 steward_corrected,so_line,109240,qty (DQ-029),3
 steward_corrected,so_line,121019,unit_price (DQ-029),3
 steward_corrected,so_line,121110,unit_price (DQ-029),3
@@ -379,9 +338,50 @@ steward_corrected,so_line,121139,unit_price (DQ-029),3
 steward_corrected,so_line,121229,qty (DQ-029),3
 steward_corrected,so_line,121287,unit_price (DQ-029),3
 steward_corrected,so_line,121288,qty (DQ-029),3
-derived_cost,item_master,486,8.3400 from purchasing info record,3
-count_corrected,inventory,376|1|C|25,"system 58500, counted 585",3
-count_corrected,inventory,488|2|D|0,"system 31200, counted 312",3
-count_corrected,inventory,930|6|L|5,"system 26700, counted 267",3
-count_corrected,inventory,994|50|A|7,"system 21200, counted 212",3
-count_corrected,inventory,998|60|N/A|0,"system 5600, counted 56",3
+steward_corrected,so_line,31418,unit_price (DQ-029),3
+steward_corrected,so_line,40650,qty (DQ-029),3
+steward_corrected,so_line,41605,unit_price (DQ-029),3
+steward_corrected,so_line,80473,qty (DQ-029),3
+steward_corrected,so_line,82431,unit_price (DQ-029),3
+steward_corrected,vendor,1518,city (DQ-024),3
+steward_corrected,vendor,1570,postal_code (DQ-024),3
+steward_corrected,vendor,1614,postal_code (DQ-024),3
+steward_corrected,vendor,1626,postal_code (DQ-024),3
+steward_removed,bom,900039,DQ-013,3
+steward_removed,bom,900040,DQ-013,3
+steward_removed,bom,900041,DQ-013,3
+steward_removed,bom,900042,DQ-013,3
+steward_removed,info_record,360|900070,DQ-025,3
+steward_removed,info_record,374|900072,DQ-025,3
+steward_removed,info_record,384|900068,DQ-025,3
+steward_removed,info_record,427|900067,DQ-025,3
+steward_removed,info_record,473|900069,DQ-025,3
+steward_removed,info_record,508|900071,DQ-025,3
+steward_removed,inventory,900053|6|G|24,DQ-020,3
+steward_removed,inventory,900054|7|N/A|0,DQ-020,3
+steward_removed,inventory,900055|7|N/A|0,DQ-020,3
+steward_removed,inventory,900056|6|R|32,DQ-020,3
+steward_removed,inventory,900057|60|N/A|0,DQ-020,3
+steward_removed,inventory,900058|60|F|10,DQ-020,3
+steward_removed,inventory,900059|60|N/A|0,DQ-020,3
+steward_removed,inventory,900060|6|F|2,DQ-020,3
+steward_restored,info_record,360|1554,re-entered from source,3
+steward_restored,info_record,374|1496,re-entered from source,3
+steward_restored,info_record,384|1536,re-entered from source,3
+steward_restored,info_record,427|1492,re-entered from source,3
+steward_restored,info_record,473|1582,re-entered from source,3
+steward_restored,info_record,508|1624,re-entered from source,3
+steward_restored,inventory,390|6|R|32,re-entered from source,3
+steward_restored,inventory,423|6|G|24,re-entered from source,3
+steward_restored,inventory,490|6|F|2,re-entered from source,3
+steward_restored,inventory,770|60|N/A|0,re-entered from source,3
+steward_restored,inventory,912|60|F|10,re-entered from source,3
+steward_restored,inventory,965|7|N/A|0,re-entered from source,3
+steward_restored,inventory,967|7|N/A|0,re-entered from source,3
+steward_restored,inventory,975|60|N/A|0,re-entered from source,3
+trimmed,item_master,900009,description,3
+trimmed,item_master,900013,description,3
+trimmed,item_master,900014,description,3
+trimmed,item_master,900015,description,3
+trimmed,item_master,900015,item_no,3
+trimmed,item_master,900020,description,3

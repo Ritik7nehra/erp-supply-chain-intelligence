@@ -1,11 +1,14 @@
 PY := .venv/bin/python
 AIRFLOW_ENV := AIRFLOW_HOME="$(CURDIR)/.airflow" AIRFLOW__CORE__DAGS_FOLDER="$(CURDIR)/orchestration/dags" AIRFLOW__CORE__LOAD_EXAMPLES=False
 
-.PHONY: setup data all prepare warehouse models reports test airflow-test snowflake-deps snowflake-setup snowflake
+.PHONY: setup setup-core data all check lint lineage prepare warehouse models extras reports test airflow-test \
+	snowflake-deps snowflake-setup snowflake
 
-setup:  ## create both Python environments (needs uv and Node)
+setup-core:  ## the pipeline's Python environment (needs uv and Node)
 	uv venv --python 3.12 .venv
-	uv pip install --python .venv/bin/python -r requirements.txt
+	uv pip install --python .venv/bin/python -r requirements.txt -r requirements-dev.txt
+
+setup: setup-core  ## both Python environments, including Airflow's
 	uv venv --python 3.12 .venv-airflow
 	uv pip install --python .venv-airflow/bin/python "apache-airflow==3.4.1" -c airflow-constraints.txt
 
@@ -35,14 +38,30 @@ models:  ## step 5: forecast, price sensitivity, allocation
 	$(PY) -m pipeline.elasticity
 	$(PY) -m pipeline.allocate
 
-reports:  ## steps 6 and 7
+extras:  ## steps 6 and 7 that need no model run
+	$(PY) -m pipeline.data_dictionary
+	$(PY) -m pipeline.findings
 	$(PY) -m pipeline.bi_extracts
 	$(PY) -m triage.model
 	$(PY) -m pipeline.governance
 	$(PY) -m pipeline.reports_excel
 	$(PY) -m pipeline.dashboard
+
+reports: extras  ## the above, plus the site and the generated documents
 	$(PY) -m pipeline.live_site
 	$(PY) -m pipeline.report_docs
+
+check:  ## what CI runs: everything but the slow models and the site rebuild
+	$(PY) -m pytest tests/test_live_site.py -q  # the committed site, before anything is rebuilt
+	$(MAKE) prepare warehouse extras
+	SCIP_REBUILT=1 $(MAKE) test
+
+lineage:  ## one HTML page of dbt's documentation and lineage graph (after make warehouse)
+	cd dbt && DBT_PROFILES_DIR=. ../.venv/bin/dbt docs generate --static
+	@echo "open dbt/target/static_index.html"
+
+lint:
+	.venv/bin/ruff check pipeline tests triage orchestration
 
 test:
 	node --test edi/test/*.test.js triage/test/*.test.js web/test/*.test.js

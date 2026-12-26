@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 from scipy import sparse
 
+from .m5data import HORIZON, M5
+
 # Official M5 benchmark scores on d_1942..d_1969, levels 1 to 12, from the appendix
 # of Makridakis, Spiliotis and Assimakopoulos, "M5 accuracy competition: results,
 # findings and conclusions". Matching them shows this scorer is the M5 metric.
@@ -17,8 +19,6 @@ PUBLISHED = {
     "naive (last day)": (1.967, 1.904, 1.880, 1.947, 1.914, 1.881, 1.878, 1.798, 1.764, 1.479, 1.360, 1.253),
     "seasonal naive (last week)": (0.560, 0.673, 0.718, 0.623, 0.708, 0.760, 0.829, 0.801, 0.888, 1.223, 1.205, 1.176),
 }
-
-from .m5data import HORIZON, M5
 
 LEVELS: list[tuple[str, tuple[str, ...]]] = [
     ("Level1", ()), ("Level2", ("state_id",)), ("Level3", ("store_id",)), ("Level4", ("cat_id",)),

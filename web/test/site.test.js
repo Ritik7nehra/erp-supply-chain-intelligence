@@ -24,14 +24,23 @@ const plain = (value) => JSON.parse(JSON.stringify(value));
 test('the browser writes exactly the EDI documents the pipeline wrote', () => {
   const { EDI, DATA } = load('edi-lib.js', 'data-edi.js');
   const sets = EDI.generate(DATA.input);
-  let written = 0;
+  // A fresh clone holds three example orders; after `make warehouse` every document is there.
+  const folder = (type) => path.join(ROOT, 'outputs', 'edi', type);
+  let generated = 0;
+  let compared = 0;
   for (const set of sets) {
     for (const [type, text] of Object.entries(set.documents)) {
-      assert.equal(text, fs.readFileSync(path.join(ROOT, 'outputs', 'edi', type, `PO${set.po}.edi`), 'utf8'));
-      written += 1;
+      generated += 1;
+      const file = path.join(folder(type), `PO${set.po}.edi`);
+      if (!fs.existsSync(file)) continue;
+      assert.equal(text, fs.readFileSync(file, 'utf8'));
+      compared += 1;
     }
   }
-  assert.equal(written, Object.values(plain(DATA.summary.documents)).reduce((a, b) => a + b, 0));
+  assert.equal(generated, Object.values(plain(DATA.summary.documents)).reduce((a, b) => a + b, 0));
+  const onDisk = ['850', '856', '810'].reduce((n, type) => n + fs.readdirSync(folder(type)).length, 0);
+  assert.equal(compared, onDisk, 'a file on disk is not one the browser writes');
+  assert.ok(compared >= 9, 'the three example orders are missing');
 });
 
 test('the browser finds the same three-way match exceptions', () => {

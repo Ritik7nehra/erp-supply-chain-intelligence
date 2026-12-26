@@ -11,9 +11,8 @@ TARGET = ROOT / "dashboards" / "powerbi" / "data"  # also used by Looker Studio
 
 TABLES = {
     "dim_date": """
-        SELECT CAST(d AS DATE) AS date, year(d) AS year, month(d) AS month_number, strftime(d, '%b') AS month_name,
-               strftime(d, '%Y-%m') AS year_month, quarter(d) AS quarter
-        FROM range(DATE '2011-01-01', DATE '2026-01-01', INTERVAL 1 DAY) AS t(d) ORDER BY 1""",
+        SELECT date, year, month_number, month_name, year_month, quarter
+        FROM mfg_marts.dim_date ORDER BY 1""",
     "dim_material": """
         SELECT material_id, description, material_type, procurement_type, category, subcategory,
                standard_cost, list_price, reorder_point, safety_stock
@@ -27,11 +26,11 @@ TABLES = {
         FROM mfg_marts.dim_customer ORDER BY 1""",
     "fact_sales": """
         SELECT so_line_id, sales_order_id, material_id, customer_id, order_date, ship_date, is_online,
-               quantity, net_amount, gross_margin, shipped_on_time
+               quantity, net_amount, gross_margin
         FROM mfg_marts.fct_sales_order_line ORDER BY 1""",
     "fact_purchase": """
         SELECT po_line_id, purchase_order_id, material_id, vendor_id, order_date, quantity, amount,
-               received_qty, rejected_qty, is_complete, is_open, shipped_on_time
+               received_qty, rejected_qty, is_complete, is_open
         FROM mfg_marts.fct_purchase_order_line ORDER BY 1""",
     "fact_inventory": """
         SELECT material_id, storage_location_name, quantity, stock_value

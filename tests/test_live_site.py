@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 
 import duckdb
@@ -48,9 +49,34 @@ def test_copied_files_match_their_sources():
         (charts / "style.css").read_text() + (live_site.SOURCES / "site.css").read_text())
     assert (live_site.ASSETS / "bar.css").read_text() == (live_site.SOURCES / "bar.css").read_text()
     assert (live_site.ASSETS / "edi-lib.js").read_text() == live_site.edi_library()
+
+
+# `make check` asks this before it rebuilds the pages from the warehouse, and not again afterwards:
+# the question is whether the committed site matches the committed pages.
+@pytest.mark.skipif("SCIP_REBUILT" in os.environ, reason="checked by `make check` before the rebuild")
+def test_dashboard_and_sorter_are_the_current_ones():
     for name, source in (("dashboard", "dashboards/supply_chain_dashboard.html"), ("sorter", "triage/web/index.html")):
         built = (SITE / name / "index.html").read_text()
         assert built == live_site.with_bar((ROOT / source).read_text(), name), f"{name} is out of date"
+
+
+def test_a_failed_build_leaves_the_last_site_in_place(tmp_path, monkeypatch):
+    (tmp_path / "index.html").write_text("the last good build")
+    monkeypatch.setattr(live_site, "SITE", tmp_path)
+
+    def missing_input():
+        raise FileNotFoundError("forecast_holdout.parquet")
+
+    monkeypatch.setattr(live_site, "DATA", {"home": missing_input})
+    with pytest.raises(FileNotFoundError):
+        live_site.build()
+    assert (tmp_path / "index.html").read_text() == "the last good build"
+
+
+def test_the_dashboard_was_built_from_the_current_code():
+    built = (ROOT / "dashboards" / "supply_chain_dashboard.html").read_text()
+    for name in ("style.css", "charts.js", "app.js"):
+        assert (ROOT / "dashboards" / "src" / name).read_text() in built, f"run `make extras`: {name} changed"
 
 
 def test_forecast_totals_match_the_pipeline():

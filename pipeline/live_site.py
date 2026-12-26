@@ -298,22 +298,24 @@ def write(path, text: str) -> None:
 
 
 def build() -> dict:
-    shutil.rmtree(SITE, ignore_errors=True)
-    shared = SOURCES.glob("*.js")
-    for source in shared:
-        write(ASSETS / source.name, source.read_text())
+    """Make every file first and then replace the folder, so a failed build leaves the last site as it was."""
     charts = ROOT / "dashboards" / "src"
-    write(ASSETS / "charts.js", (charts / "charts.js").read_text())
-    write(ASSETS / "site.css", (charts / "style.css").read_text() + (SOURCES / "site.css").read_text())
-    write(ASSETS / "bar.css", (SOURCES / "bar.css").read_text())
-    write(ASSETS / "edi-lib.js", edi_library())
+    pages = {f"assets/{source.name}": source.read_text() for source in SOURCES.glob("*.js")}
+    pages["assets/charts.js"] = (charts / "charts.js").read_text()
+    pages["assets/site.css"] = (charts / "style.css").read_text() + (SOURCES / "site.css").read_text()
+    pages["assets/bar.css"] = (SOURCES / "bar.css").read_text()
+    pages["assets/edi-lib.js"] = edi_library()
     for key, data in DATA.items():
-        write(ASSETS / f"data-{key}.js", script_data(data()))
-        write(SITE / PAGES[key][0] / "index.html", page(key))
+        pages[f"assets/data-{key}.js"] = script_data(data())
+        pages[f"{PAGES[key][0]}/index.html".lstrip("/")] = page(key)
     dashboard = (ROOT / "dashboards" / "supply_chain_dashboard.html").read_text()
-    write(SITE / "dashboard" / "index.html", with_bar(dashboard, "dashboard"))
+    pages["dashboard/index.html"] = with_bar(dashboard, "dashboard")
     sorter = (ROOT / "triage" / "web" / "index.html").read_text()
-    write(SITE / "sorter" / "index.html", with_bar(sorter, "sorter"))
+    pages["sorter/index.html"] = with_bar(sorter, "sorter")
+
+    shutil.rmtree(SITE, ignore_errors=True)
+    for name, text in pages.items():
+        write(SITE / name, text)
     files = [p for p in SITE.rglob("*") if p.is_file()]
     return {"folder": str(SITE.relative_to(ROOT)), "files": len(files),
             "bytes": sum(p.stat().st_size for p in files)}

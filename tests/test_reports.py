@@ -8,8 +8,9 @@ import duckdb
 import pytest
 from openpyxl import load_workbook
 
-from excel_eval import errors, evaluate
 from pipeline.config import LEGACY_DB, OUTPUTS, ROOT
+
+from excel_eval import errors, evaluate
 
 RECONCILIATION = OUTPUTS / "reconciliation.xlsx"
 CHECKLIST = OUTPUTS / "cutover_checklist.xlsx"

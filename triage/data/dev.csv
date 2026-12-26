@@ -1,0 +1,31 @@
+text,label
+How many sales orders did we ship late in March?,analytics
+Break down spend by vendor country for the last two years,analytics
+I want to understand why the Wisconsin stores sell less on Sundays,analytics
+A dashboard of open purchase orders grouped by buyer would help,analytics
+Compare actual and planned production quantities by month,analytics
+Who are our ten largest resellers by revenue?,analytics
+Check whether price increases last year reduced volumes,analytics
+We need numbers on how often BOMs change,analytics
+Report on the percentage of orders delivered in full,analytics
+What is the average rejection rate for frame suppliers,analytics
+Email each vendor their open orders every Friday afternoon,automation
+Automatically close purchase order lines once fully received,automation
+When a new item is created copy it to the warehouse system,automation
+Block duplicate vendor numbers at the point of entry,automation
+Schedule the data quality checks to run before the morning shift,automation
+Move approved price changes into the sales system overnight,automation
+Assign each incoming request to a queue based on the department field on the form,automation
+Alert me if a file from the bank has not arrived by nine,automation
+Print pick lists as soon as orders are released,automation
+Send the invoice to the customer the moment the goods leave,automation
+Forecast weekly demand for new products with no sales history,ai
+Extract the part numbers and quantities from emailed purchase orders written in any format,ai
+Detect fraud in supplier invoices,ai
+Recommend which items to discount and by how much,ai
+Classify service tickets by urgency from the description the user types,ai
+Predict machine breakdowns from sensor readings,ai
+A chat assistant that answers vendors' questions about payment status,ai
+Guess the right product category for a new item from its description,ai
+Identify which quality notes describe a safety problem,ai
+Anticipate which deliveries will be short so we can reorder early,ai
