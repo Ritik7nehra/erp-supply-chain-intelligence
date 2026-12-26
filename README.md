@@ -59,7 +59,7 @@ one, writing `outputs/snowflake/comparison.csv`.
 
 | Step | Where | What is here | What is not |
 |---|---|---|---|
-| 1. Plan | `docs/01_plan/` | Requirements, process flows, source-to-target mapping, rules, backlog CSV | Nothing created in Jira or Confluence |
+| 1. Plan | `docs/01_plan/` | Requirements, process flows, source-to-target mapping, rules, backlog CSV; the backlog is also in a Jira project | Jira was loaded after the work was done, not used to run it; nothing in Confluence |
 | 2. Migrate | `pipeline/`, `outputs/` | Deliberate errors with a ledger, rules, 3 mock loads, reconciliation and cutover workbooks | SAP-*style* tables; nothing loaded into SAP |
 | 3. Model | `dbt/`, `orchestration/` | DuckDB warehouse, dbt models and tests, Airflow DAGs; also built on Snowflake | Not run on BigQuery; Airflow does not schedule the Snowflake run |
 | 4. Integrate | `edi/` | EDI 850, 856, 810 writer, parser, validator and three-way match in JavaScript | Not checked by a trading partner or a commercial validator |
