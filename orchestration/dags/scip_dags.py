@@ -67,6 +67,7 @@ with DAG(
     governance = module("governance", "pipeline.governance")
     excel = module("excel_reports", "pipeline.reports_excel")
     dashboards = module("dashboards", "pipeline.dashboard")
+    site = module("live_site", "pipeline.live_site")
     documents = module("result_documents", "pipeline.report_docs")
 
     extract >> legacy >> [plan, inject, sorter]
@@ -76,7 +77,7 @@ with DAG(
     first_models >> extracts
     [edi, extracts] >> governance
     [score, gate] >> excel
-    [excel, governance, mrp, sorter] >> dashboards >> documents
+    [excel, governance, mrp, sorter] >> dashboards >> site >> documents
 
 
 with DAG(
@@ -95,8 +96,9 @@ with DAG(
     allocate = module("allocate_stock", "pipeline.allocate")
     extracts = module("bi_extracts", "pipeline.bi_extracts")
     refresh = module("refresh_dashboards", "pipeline.dashboard")
+    site = module("live_site", "pipeline.live_site")
     documents = module("result_documents", "pipeline.report_docs")
 
     forecast >> allocate >> [extracts, refresh]
     elasticity >> refresh
-    refresh >> documents
+    refresh >> site >> documents
