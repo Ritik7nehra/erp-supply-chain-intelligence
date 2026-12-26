@@ -19,6 +19,11 @@ from .dq_rules import RULES
 from .wrmsse import PUBLISHED
 
 MIGRATION = OUTPUTS / "migration"
+README = ROOT / "README.md"
+RESULTS_START = "<!-- results:start -->"
+RESULTS_END = "<!-- results:end -->"
+MOCK_CHANGES = {1: "Load the legacy extract as it is", 2: "Add automated cleansing",
+                3: "Add steward corrections and a cycle count"}
 
 
 def read_json(path) -> dict:
@@ -85,9 +90,7 @@ def snowflake_note(f: dict) -> str:
 # -- step 2 --------------------------------------------------------------------
 def mock_load_log(f: dict) -> str:
     mocks = f["mocks"]
-    what = {1: "Load the legacy extract as it is", 2: "Add automated cleansing",
-            3: "Add steward corrections and a cycle count"}
-    summary = [(m, what[m], int(r.source_rows), int(r.loaded_rows), int(r.rejected_rows), int(r.unexplained_rows),
+    summary = [(m, MOCK_CHANGES[m], int(r.source_rows), int(r.loaded_rows), int(r.rejected_rows), int(r.unexplained_rows),
                 int(r.open_findings), int(r.missing_records), int(r.extra_records), int(r.wrong_fields),
                 f"{r.field_accuracy_pct}%") for m, r in mocks.iterrows()]
 
@@ -377,6 +380,175 @@ use it.
 """
 
 
+# -- README --------------------------------------------------------------------
+def collapsed(title: str, headline: str, *body: str) -> str:
+    """GitHub shows the one line and opens the rest on a click."""
+    return "\n".join(["<details>", f"<summary><b>{title}</b>: {headline}</summary>", "", *body, "", "</details>", ""])
+
+
+def readme_results(f: dict) -> str:
+    mocks, detection, fc, edi, mrp = f["mocks"], f["detection"], f["forecast"], f["edi"], f["mrp"]
+    elastic, allocation, triage = f["elasticity"], f["allocation"], f["triage"]
+    first, final = mocks.loc[mocks.index.min()], mocks.loc[mocks.index.max()]
+    unexplained = int(mocks.unexplained_rows.sum())
+    goals = [
+        (unexplained == 0, "Rows lost without a reason during migration", "0", unexplained),
+        (detection["detection_pct"] >= 80, "Planted errors caught by the rules", "at least 80%",
+         f"{detection['detection_pct']}%"),
+        (final.field_accuracy_pct >= 99.9, "Field accuracy of the last mock load", "at least 99.9%",
+         f"{final.field_accuracy_pct}%"),
+        (fc["holdout_wrmsse"] < fc["seasonal_naive_wrmsse"], "Forecast error (WRMSSE, lower is better)",
+         f"below {fc['seasonal_naive_wrmsse']}", fc["holdout_wrmsse"]),
+    ]
+
+    loads = [(int(m), MOCK_CHANGES[m], int(r.loaded_rows), int(r.rejected_rows), int(r.open_findings),
+              int(r.wrong_fields), f"{r.field_accuracy_pct}%") for m, r in mocks.iterrows()]
+    control = pd.read_csv(MIGRATION / "control.csv")
+    totals = [(r.control_total, round(r.legacy_value, 2), round(r.loaded_value, 2), round(r.true_value, 2))
+              for r in control[control["mock"] == control["mock"].max()].itertuples()]
+
+    scorecard = pd.read_csv(OUTPUTS / "governance" / "quality_scorecard.csv")
+    scores = scorecard.pivot(index="domain", columns="stage", values="score_pct")
+    before, after = "as extracted", "after cleansing and stewardship"
+    failing = scorecard[scorecard.stage == after].set_index("domain").records_failed
+    quality = [(domain, f"{r[before]}%", f"{r[after]}%", int(failing[domain]))
+               for domain, r in scores.dropna(subset=[before, after]).iterrows()]
+    once = ", ".join(f"{r.domain} {r.score_pct}%" for r in scorecard[scorecard.stage == "current"].itertuples())
+    misses = (" Every miss is a kind of error designed to be hard or impossible to see."
+              if detection["detectable_caught_pct"] == 100 else "")
+
+    legacy, migrated = mrp["legacy"], mrp["migrated"]
+    planning = [(label, d["items_planned_wrong"], money(d["over_order_value"]), money(d["under_order_value"]))
+                for label, d in (("Old ERP data", legacy), ("After migration", migrated))]
+    planning_headline = (
+        f"over-ordering fell from {money(legacy['over_order_value'])} to {money(migrated['over_order_value'])}"
+        if migrated["over_order_value"] < legacy["over_order_value"] else "old data against migrated data")
+
+    metrics = pd.read_csv(OUTPUTS / "forecast" / "metrics.csv")
+    holdout = metrics[metrics.role == "holdout"].sort_values("wrmsse")
+    worst = holdout.wrmsse.max()
+    methods = [(f"**{r.model}**" if r.model == fc["chosen"] else r.model, f"{r.wrmsse:.3f}",
+                "█" * max(1, round(30 * r.wrmsse / worst))) for r in holdout.itertuples()]
+    improvement = 100 * (1 - fc["holdout_wrmsse"] / fc["best_baseline_wrmsse"])
+
+    pooled = pd.read_csv(OUTPUTS / "elasticity" / "department_pooled.csv")
+    departments = [(r.dept_id, f"{r.elasticity:.2f}", f"{r.ci_low:.2f} to {r.ci_high:.2f}") for r in
+                   pooled[(pooled["sample"] == "all listed weeks") & (pooled.period == "all")].itertuples()]
+
+    comparison = pd.read_csv(OUTPUTS / "allocation" / "comparison.csv")
+    matched = comparison[comparison.scenario.str.startswith("matched")]
+    splits = [(r.method, money(r.revenue), f"{r.lost_sales_units:,}", f"{r.revenue_vs_perfect_pct}%")
+              for r in matched.itertuples()]
+    best_gain = max(allocation["optimised_vs_by_forecast_pct"].values())
+    allocation_headline = ("the forecast helps, the optimiser adds almost nothing" if best_gain < 0.5 else
+                           f"the optimiser adds up to {best_gain}%")
+
+    kinds = {"850": "Purchase order", "856": "Ship notice", "810": "Invoice"}
+    documents = [(kind, name, f"{edi['documents'][kind]:,}") for kind, name in kinds.items()]
+    reasons = {"SHIP-SHORT": "less shipped than ordered", "BILL-REJECTED": "billed for goods that failed inspection"}
+    exceptions = "; ".join(f"{n} {reasons.get(code, code)}" for code, n in edi["exceptionsByCode"].items())
+
+    dbt = f.get("dbt", {})
+    passed = dbt.get("pass", 0) + dbt.get("success", 0)
+    build = f"{passed} of {sum(dbt.values())} steps passed" if dbt else "not run"
+    biggest = max(f["warehouse"], key=lambda t: t[1])
+    snow = f.get("snowflake")
+    platforms = [("DuckDB", f"{len(f['warehouse'])} tables and views; largest `{biggest[0]}` with {biggest[1]:,} rows"),
+                 ("Last `dbt build`", build)]
+    if snow:
+        platforms.append(("Snowflake", f"{snow['matched']} of {snow['measures']} column checks on "
+                                       f"{snow['tables']} mart tables matched DuckDB"))
+
+    sorter = [(label, f"{triage[key]['answered_pct']}%", f"{triage[key]['accuracy_when_answered_pct']}%")
+              for label, key in (("Rules and model together (the tool)", "test"),
+                                 ("Rules only", "test_rules_only"), ("Model only", "test_model_only"))]
+    rules_better = (" Rules alone scored higher than the combined tool on this test."
+                    if triage["test_rules_only"]["accuracy_when_answered_pct"]
+                    > triage["test"]["accuracy_when_answered_pct"] else "")
+
+    backlog = pd.read_csv(DOCS / "01_plan" / "jira_backlog.csv")
+    types = Counter(backlog["Issue Type"])
+
+    return "\n".join([
+        markdown_table(["", "Goal", "Target", "Result"],
+                       [("✅" if ok else "❌", goal, target, f"**{result}**") for ok, goal, target, result in goals]),
+        "**Click any line below to open it.**",
+        "",
+        collapsed(
+            "Data migration",
+            f"{len(mocks)} rehearsals took rejected rows from {int(first.rejected_rows):,} to "
+            f"{int(final.rejected_rows):,}",
+            markdown_table(["Mock", "What changed", "Loaded", "Rejected", "Open findings", "Wrong fields",
+                            "Field accuracy"], loads),
+            "Control totals after the last mock: what the old system said, what was loaded, and the true figure.",
+            "",
+            markdown_table(["Control total", "Old system", "Loaded", "True"], totals),
+            "The data steward is simulated. [Full mock load log](docs/02_migration/mock_load_log.md)"),
+        collapsed(
+            "Data quality",
+            f"{detection['caught']} of {detection['injected']} planted errors caught by {len(RULES)} rules",
+            markdown_table(["Area", "Before", "After", "Records still failing"], quality),
+            f"Checked once, on current data: {once}.",
+            "",
+            f"False alarms: {detection['false_alarms']} (at most {detection['false_alarms_max']} across "
+            f"{detection['seeds']} random damage sets).{misses} "
+            "[Scorecard and inventory](docs/07_governance/data_inventory.md)"),
+        collapsed(
+            "What bad data would have cost", planning_headline,
+            markdown_table(["Data used", "Items planned wrongly", "Over-ordered", "Under-ordered"], planning),
+            f"{mrp['months_of_demand']} months of demand for {mrp['finished_products_with_demand']} products, against "
+            f"{money(mrp['planned_value_true'])} planned from the true data. Items with no cost are not valued, so the "
+            "money columns understate the error."),
+        collapsed(
+            "Demand forecast",
+            f"error {abs(improvement):.0f}% {'below' if improvement > 0 else 'above'} the best simple method",
+            markdown_table(["Method", "WRMSSE", "Shorter is better"], methods),
+            f"28 days ahead, item by store. The method was chosen on {fc['validation_windows']} earlier windows, but "
+            "the holdout was looked at more than once. [Full results](docs/05_predict/results.md)"),
+        collapsed(
+            "Price sensitivity", "usable by department, not by single item",
+            markdown_table(["Department", "Elasticity", "95% interval"], departments),
+            "An elasticity of -1 means a 1% price rise sells 1% fewer units. These come from observed prices, not price "
+            f"experiments. Single items are not reliable: the two halves of history agree in sign "
+            f"{elastic['stability_same_sign_pct']}% of the time."),
+        collapsed(
+            "Stock allocation", allocation_headline,
+            markdown_table(["How stock is split across stores", "Revenue", "Units of sales lost",
+                            "Of perfect foresight"], splits),
+            "Supply equal to the forecast, scored against what actually sold."),
+        collapsed(
+            "EDI documents",
+            f"{sum(edi['documents'].values()):,} written, {edi['caught']} of {edi['injected']} broken ones caught",
+            markdown_table(["Set", "Document", "Written"], documents),
+            f"Syntax errors in the generated documents: {edi['syntaxErrorsInGeneratedDocuments']}. Three-way match: "
+            f"{edi['ordersMatched']} orders, {edi['ordersMatchedClean']} clean, {edi['matchExceptions']} exceptions "
+            f"({exceptions}). [Documents](outputs/edi/)"),
+        collapsed(
+            "Warehouse", f"the largest table has {biggest[1] / 1e6:.0f} million rows",
+            markdown_table(["Where", "Result"], platforms)),
+        collapsed(
+            "Request sorter",
+            f"right on {triage['test']['accuracy_when_answered_pct']}% of the requests it answered",
+            markdown_table([f"Tested on {triage['test']['requests']} requests", "Answered", "Right"], sorter),
+            f"One author wrote the rules and the test sentences, so expect less on real requests.{rules_better}"),
+        collapsed(
+            "Plan and backlog",
+            f"{types['Epic']} epics, {types['Story']} stories, {backlog['Story Points'].sum():.0f} story points",
+            "[Requirements](docs/01_plan/requirements.md) · [Process flows](docs/01_plan/process_flows.md) · "
+            "[Mapping](docs/01_plan/source_to_target_mapping.md) · [Rules](docs/01_plan/data_quality_rules.md) · "
+            "[Backlog](docs/01_plan/jira_backlog.csv)"),
+    ]).rstrip()
+
+
+def with_results(page: str, block: str) -> str:
+    """Replace what sits between the two markers, and nothing else."""
+    head, start, rest = page.partition(RESULTS_START)
+    _, end, tail = rest.partition(RESULTS_END)
+    if not (start and end):
+        raise ValueError(f"README.md needs the {RESULTS_START} and {RESULTS_END} markers")
+    return f"{head}{start}\n\n{block}\n\n{end}{tail}"
+
+
 def run() -> list[str]:
     f = facts()
     documents = {
@@ -384,6 +556,7 @@ def run() -> list[str]:
         DOCS / "02_migration" / "mock_load_log.md": mock_load_log(f),
         DOCS / "05_predict" / "results.md": prediction_results(f),
         DOCS / "portfolio.md": portfolio(f),
+        README: with_results(README.read_text(), readme_results(f)),
     }
     for path, text in documents.items():
         path.parent.mkdir(parents=True, exist_ok=True)
