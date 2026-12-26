@@ -3,5 +3,4 @@ select
     h.category,
     h.subcategory
 from {{ ref('stg_material') }} s
-left join {{ source('raw_mfg', 'hist_item_master') }} h
-    on lpad(cast(h.item_id as varchar), 18, '0') = s.material_id
+left join {{ ref('stg_item_category') }} h using (material_id)

@@ -1,0 +1,72 @@
+version: 2
+
+# M5 Walmart data. It shares no products with the manufacturing marts.
+models:
+  - name: dim_item
+    description: One row per retail item.
+    columns:
+      - {name: item_id, description: M5 item identifier., data_tests: [unique, not_null]}
+      - {name: dept_id, description: Department.}
+      - {name: cat_id, description: "Category: FOODS, HOBBIES or HOUSEHOLD."}
+
+  - name: dim_store
+    description: One row per store.
+    columns:
+      - {name: store_id, description: M5 store identifier., data_tests: [unique, not_null]}
+      - {name: state_id, description: "State: CA, TX or WI."}
+
+  - name: dim_calendar
+    description: One row per retail day, with events and food-assistance (SNAP) days.
+    columns:
+      - {name: d, description: "M5 day label, d_1 onwards.", data_tests: [unique, not_null]}
+      - {name: day_index, description: The number in the day label., data_tests: [unique, not_null]}
+      - {name: date, description: Calendar day.}
+      - {name: wm_yr_wk, description: Walmart week identifier.}
+      - {name: weekday, description: Day name.}
+      - {name: wday, description: "Day of week, 1 is Saturday."}
+      - {name: month, description: "Month, 1 to 12."}
+      - {name: year, description: Calendar year.}
+      - {name: event_name, description: Holiday or event on the day, if any.}
+      - {name: event_type, description: Kind of event.}
+      - {name: snap_CA, description: 1 if SNAP purchases are allowed in California that day.}
+      - {name: snap_TX, description: 1 if SNAP purchases are allowed in Texas that day.}
+      - {name: snap_WI, description: 1 if SNAP purchases are allowed in Wisconsin that day.}
+
+  - name: fct_daily_sales
+    description: Units sold per item, store and day. Built incrementally as new days arrive.
+    columns:
+      - {name: item_id, description: Item.}
+      - name: store_id
+        description: Store.
+        data_tests:
+          - relationships: {arguments: {to: ref('dim_store'), field: store_id}}
+      - {name: day_index, description: Day number; joins to dim_calendar.}
+      - {name: units, description: Units sold., data_tests: [not_null]}
+      - {name: is_holdout, description: True for the 28 days no model may train on.}
+
+  - name: fct_weekly_sales_price
+    description: Weekly units and shelf price, for complete weeks when the item was on sale.
+    data_tests:
+      - unique_grain: {arguments: {columns: [item_id, store_id, wm_yr_wk]}}
+    columns:
+      - {name: item_id, description: Item.}
+      - {name: store_id, description: Store.}
+      - {name: wm_yr_wk, description: Walmart week.}
+      - {name: week_start, description: First day of the week.}
+      - {name: units, description: Units sold in the week.}
+      - {name: has_event, description: 1 if the week holds an event.}
+      - {name: snap_days, description: SNAP days in the week in the store's state.}
+      - {name: sell_price, description: Shelf price that week., data_tests: [not_null]}
+
+  - name: mart_store_month
+    description: Units and revenue by month, store and department, without the holdout.
+    data_tests:
+      - unique_grain: {arguments: {columns: [month, store_id, dept_id]}}
+    columns:
+      - {name: month, description: First day of the month.}
+      - {name: store_id, description: Store.}
+      - {name: state_id, description: State.}
+      - {name: cat_id, description: Category.}
+      - {name: dept_id, description: Department.}
+      - {name: units, description: Units sold.}
+      - {name: revenue, description: Units times that week's shelf price.}

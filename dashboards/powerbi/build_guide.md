@@ -45,8 +45,8 @@ View > Themes > Browse for themes.
 | Map | Map visual with dim_customer latitude and longitude, size Revenue. Second page layer for dim_vendor, size Purchase Spend. |
 | Self-service | Slicers for year, category, territory, state. One decomposition tree on Revenue. |
 
-The two on-time measures are in `measures.dax` for completeness. Every shipment
-in the AdventureWorks sample meets its due date, so they always read 100%.
+There are no on-time measures. Every completed shipment in the AdventureWorks
+sample meets its due date, so they would always read 100%.
 
 ## 5. Checks before sharing
 

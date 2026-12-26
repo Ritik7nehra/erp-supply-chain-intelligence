@@ -5,7 +5,8 @@ select
     i.cat_id,
     i.dept_id,
     sum(s.units)                      as units,
-    sum(s.units * p.sell_price)       as revenue
+    -- Prices have two decimals. Summing them as exact numbers gives the same total on every run.
+    sum(cast(s.units * p.sell_price as decimal(18, 2)))  as revenue
 from {{ ref('fct_daily_sales') }} s
 join {{ ref('dim_calendar') }} c using (day_index)
 join {{ ref('dim_item') }} i using (item_id)

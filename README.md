@@ -1,11 +1,9 @@
 # ERP migration and supply chain intelligence platform
 
-A manufacturer is replacing its ERP. Its material, bill of materials and stock data is bad, so stock levels,
-orders and prices are wrong. This project checks and migrates that data, builds a warehouse on it, exchanges EDI
-documents, forecasts demand, reports, and governs the result.
+[![CI](https://github.com/Ritik7nehra/erp-supply-chain-intelligence/actions/workflows/ci.yml/badge.svg)](https://github.com/Ritik7nehra/erp-supply-chain-intelligence/actions/workflows/ci.yml)
 
-It uses two public datasets that share no products and are never joined: Microsoft's AdventureWorks sample (the
-manufacturer) and the M5 Walmart sales data (retail demand).
+A manufacturer is replacing its ERP, and its material, bill of materials and stock data is bad. This project checks
+and migrates that data, builds a tested warehouse on it, and shows in reports what the bad data would have cost.
 
 ### ▶ [Open the live site](https://ritik7nehra.github.io/erp-supply-chain-intelligence/)
 
@@ -13,10 +11,97 @@ manufacturer) and the M5 Walmart sales data (retail demand).
 [Demand and pricing](https://ritik7nehra.github.io/erp-supply-chain-intelligence/forecast/) · [Stock planner](https://ritik7nehra.github.io/erp-supply-chain-intelligence/stock/) · [Request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/) ·
 [Project](https://ritik7nehra.github.io/erp-supply-chain-intelligence/project/)
 
-**[Results](#results)** · **[See it](#see-it)** · **[Try it](#try-it)** · **[How it works](#how-it-works)** ·
-**[Outputs](#open-the-outputs)** · **[Caveats](#read-before-quoting-a-number)**
+<!-- headline:start -->
+
+| Question | Answer |
+|---|---|
+| What would the bad data have cost? | In a planning simulation, **$408,581** of over-ordering on the old data, $2,289 after migration |
+| Can the migration be trusted? | **0 rows** lost without a reason; 99.9888% of fields right; 207 of 239 planted errors caught |
+| Can demand be forecast? | Error **21% lower** than the best simple method, on 28 days the model never saw (retail data) |
+
+<!-- headline:end -->
+
+All of it runs on public sample data. The errors were planted on purpose and the data steward is simulated; see
+[before quoting a number](#read-before-quoting-a-number).
+
+**[How it works](#how-it-works)** · **[Where to look](#where-to-look)** · **[Check it yourself](#check-it-yourself)** ·
+**[Results](#results)** · **[See it](#see-it)** · **[Outputs](#open-the-outputs)**
 
 [![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/)
+
+## How it works
+
+```mermaid
+flowchart LR
+    AW["AdventureWorks<br/>manufacturer"] --> OLD["Old ERP copy<br/>with planted errors"]
+    OLD --> GATE["Rules, 3 mock loads,<br/>reconciliation gate"]
+    GATE --> SAP["SAP-style tables"]
+    subgraph WH["dbt warehouse on DuckDB and Snowflake, tested"]
+        RAW["Raw"] --> STG["Staging"] --> MART["Marts"]
+    end
+    SAP --> RAW
+    GATE -- "corrected history" --> RAW
+    AW -- "costs, work orders" --> RAW
+    M5["M5 Walmart<br/>retail sales"] --> RAW
+    MART --> EDI["EDI<br/>850, 856, 810"]
+    MART --> ML["Forecast, price,<br/>allocation, planning"]
+    MART --> BI["Dashboard and<br/>BI extracts"]
+    ML --> BI
+    GATE --> GOV["Data inventory<br/>and scorecard"]
+```
+
+The two datasets are Microsoft's AdventureWorks sample (the manufacturer) and the M5 Walmart sales data (retail
+demand). They share no products and are never joined.
+
+## Where to look
+
+| If you care about | Open | What is there |
+|---|---|---|
+| Analysis | [Findings and recommendations](docs/findings.md), [KPI definitions](docs/kpis.md), [dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/), [reconciliation workbook](outputs/reconciliation.xlsx) | What the numbers say and what to do about it, one definition per number, and a source-to-load reconciliation with formulas |
+| Analytics engineering | [`dbt/`](dbt/), [data dictionary](docs/data_dictionary.md) | Staging then marts, a custom grain test, unit tests, an incremental model, every mart column described |
+| BI | [`dashboards/powerbi/`](dashboards/powerbi/), [`dashboards/src/`](dashboards/src/) | Star-schema extracts with a date table, DAX measures, a dashboard written from scratch |
+| Data engineering | [`pipeline/`](pipeline/), [`orchestration/`](orchestration/), [`ci.yml`](.github/workflows/ci.yml) | A load that stops when totals do not reconcile, Airflow DAGs, the same dbt project on two databases |
+
+Two details worth a minute: [why gross margin changed](docs/kpis.md#a-definition-that-changed), and
+[the test that two loads equal one full build](tests/test_incremental.py).
+
+## Check it yourself
+
+Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), Node 22 or newer, about 3 GB of free disk and 8 GB of free memory.
+
+```bash
+make setup-core
+```
+
+```bash
+make data
+```
+
+```bash
+make check
+```
+
+`make check` is the build-and-test step CI runs: it damages the data, migrates it, builds and tests the warehouse,
+writes the EDI documents and the extracts, and runs every test. It leaves out the slow forecasting models.
+
+<details>
+<summary><b>Rebuild everything, forecasts included</b> (about 15 minutes)</summary>
+
+```bash
+make all
+```
+
+`make lineage` writes dbt's documentation and lineage graph to `dbt/target/static_index.html`.
+
+`make setup` also creates the Airflow environment, after which `make airflow-test` runs the same steps through Airflow.
+
+The repository does not hold the source data, the warehouse, the forecast file (`outputs/forecast/*.parquet`) or the
+Power BI extracts (`dashboards/powerbi/data/`). `make data` downloads the sources and `make all` rebuilds the rest,
+including the [results](#results) tables.
+
+Thread and memory use are capped (`SCIP_THREADS`, default 6; `SCIP_MEMORY_LIMIT`, default 8GB).
+
+</details>
 
 ## Results
 
@@ -141,7 +226,7 @@ Supply equal to the forecast, scored against what actually sold.
 | 856 | Ship notice | 471 |
 | 810 | Invoice | 471 |
 
-Syntax errors in the generated documents: 0. Three-way match: 471 orders, 377 clean, 94 exceptions (44 billed for goods that failed inspection; 50 less shipped than ordered). [Documents](outputs/edi/)
+Syntax errors in the generated documents: 0. Three-way match: 471 orders, 377 clean, 94 exceptions (44 billed for goods that failed inspection; 50 less shipped than ordered). [Three example orders](outputs/edi/); `make warehouse` writes them all.
 
 </details>
 
@@ -150,9 +235,9 @@ Syntax errors in the generated documents: 0. Three-way match: 471 orders, 377 cl
 
 | Where | Result |
 |---|---|
-| DuckDB | 60 tables and views; largest `retail_marts.fct_daily_sales` with 60,034,810 rows |
-| Last `dbt build` | 77 of 77 steps passed |
-| Snowflake | 406 of 406 column checks on 17 mart tables matched DuckDB |
+| DuckDB | 75 tables and views; largest `retail_marts.fct_daily_sales` with 60,034,810 rows |
+| Last `dbt build` | 133 of 133 steps passed |
+| Snowflake | 425 of 425 column checks on 18 mart tables matched DuckDB |
 
 
 </details>
@@ -242,51 +327,7 @@ Open a line to see the screen.
 To run it offline, press **Code**, then **Download ZIP**, and open `web/site/index.html`.
 `python -m pipeline.live_site` rebuilds it from the pipeline's outputs.
 
-<details>
-<summary><b>Rebuild everything from the raw data</b> (about 15 minutes)</summary>
-
-Needs macOS or Linux, [uv](https://docs.astral.sh/uv/), Node 20 or newer, about 3 GB of free disk and 8 GB of free memory.
-
-```bash
-make setup
-```
-
-```bash
-make data
-```
-
-```bash
-make all
-```
-
-`make airflow-test` runs the same steps through Airflow.
-
-The repository does not hold the source data, the warehouse, the forecast file (`outputs/forecast/*.parquet`) or the
-Power BI extracts (`dashboards/powerbi/data/`). `make data` downloads the sources and `make all` rebuilds the rest,
-including the [results](#results) tables above.
-
-Thread and memory use are capped (`SCIP_THREADS`, default 6; `SCIP_MEMORY_LIMIT`, default 8GB).
-
-</details>
-
-## How it works
-
-```mermaid
-flowchart LR
-    AW["AdventureWorks<br/>manufacturer"] --> OLD["Old ERP copy<br/>with planted errors"]
-    OLD --> MIG["Rules and<br/>3 mock loads"]
-    MIG --> SAP["SAP-style tables"]
-    SAP --> WH["Warehouse<br/>dbt on DuckDB and Snowflake"]
-    OLD -- "order history" --> WH
-    M5["M5 Walmart<br/>retail sales"] --> WH
-    WH --> EDI["EDI<br/>850, 856, 810"]
-    WH --> ML["Forecast, price,<br/>allocation"]
-    WH --> BI["Dashboard and<br/>Power BI"]
-    ML --> BI
-    MIG --> GOV["Data inventory<br/>and scorecard"]
-```
-
-### The seven steps
+## The seven steps
 
 | Step | Where | What is here | What is not |
 |---|---|---|---|
@@ -331,6 +372,8 @@ A five-page report (Executive, Supply, Retail, Map, Self-service) has been built
 service, in the browser. It sits in a private workspace, so it is not in this repository. The totals and main bar charts
 were compared with the extracts and matched; the map's bubble sizes were not checked. The headline cards show all years
 together, while the HTML dashboard's show twelve months, and `theme.json` has not been applied.
+The report and its screenshot were made before margin moved to the cost on the order date, so its margin card reads
+8.5% where the same data now gives 11.4% ([why](docs/kpis.md#a-definition-that-changed)).
 
 The [build guide](dashboards/powerbi/build_guide.md) lists the model and pages. It is written for Power BI Desktop; in
 the service the tables were loaded from one Excel workbook instead of the CSV files.
@@ -339,11 +382,13 @@ the service the tables were loaded from one Excel workbook instead of the CSV fi
 
 | File | What it is |
 |---|---|
+| [`docs/findings.md`](docs/findings.md) | Three findings and what to do about each |
 | [`docs/results.md`](docs/results.md) | Objectives and one paragraph per step |
+| [`docs/kpis.md`](docs/kpis.md) · [`docs/data_dictionary.md`](docs/data_dictionary.md) | What each number and column means |
 | [`reconciliation.xlsx`](outputs/reconciliation.xlsx) | Source-to-load reconciliation, with formulas |
 | [`cutover_checklist.xlsx`](outputs/cutover_checklist.xlsx) | Go-live plan |
-| [`load_files/mock3/`](outputs/load_files/mock3/) | SAP-style load files from the last rehearsal |
-| [`edi/`](outputs/edi/) | Generated 850, 856 and 810 documents and the match exceptions |
+| [`load_files/mock3/`](outputs/load_files/mock3/) | SAP-style load files from the last rehearsal. The customer file (`KNA1.csv`) holds names and addresses, so it is not published; `make prepare` writes it |
+| [`edi/`](outputs/edi/) | Three example orders as 850, 856 and 810 documents, and the match exceptions; `make warehouse` writes every document |
 | [`mock_load_log.md`](docs/02_migration/mock_load_log.md) | What each rehearsal rejected and why |
 | [`05_predict/results.md`](docs/05_predict/results.md) | Forecast, price, allocation and planning results |
 | [`data_inventory.md`](docs/07_governance/data_inventory.md) · [`governance_policy.md`](docs/07_governance/governance_policy.md) | Data owners, scorecard and policy |
@@ -374,8 +419,9 @@ the service the tables were loaded from one Excel workbook instead of the CSV fi
 
 **Sample data limits**
 
-- Delivery performance cannot be analysed: in AdventureWorks every order ships the same number of days after it
-  is placed, so everything looks on time.
+- Margin is at standard cost, not actual cost.
+- Delivery performance cannot be analysed: every sale in AdventureWorks ships before it is due, and so does every
+  completed purchase. No on-time KPI is reported.
 - Many addresses have coordinates (0, 0). They are treated as unknown and left off the map.
 - AdventureWorks has no base unit of measure per material; it is derived from BOM use.
 
@@ -390,7 +436,8 @@ the service the tables were loaded from one Excel workbook instead of the CSV fi
 **Personal data**
 
 HR, payment card, password, contact and document tables are not extracted. Individual customers' names appear
-only in the legacy database and the ERP load files, never in the warehouse, dashboard or BI extracts; a test
-checks this. The raw AdventureWorks download still contains the excluded tables.
+only in the legacy database and the ERP customer load file, never in the warehouse, dashboard, BI extracts or any
+committed file; tests check this. The people in AdventureWorks are made up. The raw AdventureWorks download still
+contains the excluded tables.
 
 [Back to top](#erp-migration-and-supply-chain-intelligence-platform)

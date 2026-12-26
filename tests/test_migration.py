@@ -4,8 +4,8 @@ from __future__ import annotations
 import shutil
 
 import duckdb
-import pytest
 import pandas as pd
+import pytest
 
 from pipeline import gates, mapping
 from pipeline.config import OUTPUTS, TARGET_DB

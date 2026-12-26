@@ -1,0 +1,93 @@
+version: 2
+
+# Staging: one view per source table, renamed to readable names. Marts read these, never the sources.
+models:
+  - name: stg_material
+    description: SAP material views joined back into one row per material.
+    columns:
+      - {name: material_id, data_tests: [unique, not_null]}
+      - name: material_type
+        data_tests:
+          - accepted_values: {arguments: {values: [FERT, HALB, HAWA, ROH]}}
+      - {name: base_uom, data_tests: [not_null]}
+  - name: stg_bom_item
+    description: Bill of materials lines as parent and component.
+    columns:
+      - name: parent_material_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - name: component_material_id
+        data_tests:
+          - not_null
+          - relationships: {arguments: {to: ref('dim_material'), field: material_id}}
+      - {name: quantity_per, data_tests: [not_null]}
+  - name: stg_item_category
+    description: Product category and subcategory per material, from the old item master.
+    columns:
+      - {name: material_id, data_tests: [unique, not_null]}
+  - name: stg_vendor
+    description: SAP vendor master.
+    columns:
+      - {name: vendor_id, data_tests: [unique, not_null]}
+  - name: stg_vendor_history
+    description: Vendor map position and purchasing ratings.
+    columns:
+      - {name: vendor_id, data_tests: [unique, not_null]}
+  - name: stg_customer
+    description: SAP customer master with individuals masked.
+    columns:
+      - {name: customer_id, data_tests: [unique, not_null]}
+  - name: stg_customer_history
+    description: Customer sales territory and map position.
+    columns:
+      - {name: customer_id, data_tests: [unique, not_null]}
+  - name: stg_territory
+    description: Sales territories.
+    columns:
+      - {name: territory_id, data_tests: [unique, not_null]}
+  - name: stg_stock
+    description: Stock quantity by material and storage location.
+    data_tests:
+      - unique_grain: {arguments: {columns: [material_id, storage_location]}}
+  - name: stg_storage_location
+    description: Storage location names.
+    columns:
+      - {name: storage_location, data_tests: [unique, not_null]}
+  - name: stg_work_order
+    description: Production work orders.
+    columns:
+      - {name: work_order_id, data_tests: [unique, not_null]}
+  - name: stg_product_cost
+    description: Standard cost of each material over time.
+    columns:
+      - {name: material_id, data_tests: [not_null]}
+      - {name: valid_from, data_tests: [not_null]}
+      - {name: standard_cost, data_tests: [not_null]}
+    data_tests:
+      - unique_grain: {arguments: {columns: [material_id, valid_from]}}
+  - name: stg_sales_line
+    description: Sales order lines joined to their headers, full history.
+    columns:
+      - {name: so_line_id, data_tests: [unique, not_null]}
+  - name: stg_purchase_line
+    description: Purchase order lines joined to their headers, full history.
+    columns:
+      - {name: po_line_id, data_tests: [unique, not_null]}
+
+  - name: stg_calendar
+    description: M5 calendar with a running day number.
+    columns:
+      - {name: d, data_tests: [unique, not_null]}
+  - name: stg_sell_price
+    description: Weekly shelf price per item and store.
+    data_tests:
+      - unique_grain: {arguments: {columns: [store_id, item_id, wm_yr_wk]}}
+  - name: stg_sales_series
+    description: M5 item and store combinations with their department, category and state.
+    data_tests:
+      - unique_grain: {arguments: {columns: [item_id, store_id]}}
+  - name: stg_sales_history
+    description: Daily unit sales for days 1 to 1,941, one row per item, store and day.
+  - name: stg_sales_arriving
+    description: Daily unit sales for the 28 held-out days, which arrive as a later batch.

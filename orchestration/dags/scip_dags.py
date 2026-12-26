@@ -51,13 +51,15 @@ with DAG(
     gate = module("reconciliation_gate", "pipeline.gates", retries=0)
     warehouse = module("load_warehouse", "pipeline.load_warehouse")
     models = task("dbt_build", f'cd dbt && DBT_PROFILES_DIR=. "{DBT}" build')
+    dictionary = module("data_dictionary", "pipeline.data_dictionary")
     edi = task("edi_documents", f'"{PYTHON}" -m pipeline.edi_export && node edi/run.js')
     mrp = module("material_planning", "pipeline.mrp")
     # The reports need forecast results. On a new install the weekly models have
-    # never run, so run them once here; afterwards this task does nothing.
+    # never run, so run them once here; afterwards this task does nothing. The check
+    # is for the forecast itself, which is not committed, unlike the summaries.
     first_models = task(
         "models_if_never_run",
-        f'{{ test -f outputs/allocation/summary.json || {{ "{PYTHON}" -m pipeline.forecast '
+        f'{{ test -f outputs/forecast/forecast_holdout.parquet || {{ "{PYTHON}" -m pipeline.forecast '
         f'&& "{PYTHON}" -m pipeline.allocate; }}; }} && '
         f'{{ test -f outputs/elasticity/summary.json || "{PYTHON}" -m pipeline.elasticity; }}',
         execution_timeout=timedelta(hours=1),
@@ -69,15 +71,16 @@ with DAG(
     dashboards = module("dashboards", "pipeline.dashboard")
     site = module("live_site", "pipeline.live_site")
     documents = module("result_documents", "pipeline.report_docs")
+    memo = module("findings_memo", "pipeline.findings")
 
     extract >> legacy >> [plan, inject, sorter]
     inject >> [score, migrate]
     migrate >> gate >> [warehouse, mrp]
-    warehouse >> models >> [edi, first_models]
+    warehouse >> models >> [dictionary, edi, first_models]
     first_models >> extracts
     [edi, extracts] >> governance
     [score, gate] >> excel
-    [excel, governance, mrp, sorter] >> dashboards >> site >> documents
+    [excel, governance, mrp, sorter] >> dashboards >> site >> documents >> memo
 
 
 with DAG(
@@ -98,7 +101,8 @@ with DAG(
     refresh = module("refresh_dashboards", "pipeline.dashboard")
     site = module("live_site", "pipeline.live_site")
     documents = module("result_documents", "pipeline.report_docs")
+    memo = module("findings_memo", "pipeline.findings")
 
     forecast >> allocate >> [extracts, refresh]
     elasticity >> refresh
-    refresh >> site >> documents
+    refresh >> site >> documents >> memo
