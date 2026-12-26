@@ -7,10 +7,12 @@ documents, forecasts demand, reports, and governs the result.
 It uses two public datasets that share no products and are never joined: Microsoft's AdventureWorks sample (the
 manufacturer) and the M5 Walmart sales data (retail demand).
 
+### ▶ [Open the live dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) · [Try the request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/)
+
 **[Results](#results)** · **[See it](#see-it)** · **[Try it](#try-it)** · **[How it works](#how-it-works)** ·
 **[Outputs](#open-the-outputs)** · **[Caveats](#read-before-quoting-a-number)**
 
-![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)
+[![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/)
 
 ## Results
 
@@ -208,7 +210,7 @@ Open a line to see the screen.
 <details>
 <summary><b>Request sorter</b>: analytics, automation or AI?</summary>
 
-![Request sorter answering an example request](docs/images/sorter.png)
+[![Request sorter answering an example request](docs/images/sorter.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/)
 
 </details>
 
@@ -221,12 +223,15 @@ Open a line to see the screen.
 
 ## Try it
 
-**No setup.** Press **Code**, then **Download ZIP**, unzip it, and open either file in a browser:
+**Nothing to install.** Both pages run in your browser:
 
-| Open this file | Then try |
+| Open | Then try |
 |---|---|
-| `dashboards/supply_chain_dashboard.html` | Switch tabs, filter the sales explorer and the map, press **Dark / light** |
-| `triage/web/index.html` | Type a request and see where it is routed |
+| [Live dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) | Switch tabs, filter the sales explorer and the map, press **Dark / light** |
+| [Request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/) | Type a request and see where it is routed |
+
+To run them offline, press **Code**, then **Download ZIP**, and open `dashboards/supply_chain_dashboard.html` or
+`triage/web/index.html`.
 
 <details>
 <summary><b>Rebuild everything from the raw data</b> (about 15 minutes)</summary>
