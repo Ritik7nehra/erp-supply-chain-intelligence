@@ -41,10 +41,11 @@ reports:  ## steps 6 and 7
 	$(PY) -m pipeline.governance
 	$(PY) -m pipeline.reports_excel
 	$(PY) -m pipeline.dashboard
+	$(PY) -m pipeline.live_site
 	$(PY) -m pipeline.report_docs
 
 test:
-	node --test edi/test/*.test.js triage/test/*.test.js
+	node --test edi/test/*.test.js triage/test/*.test.js web/test/*.test.js
 	$(PY) -m pytest tests -q
 
 airflow-test:  ## run both DAGs once through Airflow

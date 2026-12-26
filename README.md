@@ -7,12 +7,16 @@ documents, forecasts demand, reports, and governs the result.
 It uses two public datasets that share no products and are never joined: Microsoft's AdventureWorks sample (the
 manufacturer) and the M5 Walmart sales data (retail demand).
 
-### ▶ [Open the live dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) · [Try the request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/)
+### ▶ [Open the live site](https://ritik7nehra.github.io/erp-supply-chain-intelligence/)
+
+[Dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/) · [Data quality lab](https://ritik7nehra.github.io/erp-supply-chain-intelligence/quality/) · [EDI lab](https://ritik7nehra.github.io/erp-supply-chain-intelligence/edi/) ·
+[Demand and pricing](https://ritik7nehra.github.io/erp-supply-chain-intelligence/forecast/) · [Stock planner](https://ritik7nehra.github.io/erp-supply-chain-intelligence/stock/) · [Request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/) ·
+[Project](https://ritik7nehra.github.io/erp-supply-chain-intelligence/project/)
 
 **[Results](#results)** · **[See it](#see-it)** · **[Try it](#try-it)** · **[How it works](#how-it-works)** ·
 **[Outputs](#open-the-outputs)** · **[Caveats](#read-before-quoting-a-number)**
 
-[![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/)
+[![Dashboard overview: revenue, margin, stock, forecast error and migration accuracy](docs/images/overview.png)](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/)
 
 ## Results
 
@@ -223,15 +227,20 @@ Open a line to see the screen.
 
 ## Try it
 
-**Nothing to install.** Both pages run in your browser:
+**Nothing to install.** The [live site](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) runs in your browser:
 
-| Open | Then try |
+| Page | Then try |
 |---|---|
-| [Live dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/) | Switch tabs, filter the sales explorer and the map, press **Dark / light** |
+| [Dashboard](https://ritik7nehra.github.io/erp-supply-chain-intelligence/dashboard/) | Switch tabs, filter the sales explorer and the map |
+| [Data quality lab](https://ritik7nehra.github.io/erp-supply-chain-intelligence/quality/) | Play the three trial loads, then guess which planted errors get caught |
+| [EDI lab](https://ritik7nehra.github.io/erp-supply-chain-intelligence/edi/) | Press **Break it** on an invoice and read what the checks say |
+| [Demand and pricing](https://ritik7nehra.github.io/erp-supply-chain-intelligence/forecast/) | Pick a store and department; move the price slider |
+| [Stock planner](https://ritik7nehra.github.io/erp-supply-chain-intelligence/stock/) | Split the stock across ten stores, then reveal what sold |
 | [Request sorter](https://ritik7nehra.github.io/erp-supply-chain-intelligence/sorter/) | Type a request and see where it is routed |
+| [Project](https://ritik7nehra.github.io/erp-supply-chain-intelligence/project/) | Browse the backlog, field mapping and data inventory |
 
-To run them offline, press **Code**, then **Download ZIP**, and open `dashboards/supply_chain_dashboard.html` or
-`triage/web/index.html`.
+To run it offline, press **Code**, then **Download ZIP**, and open `web/site/index.html`.
+`python -m pipeline.live_site` rebuilds it from the pipeline's outputs.
 
 <details>
 <summary><b>Rebuild everything from the raw data</b> (about 15 minutes)</summary>
@@ -286,7 +295,7 @@ flowchart LR
 | 3. Model | [`dbt/`](dbt/), [`orchestration/`](orchestration/) | DuckDB warehouse, dbt models and tests, Airflow DAGs; also built on Snowflake | Not run on BigQuery; Airflow does not schedule the Snowflake run |
 | 4. Integrate | [`edi/`](edi/) | EDI 850, 856, 810 writer, parser, validator and three-way match in JavaScript | Not checked by a trading partner or a commercial validator |
 | 5. Predict | [`pipeline/`](pipeline/) `forecast.py`, `elasticity.py`, `allocate.py`, `mrp.py` | Forecast, price sensitivity, stock allocation, material planning | No price experiments |
-| 6. Report | [`dashboards/`](dashboards/) | Self-contained dashboard with map; CSV extracts, DAX and guides for Power BI and Looker Studio; a Power BI report was also built online | The Power BI report file is not here; no Looker Studio report was built |
+| 6. Report | [`dashboards/`](dashboards/), [`web/`](web/) | Self-contained dashboard with map and a multi-page site; CSV extracts, DAX and guides for Power BI and Looker Studio; a Power BI report was also built online | The Power BI report file is not here; no Looker Studio report was built |
 | 7. Govern, apply AI | [`triage/`](triage/), [`docs/07_governance/`](docs/07_governance/) | Data inventory, quality scorecard, policy, request sorter, ServiceNow scripts | ServiceNow scripts never ran in ServiceNow |
 
 ## Snowflake

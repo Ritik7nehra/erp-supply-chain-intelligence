@@ -1,0 +1,25 @@
+/* Loaded by every page, including the two built by earlier steps, so every name starts with "site". */
+.sitebar { position: sticky; top: 0; z-index: 8; display: flex; align-items: center; gap: 12px; padding: 0 16px;
+  margin: 0 calc(-1 * var(--bar-bleed, 0px)); background: var(--surface); border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.sitebar a { text-decoration: none; }
+.sitebar-brand { font-weight: 700; letter-spacing: 0.04em; color: var(--ink); }
+.sitebar-links { position: relative; display: flex; gap: 2px; flex: 1; overflow-x: auto; scrollbar-width: none; }
+.sitebar-links a { padding: 12px 10px 10px; color: var(--ink-2); white-space: nowrap; border-bottom: 2px solid transparent; }
+.sitebar-links a:hover { color: var(--ink); }
+.sitebar-links a[aria-current="page"] { color: var(--ink); font-weight: 600; border-bottom-color: #257de0; }
+.sitebar-theme { background: none; border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 6px; color: var(--ink);
+  font: inherit; padding: 2px 9px; cursor: pointer; }
+.sitefoot { max-width: 1200px; margin: 32px auto 0; padding: 16px 20px; border-top: 1px solid rgba(128, 128, 128, 0.25);
+  color: var(--ink-2); font: 12px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.sitefoot a { color: inherit; }
+
+/* The dashboard keeps its own heading; the bar's button replaces its theme button. */
+body[data-page="dashboard"] { --bar-bleed: 24px; }
+body[data-page="dashboard"] header #theme { display: none; }
+
+/* The sorter page only followed the system setting; these let the bar's button switch it too. */
+:root[data-theme="light"] body[data-page="sorter"] { color-scheme: light; --page: #f9f9f9; --surface: #ffffff;
+  --ink: #191919; --ink-2: #666666; --line: rgba(11, 11, 11, 0.12); --accent: #257de0; background: var(--page); color: var(--ink); }
+:root[data-theme="dark"] body[data-page="sorter"] { color-scheme: dark; --page: #0b0b0b; --surface: #191919;
+  --ink: #efefef; --ink-2: #9c9c9c; --line: rgba(255, 255, 255, 0.14); --accent: #338ced; background: var(--page); color: var(--ink); }
