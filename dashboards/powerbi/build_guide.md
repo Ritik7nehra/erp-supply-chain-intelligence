@@ -1,8 +1,10 @@
 # Power BI build guide
 
-Power BI Desktop runs only on Windows, so this report has **not** been built or
-tested there. This folder holds what is needed to build it: the data files, the
-model, the measures and a colour theme. The finished, tested dashboard is
+Power BI Desktop runs only on Windows, so these steps have **not** been tested
+there. A report with the pages below has been built in the Power BI service
+instead (see the [project README](../../README.md#power-bi)). This folder holds
+what is needed to build it: the data files, the model, the measures and a colour
+theme. The finished, tested dashboard is
 [`../supply_chain_dashboard.html`](../supply_chain_dashboard.html).
 
 ## 1. Load the data

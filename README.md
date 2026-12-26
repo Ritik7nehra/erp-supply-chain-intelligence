@@ -55,6 +55,16 @@ creates a service user limited to one database and one extra-small warehouse; no
 about 7 million raw rows (personal data already masked), runs `dbt build`, and compares every mart with the local
 one, writing `outputs/snowflake/comparison.csv`.
 
+## Power BI
+
+A five-page report (Executive, Supply, Retail, Map, Self-service) has been built from the extracts in the Power BI
+service, in the browser. It sits in a private workspace, so it is not in this repository. The totals and main bar charts
+were compared with the extracts and matched; the map's bubble sizes were not checked. The headline cards show all years
+together, while the HTML dashboard's show twelve months, and `theme.json` has not been applied.
+
+The [build guide](dashboards/powerbi/build_guide.md) lists the model and pages. It is written for Power BI Desktop; in
+the service the tables were loaded from one Excel workbook instead of the CSV files.
+
 ## The seven steps
 
 | Step | Where | What is here | What is not |
@@ -64,7 +74,7 @@ one, writing `outputs/snowflake/comparison.csv`.
 | 3. Model | `dbt/`, `orchestration/` | DuckDB warehouse, dbt models and tests, Airflow DAGs; also built on Snowflake | Not run on BigQuery; Airflow does not schedule the Snowflake run |
 | 4. Integrate | `edi/` | EDI 850, 856, 810 writer, parser, validator and three-way match in JavaScript | Not checked by a trading partner or a commercial validator |
 | 5. Predict | `pipeline/forecast.py`, `elasticity.py`, `allocate.py`, `mrp.py` | Forecast, price sensitivity, stock allocation, material planning | No price experiments |
-| 6. Report | `dashboards/` | Self-contained dashboard with map; CSV extracts, DAX and guides for Power BI and Looker Studio | No Power BI or Looker Studio report was built |
+| 6. Report | `dashboards/` | Self-contained dashboard with map; CSV extracts, DAX and guides for Power BI and Looker Studio; a Power BI report was also built online | The Power BI report file is not here; no Looker Studio report was built |
 | 7. Govern, apply AI | `triage/`, `docs/07_governance/` | Data inventory, quality scorecard, policy, request sorter, ServiceNow scripts | ServiceNow scripts never ran in ServiceNow |
 
 ## Read before quoting a number

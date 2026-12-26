@@ -75,7 +75,7 @@ The rules are listed in [data_quality_rules.md](data_quality_rules.md), generate
 - No plant structure exists, so all data is loaded to one plant (1000).
 - Cutover date is 2025-06-30/07-01 in the sample data's own calendar; open orders are those not shipped by then.
 - SAP-style means a simplified subset of real SAP tables with their field names. It has not been loaded into an SAP system.
-- Snowflake, BigQuery, Power BI, Looker Studio, Jira, Confluence and ServiceNow need accounts. Local equivalents are built, with import files or configuration for the real products. Two have been used since: Snowflake runs the same dbt project, and Jira holds the backlog, loaded after the build. Nothing has been run in the others.
+- Snowflake, BigQuery, Power BI, Looker Studio, Jira, Confluence and ServiceNow need accounts. Local equivalents are built, with import files or configuration for the real products. Three have been used since: Snowflake runs the same dbt project, Jira holds the backlog, loaded after the build, and Power BI holds a report made from the extracts. Nothing has been run in the others.
 
 ## 9. Risks
 
